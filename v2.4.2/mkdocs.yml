@@ -1,0 +1,1272 @@
+# MkDocs configuration for HEAL v2.4.2, written by the HEAL Docs export (static-site/export.mjs in the portal).
+# Pages are edited in the portal or through pull requests; this file comes with every sync.
+site_name: HEAL Docs
+site_description: HEAL is an AI-based Full Stack Observability (FSO) and AIOps platform.
+site_url: https://docs.healsoftware.ai/v2.4.2/
+repo_url: https://github.com/heal-software-docs/heal-docs
+edit_uri: edit/main/v2.4.2/docs/
+docs_dir: docs
+use_directory_urls: true
+copyright: © 2026 HEAL Documentation. All rights reserved.
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  font: false
+  favicon: assets/heal/heal-mark.png
+  palette:
+  - media: '(prefers-color-scheme: light)'
+    scheme: default
+    primary: custom
+    accent: custom
+    toggle:
+      icon: octicons/moon-16
+      name: Switch to dark mode
+  - media: '(prefers-color-scheme: dark)'
+    scheme: slate
+    primary: custom
+    accent: custom
+    toggle:
+      icon: octicons/sun-16
+      name: Switch to light mode
+  features:
+  - navigation.indexes
+  - navigation.prune
+  - navigation.top
+  - search.suggest
+  - search.highlight
+  - content.code.copy
+  - toc.follow
+extra_css:
+- assets/heal/heal.css
+- assets/heal/heal-rail.css
+extra_javascript:
+- assets/heal/heal.js
+- assets/heal/heal-rail.js
+extra:
+  version:
+    provider: mike
+  generator: false
+  heal:
+    version: v2.4.2
+    sections: 11
+    articles: 831
+    feedback_url: ''
+    glossary: true
+    whats_new: release-notes/
+    troubleshooting: troubleshooting/
+    topnav:
+    - title: What's New
+      url: release-notes/
+    - title: User Guide
+      url: user-guide/
+    - title: Install & Upgrade
+      url: install-and-upgrade/
+    - title: Troubleshooting
+      url: troubleshooting/
+    - title: Learn
+      url: https://training.healsoftware.ai/
+      external: true
+    design: rail
+    nav_groups:
+      What's New: Start here
+      HEAL APM: Products
+      Install & Upgrade: Set up and use
+      Supported Technologies: Reference and support
+    markdown: true
+    repo:
+      url: https://github.com/heal-software-docs/heal-docs
+      branch: main
+      template: doc-feedback.yml
+plugins:
+- search
+markdown_extensions:
+- tables
+- admonition
+- attr_list
+- md_in_html
+- toc:
+    permalink: '#'
+    title: On this page
+- pymdownx.highlight:
+    anchor_linenums: false
+- pymdownx.superfences
+- pymdownx.details
+validation:
+  links:
+    not_found: warn
+    absolute_links: info
+    unrecognized_links: warn
+    anchors: warn
+nav:
+- What's New:
+  - release-notes/index.md
+  - HEAL Release Summary: heal-release-summary.md
+  - 'Comparing HEAL v2.3.4 and v2.4.2: Why Upgrade': heal-v2-3-4-vs-v2-4-2-comparison.md
+  - December 2026 Release Notes: release-notes-december-2026.md
+- Getting Started:
+  - getting-started-x/index.md
+  - Using HEAL During the UI Transition:
+    - new-heal-ui/index.md
+    - Identify your HEAL interface: identify-heal-interface.md
+    - Touring the New HEAL UI: heal-ui-2-x-guide.md
+    - Find a task during the HEAL UI transition: new-ui-what-lives-where.md
+  - Welcome:
+    - welcome/index.md
+    - What is HEAL?: heal-overview.md
+    - Who Should Use HEAL: who-should-use-heal.md
+    - Core Concepts: core-concepts.md
+    - Your First Day in HEAL: getting-started.md
+    - Getting Help: getting-help.md
+    - Where to Go Next: where-to-go-next.md
+  - Access:
+    - access/index.md
+    - Access the HEAL UI: accessing-heal-ui.md
+    - Change Your Password: changing-password.md
+    - Reset a Forgotten Password: forgot-password.md
+  - Onboarding Guide:
+    - onboarding-guide/index.md
+    - HEAL Onboarding Overview: onboarding-overview.md
+    - Stage 1 — Plan and Prepare: onboarding-stage-1-plan-and-prepare.md
+    - Stage 2 — Install the HEAL Platform: onboarding-stage-2-install-the-platform.md
+    - Stage 3 — Onboard Applications and Agents: onboarding-stage-3-onboard-applications-and-agents.md
+    - Stage 4 — Configure Monitoring: onboarding-stage-4-configure-monitoring.md
+    - Stage 5 — Operate and Optimize: onboarding-stage-5-operate-and-optimize.md
+- HEAL APM:
+  - heal-apm/index.md
+  - Application & Transaction Monitoring:
+    - application-and-transaction-monitoring/index.md
+    - Auto Discovery: heal-apm-auto-discovery.md
+    - Service Dependency Map: heal-apm-service-dependency-map.md
+    - Transaction Monitoring: heal-apm-transaction-monitoring.md
+    - Java Monitoring: java-monitoring.md
+    - .NET Monitoring: heal-apm-net-monitoring.md
+  - Infrastructure & Endpoint Monitoring:
+    - infrastructure-and-endpoint-monitoring/index.md
+    - Infrastructure Monitoring Overview: heal-apm-infrastructure-monitoring-overview.md
+    - OpenShift & Kubernetes Monitoring Overview: heal-apm-openshift-kubernetes.md
+    - URL & API Monitoring: heal-apm-url-api-monitoring.md
+    - Security & TLS Monitoring: heal-apm-security-tls-monitoring.md
+  - Logs & Configuration Monitoring:
+    - logs-and-configuration-monitoring/index.md
+    - Configuration & File Change Monitoring:
+      - configuration-and-file-change-monitoring/index.md
+      - Configuration Watch Concepts: heal-apm-configwatch-filewatch-configwatch-filewatch.md
+    - Log Monitoring Overview: heal-apm-log-monitoring.md
+    - Log Alerting & Analysis: heal-apm-log-alerting-and-analysis.md
+  - Digital Experience Monitoring:
+    - digital-experience-monitoring/index.md
+    - End User Monitoring (EUM): heal-apm-end-user-monitoring-eum.md
+    - Mobile App Monitoring Overview: heal-apm-mobile-app-monitoring-how-it-works.md
+  - Alerting & Automation:
+    - alerting-and-automation/index.md
+    - Early Warning: heal-apm-early-warning.md
+    - Alert Management: heal-apm-alert-management.md
+    - Automated Forensics & Remediation: heal-apm-automated-forensics-remediation.md
+  - Reports & Dashboards:
+    - reports-and-dashboards/index.md
+    - Out of Box Reports: heal-apm-out-of-box-reports.md
+    - Custom Reports & Dashboards: heal-apm-custom-reports-dashboards.md
+    - Application Uptime Calculation Reference: application-uptime-calculation-reference.md
+- HEAL AIOps:
+  - heal-aiops/index.md
+  - Capacity Forecasting:
+    - capacity-forecasting/index.md
+    - Benefits and Features: benefits-and-features.md
+  - How HEAL AIOps Detection Works: aiops-how-detection-works.md
+  - Anomaly Detection: heal-aiops-anomaly-detection.md
+  - Early Warning: heal-aiops-early-warning.md
+  - Event Correlation: heal-aiops-event-correlation.md
+  - Root Cause Analysis: heal-aiops-root-cause-analysis.md
+  - Solution Recommendation: heal-aiops-solution-recommendation.md
+  - Gen AI Assistant (HEAL Chatbot): heal-aiops-gen-ai-assistant.md
+  - AIOps FAQ: aiops-faq.md
+- Notifications & Ticketing:
+  - notifications-and-ticketing/index.md
+  - Notification Channels:
+    - notification-channels/index.md
+    - Email Notifications: email-notifications.md
+    - SMS Notifications: sms-notifications.md
+    - 'SMS Notifications: Prerequisites': sms-notifications-prerequisites.md
+    - WhatsApp Notification Availability: whatsapp-notifications.md
+  - Unified Ticketing Plugin (UTP):
+    - unified-ticketing-plugin/index.md
+    - Unified Ticketing Plugin (UTP) Overview: utp-overview.md
+    - BMC Integration (UTP): utp-integration-bmc.md
+    - ServiceNow Integration (UTP): utp-integration-servicenow.md
+    - CA Service Desk Integration (UTP): utp-integration-ca-service-desk.md
+    - ManageEngine Integration (UTP): utp-integration-manageengine.md
+    - PagerDuty Integration (UTP): utp-integration-pagerduty.md
+    - SMAX Integration (UTP): utp-integration-smax.md
+  - Multi-Level Signal Escalation: multi-level-signal-escalation.md
+- Install & Upgrade:
+  - install-and-upgrade/index.md
+  - Monitored Technology Prerequisites:
+    - monitored-technology-prerequisites/index.md
+    - Web Server Prerequisites:
+      - web-server-prerequisites/index.md
+      - Apache HTTP & IBM IHS — Prerequisites: prereq-web-apache-ihs.md
+      - Nginx — Prerequisites: prereq-web-nginx.md
+    - Application Server Prerequisites:
+      - application-server-prerequisites/index.md
+      - Apache Tomcat — Prerequisites: prereq-app-tomcat.md
+      - Caucho Resin — Prerequisites: prereq-app-resin.md
+      - Oracle WebLogic — Prerequisites: prereq-app-weblogic.md
+      - IBM WebSphere — Prerequisites: prereq-app-websphere.md
+      - JBoss / WildFly — Prerequisites: prereq-app-jboss.md
+      - .NET — Prerequisites: prereq-app-dotnet.md
+      - Node.js — Prerequisites: prereq-app-nodejs.md
+      - Kony Server — Prerequisites: prereq-app-kony.md
+    - Database Server Prerequisites:
+      - database-server-prerequisites/index.md
+      - MySQL / Percona — Prerequisites: prereq-db-mysql.md
+      - Oracle Database — Prerequisites: prereq-db-oracle.md
+      - Microsoft SQL Server — Prerequisites: prereq-db-mssql.md
+      - IBM DB2 — Prerequisites: prereq-db-db2.md
+      - Apache Cassandra — Prerequisites: prereq-db-cassandra.md
+      - MariaDB — Prerequisites: prereq-db-mariadb.md
+      - MongoDB — Prerequisites: prereq-db-mongodb.md
+      - Logstash — Prerequisites: prereq-db-logstash.md
+      - PostgreSQL — Prerequisites: prereq-db-postgres.md
+      - Redis — Prerequisites: prereq-db-redis.md
+      - Elasticsearch — Prerequisites: prereq-db-elasticsearch.md
+      - KeyDB — Prerequisites & Deployment: prereq-db-keydb.md
+    - Message Queue Prerequisites:
+      - message-queue-prerequisites/index.md
+      - Apache Kafka — Prerequisites: prereq-mq-kafka.md
+      - Apache ActiveMQ — Prerequisites: prereq-mq-activemq.md
+      - RabbitMQ — Prerequisites: prereq-mq-rabbitmq.md
+      - Microsoft IIS & MSMQ — Prerequisites: prereq-mq-iis-msmq.md
+      - IBM MQ — Prerequisites: prereq-mq-ibm-mq.md
+    - Load Balancer Prerequisites:
+      - load-balancer-prerequisites/index.md
+      - F5 Load Balancer — Prerequisites: prereq-lb-f5.md
+      - HAProxy — Prerequisites: prereq-lb-haproxy.md
+    - Cache Server Prerequisites:
+      - cache-server-prerequisites/index.md
+      - GemFire Locator — Prerequisites: prereq-cache-gemfire-locator.md
+      - GemFire Server — Prerequisites: prereq-cache-gemfire-server.md
+    - Operating System (Host) Prerequisites: operating-system-host-prerequisites.md
+    - SNMP Devices — Prerequisites: prereq-snmp-devices.md
+  - Agents & Monitoring Integrations:
+    - agents-and-monitoring-integrations/index.md
+    - Forensic Agent:
+      - forensic-agent/index.md
+      - Forensic Agent KPI Details: forensic-agent-kpi-details.md
+      - Forensics Scripts: forensics-scripts.md
+      - Forensic Scripts Usage: forensic-scripts-usage.md
+      - Forensic Agent Error Codes: forensic-agent-error-codes.md
+      - Remote Forensics: remote-forensics.md
+      - WebLogic Forensics: weblogic-forensics.md
+      - Just-in-Time Forensics Installation & Configuration: just-in-time-forensics.md
+    - Component Agent Guide:
+      - component-agent-guide/index.md
+      - Component Agent Flowcharts: ca-guide-component-agent-flowcharts.md
+      - Component Agent Guide — Prerequisites: ca-guide-prerequisites.md
+      - Deploying Agent to Support Actions using Control Center: ca-guide-deploying-agent-to-support-actions-using-control-center.md
+      - Installation of Component Agent: ca-guide-installation-of-component-agent.md
+      - Configuration of Component Agent: ca-guide-configuration-of-component-agent.md
+      - Configuration on Windows: ca-guide-configuration-on-windows.md
+      - Upgrading Component Agent: ca-guide-upgrading-component-agent.md
+      - Setting Up Configuration Watch: ca-guide-setting-up-configuration-watch.md
+      - Collecting JVM KPIs: ca-guide-collecting-jvm-kpis.md
+      - Collecting New Group KPIs: ca-guide-collecting-new-group-kpis.md
+      - Self-Healing: ca-guide-self-healing.md
+      - Security Constraints: ca-guide-security-constraints.md
+      - Error Codes in Component Agent: ca-guide-error-codes-in-component-agent.md
+      - Remote Data Collection from Component Agent: ca-guide-remote-data-collection-from-component-agent.md
+      - Uninstalling Component Agent: ca-guide-uninstalling-component-agent.md
+      - Monitoring Docker Container at Host Level: monitoring-docker-container-at-host-level.md
+    - NetAgent Guide:
+      - netagent-guide/index.md
+      - NetAgent Functionality: na-guide-netagent-functionality.md
+      - KPI Metrics Exported: na-guide-kpi-metrics-exported.md
+      - Forensic Data Exported: na-guide-forensic-data-exported.md
+      - NetAgent Guide — Prerequisites: na-guide-prerequisites.md
+      - Configuration of NetAgent: na-guide-configuration-of-netagent.md
+      - Steps for Integration with Port Mirroring: na-guide-steps-for-integration-with-port-mirroring.md
+    - Supervisor Agent:
+      - supervisor-agent/index.md
+      - Supervisor Installation and Configuration Guide:
+        - supervisor-installation-and-configuration-guide/index.md
+        - Introduction: supervisor-installation-and-configuration-guide-introduction.md
+        - Installing Supervisor: installing-supervisor.md
+        - Deploying Supervisor in the App Server: deploying-supervisor-in-the-app-server.md
+        - CC API for Discovery Agent Scheduler: cc-api-for-discovery-agent-scheduler.md
+    - HEAL Agent Installation Guide:
+      - heal-agent-installation-guide/index.md
+      - Configure HEAL Modules:
+        - configure-heal-modules/index.md
+        - Configuration Details: configuration-details.md
+        - Monitor-JVM Installer: monitor-jvm-installer.md
+        - Upgrade of Monitor-JVM: upgrade-of-monitor-jvm.md
+      - Introduction: heal-agent-installation-guide-introduction.md
+      - HEAL Agent Installation on AIX, Linux, and Solaris: heal-agent-installation-on-aix-linux-and-solaris.md
+      - Deploy HEAL Agent: heal-agent-installation-guide-deploy-heal-agent.md
+      - HEAL Agent Installation on Windows: heal-agent-installation-guide-heal-agent-installation-on-windows.md
+      - Verify the HEAL Agent Deployment: operations-verification-commands.md
+    - Agent Maintenance Tool Guide:
+      - agent-maintenance-tool-guide/index.md
+      - 'Agent Maintenance Tool: Introduction': agent-maintenance-tool-guide-introduction.md
+      - 'Agent Maintenance Tool: Command Structure': agent-maintenance-tool-guide-command-structure.md
+      - Install Agent: agent-maintenance-tool-guide-install-agent.md
+      - Agent Configuration: agent-maintenance-tool-guide-agent-configuration.md
+      - Upgrade Agent: agent-maintenance-tool-guide-upgrade-agent.md
+      - 'Agent Maintenance Tool: Agent File': agent-maintenance-tool-guide-agent-file.md
+      - Uninstall Agent: agent-maintenance-tool-guide-uninstall-agent.md
+      - Generating the Multi-Command File: agent-maintenance-tool-guide-generating-the-multi-command-file.md
+    - JIM Agent Installation & Configuration Guide:
+      - jim-agent-installation-and-configuration-guide/index.md
+      - Introduction: jim-agent-installation-configuration-guide-introduction.md
+      - Prerequisites: jim-agent-installation-configuration-guide-prerequisites.md
+      - Installing Java Agent in WebSphere: installing-java-agent-in-websphere.md
+      - Installing Java Agent in Apache Tomcat: installing-java-agent-in-apache-tomcat.md
+      - Installation on Non-Kubernetes (VM) Hosts: installation-on-non-kubernetes-vm-hosts.md
+      - Creating Jaeger and OpenSearch Dashboards: creating-jaeger-and-opensearch-dashboards.md
+      - Troubleshoot JIM Issue: troubleshoot-jim-issue.md
+    - EUM Installation & Integration Guide:
+      - eum-installation-and-integration-guide/index.md
+      - Architecture and Prerequisites: architecture-and-prerequisites.md
+      - EUM Overhead Data: heal-end-user-monitoring-guide-eum-overhead-data.md
+      - Backend Configuration for OTEL Data Ingestion: backend-configuration-for-otel-data-ingestion.md
+      - Deploying the Grafana Dashboard: heal-end-user-monitoring-guide-deploying-the-grafana-dashboard.md
+    - Mobile SDK Integration Guides:
+      - mobile-sdk-integration-guides/index.md
+      - Flutter SDK Integration: heal-apm-mobile-flutter-sdk-integration.md
+      - React Native SDK Integration: react-native-sdk-integration.md
+      - Native Android SDK Integration: native-android-sdk-integration.md
+      - Native iOS SDK Integration: native-ios-sdk-integration.md
+      - Native iOS SDK Configuration Reference: heal-apm-mobile-ios-configuration-reference.md
+    - HEAL Agent Installer for Windows (Lite version): agent-installer-windows-lite.md
+    - .NET Intrusive Monitoring Agent Guide: net-intrusive-monitoring-agent-guide.md
+    - Node.js OpenTelemetry Tracing Guide: nodejs-opentelemetry-tracing-guide.md
+    - Apache & IBM HTTP Server OpenTelemetry Web Tracing Guide: web-tracing.md
+    - NGINX OpenTelemetry Web Tracing Guide: nginx-opentelemetry-web-tracing-guide.md
+    - NGINX OpenTelemetry Tracing Deployment Guide (ngx_otel_module): nginx-otel-module-bundle-deployment.md
+    - HEAL Companion Mobile App Backend Setup: heal-mobile-app-backend-setup.md
+    - HEAL Prerequisites for Kubernetes: heal-prerequisites-for-kubernetes.md
+    - OpenShift & Kubernetes Monitoring Deployment Options: heal-apm-deploying-openshift-kubernetes-monitoring.md
+  - Data-source Connector Setup:
+    - data-source-connector-setup/index.md
+    - SAP Connector:
+      - sap-connector/index.md
+      - SAP Connector Prerequisites:
+        - sap-connector-prerequisites/index.md
+        - Client Information Required: sap-connector-prerequisites-client-information-required.md
+        - Adapter Chain Repository: sap-connector-prerequisites-adapter-chain-repository.md
+        - Account Creation in SAP: sap-connector-prerequisites-account-creation-in-sap.md
+      - Setting Up SAP Connector: setting-up-sap-connector.md
+      - Configuring SAP Connector: configuring-sap-connector.md
+      - Configuration of SAP connector using Control Center: configuration-of-sap-connector-using-control-center.md
+      - Key Metrics Details: sap-connector-key-metrics-details.md
+    - SAP HANA Connector:
+      - sap-hana-connector/index.md
+      - SAP HANA Prerequisites: sap-hana-prerequisites.md
+      - Setting Up SAP HANA Connector: setting-up-sap-hana-connector.md
+      - Configuring SAP HANA Connector: configuring-sap-hana-connector.md
+      - KPI Details: sap-hana-connector-kpi-details.md
+    - Dynatrace Connector:
+      - dynatrace-connector/index.md
+      - Dynatrace Tables: dynatrace-tables.md
+      - Dynatrace Connector — Prerequisites: dynatrace-connector-prerequisites.md
+      - Setting Up Dynatrace Connector: setting-up-dynatrace-connector.md
+      - Configuring Dynatrace Connector: configuring-dynatrace-connector.md
+      - Post Configurations: post-configurations.md
+    - Kubernetes Connector:
+      - kubernetes-connector/index.md
+      - Kubernetes Connector — Prerequisites: kubernetes-connector-prerequisites.md
+      - Setting Up Kubernetes Connector: setting-up-kubernetes-connector.md
+      - Configuring Kubernetes Connector: configuring-kubernetes-connector.md
+    - Azure Connector:
+      - azure-connector/index.md
+      - Azure Connector — Prerequisites: azure-connector-prerequisites.md
+      - Setting Up Azure Connector: setting-up-azure-connector.md
+      - Configuring Azure Connector: configuring-azure-connector.md
+      - Control Center CC Configuration: control-center-cc-configuration.md
+      - Viewing the Data in HEAL UI: viewing-the-data-in-heal-ui.md
+    - AWS Connector:
+      - aws-connector/index.md
+      - AWS Connector — Prerequisites: aws-connector-prerequisites.md
+      - Setting Up AWS Connector: setting-up-aws-connector.md
+      - Configuring AWS Connector: configuring-aws-connector.md
+      - Viewing KPIs: viewing-kpis.md
+    - AppDynamics Connector:
+      - appdynamics-connector/index.md
+      - AppDynamics Connector — Prerequisites: appdynamics-connector-prerequisites.md
+      - Setting Up AppDynamics Connector: setting-up-appdynamics-connector.md
+      - Configuring AppDynamics Connector: configuring-appdynamics-connector.md
+    - HEAL Connectors – Standard Operating Procedure (SOP):
+      - heal-connectors-sop/index.md
+      - Purpose: heal-connectors-sop-purpose.md
+      - Types of HEAL Connectors: heal-connectors-sop-types-of-heal-connectors.md
+      - Standard Installation Procedure (All Connectors): standard-installation-procedure-all-connectors.md
+      - Validation & Go-Live Checklist: heal-connectors-sop-validation-go-live-checklist.md
+    - Elasticsearch Connector:
+      - elasticsearch-connector/index.md
+      - 1. Insert Workers: elasticsearch-connector-insert-workers.md
+      - '6. Define Index Pattern:': elasticsearch-connector-define-index-pattern.md
+      - '8. Map Logscan KPIs to Heal KPIs:': elasticsearch-connector-map-logscan-kpis-to-heal-kpis.md
+      - '9. Map KPIs to Indexes:': elasticsearch-connector-map-kpis-to-indexes.md
+  - ITSM & Ticketing Integrations (UTP):
+    - itsm-ticketing-integrations-utp/index.md
+    - BMC:
+      - bmc/index.md
+      - Setting Up BMC: setting-up-bmc.md
+      - BMC — Configurations for Plugin: configurations-for-plugin.md
+      - BMC — Whitelisting Applications, Services, and KPIs: whitelisting-applications-services-and-kpis.md
+      - BMC — Data Template Usage: data-template-usage.md
+      - BMC — Populate the Hostname in Events: populate-the-hostname-in-events.md
+      - BMC — Configuring the ITSM Anomaly Life Cycle: bmc-itsm-anomaly-life-cycle.md
+    - ServiceNow:
+      - servicenow/index.md
+      - Setting Up ServiceNow: setting-up-servicenow.md
+      - ServiceNow — Configurations for Plugin: servicenow-configurations-for-plugin.md
+      - ServiceNow — Whitelisting Applications, Services, and KPIs: servicenow-whitelisting-applications-services-and-kpis.md
+      - Creating a New User in ServiceNow: creating-a-new-user-in-servicenow.md
+      - Getting ServiceNow Credentials: getting-servicenow-credentials.md
+      - Getting a Webservice Name: getting-a-webservice-name.md
+      - MID Server Installation: mid-server-installation.md
+      - Setting Up Event Collection APIs on MID Server: setting-up-event-collection-apis-on-mid-server.md
+      - ServiceNow — Data Template Usage: servicenow-data-template-usage.md
+      - ServiceNow — Populate the Hostname in Events: servicenow-populate-the-hostname-in-events.md
+    - CA Service Desk:
+      - ca-service-desk/index.md
+      - Setting Up CA Service Desk: setting-up-ca-service-desk.md
+      - CA Service Desk — Configurations for Plugin: configurations-for-plugins.md
+      - CA Service Desk — Whitelisting Applications, Services, and KPIs: ca-service-desk-whitelisting-applications-services-and-kpis.md
+      - CA Service Desk — Whitelisted Status: whitelisted-status.md
+      - CA Service Desk — Data Template Usage: ca-service-desk-data-template-usage.md
+    - ManageEngine:
+      - manageengine/index.md
+      - Setting Up ManageEngine: setting-up-manage-engine.md
+      - ManageEngine — Configurations for Plugin: manage-engine-configurations-for-plugin.md
+      - ManageEngine — Whitelisting Applications, Services, and KPIs: manage-engine-whitelisting-applications-services-and-kpis.md
+      - ManageEngine — Whitelisted Status: manage-engine-whitelisted-status.md
+      - ManageEngine — Data Template Usage: manage-engine-data-template-usage.md
+    - PagerDuty:
+      - pagerduty/index.md
+      - Setting Up PagerDuty: setting-up-pager-duty.md
+      - PagerDuty — Configurations for Plugin: pager-duty-configurations-for-plugin.md
+      - PagerDuty — Whitelisting Applications, Services, and KPIs: pager-duty-whitelisting-applications-services-and-kpis.md
+      - PagerDuty — Whitelisted Status: pager-duty-whitelisted-status.md
+      - PagerDuty — Data Template Usage: pager-duty-data-template-usage.md
+    - SMAX:
+      - smax/index.md
+      - Setting Up SMAX: setting-up-smax.md
+      - SMAX — Configurations for Plugin: configurations-for-the-plugin.md
+      - SMAX — Whitelisting Applications, Services, and KPIs: smax-whitelisting-applications-services-and-kpis.md
+      - SMAX — Whitelisted Status: smax-whitelisted-status.md
+      - SMAX — Data Template Usage: using-data-template-for-smax.md
+  - HEAL AIOps Installation & Configuration:
+    - heal-aiops-installation-and-configuration/index.md
+    - AIOps Configuration & Validation:
+      - aiops-configuration-and-validation/index.md
+      - Review AIOps Deployment Requirements: heal-aiops-installation-guide-introduction.md
+      - Configure and Validate Event Correlation: heal-aiops-installation-guide-post-installation.md
+      - Post-installation Checks for AIOps and RCA Assist: heal-aiops-installation-guide-troubleshooting-steps.md
+    - Capacity Forecasting Deployment Requirements:
+      - capacity-forecasting-deployment-requirements/index.md
+      - Analytics and Integration Architecture: cfg-architecture.md
+      - Capacity Forecasting Sizing Requirements: cfg-hardware-requirements.md
+      - Capacity Forecasting Data Requirements: cfg-data-processing-requirements.md
+      - Connector Data Prerequisites for Capacity Forecasting: cfg-prerequisites-for-data-integration.md
+      - Capacity Forecasting KPI Mapping Reference: cfg-kpis.md
+      - Services Used by Capacity Forecasting: cfg-heal-services.md
+  - Module Configuration:
+    - module-configuration/index.md
+    - HEAL Services:
+      - heal-services/index.md
+      - HEAL Services Overview: heal-services-heal-services-overview.md
+      - A1 Event Handler: heal-services-percona-introduction.md
+      - Action Detector: heal-services-action-detector.md
+      - Advanced Analytics DS: heal-services-advanced-analytics-ds.md
+      - Computed Service: heal-services-computed-service.md
+      - Control Center Service: heal-services-control-center-service.md
+      - Data Emitter: heal-services-data-emitter.md
+      - Data Receiver: heal-services-data-receiver.md
+      - Event Detector: hardware-requirements-for-event-detector.md
+      - HEAL UI Service: heal-services-heal-ui-service.md
+      - Incident Management Broker: heal-services-incident-management-broker.md
+      - Job Executor: heal-services-job-executor.md
+      - MLWB: heal-services-mlwb.md
+      - Notification Processor: heal-services-notification-processor.md
+      - Redis Microservice: heal-services-redis-microservice.md
+      - Reporting Service: heal-services-reporting-service.md
+      - Rules Engine: heal-services-rules-engine.md
+      - Scheduler Service: heal-services-scheduler-service.md
+      - Signal Detector: heal-services-signal-detector.md
+      - Supervisor Controller: heal-services-supervisor-controller.md
+      - Change a Service's Log Level at Runtime: heal-services-change-log-level.md
+    - HEAL OpenSearch Guide:
+      - heal-opensearch-guide/index.md
+      - OpenSearch Behavior: os-guide-opensearch-behavior.md
+      - OpenSearch Zoning Configuration: os-guide-opensearch-zoning-configuration.md
+      - OpenSearch Configuration: os-guide-opensearch-configuration.md
+      - OpenSearch Replication: os-guide-opensearch-replication.md
+      - Steps to Load OpenSearch Templates Manually: os-guide-steps-to-load-opensearch-templates-manually.md
+      - Configuring Misc Zoning in OpenSearch: os-guide-configuring-misc-zoning-in-opensearch.md
+      - Data Center (DC) and Disaster Recovery (DR) Drill Steps: os-guide-dc-and-dr-drill-steps.md
+      - OpenSearch Important API Commands: os-guide-opensearch-important-api-commands.md
+      - OpenSearch Snapshot and Restore: os-guide-opensearch-snapshot-and-restore.md
+      - Steps to Change the Password for the User Admin: os-guide-steps-to-change-the-password-for-the-user-admin.md
+      - Managing HEAL OpenSearch Index State Management (ISM) Policies: os-guide-managing-ism-policies.md
+      - HEAL OpenSearch Guide — Consul Keys: os-guide-consul-keys.md
+    - HAProxy Guide:
+      - haproxy-guide/index.md
+      - Introduction: module-configuration-haproxy-guide-introduction.md
+      - HAProxy Firewall Port Requirements: haproxy-firewall-port-requirements.md
+    - Pyroscope Guide:
+      - pyroscope-guide/index.md
+      - Introduction: pyroscope-guide-introduction.md
+      - Pyroscope Server: pyroscope-guide-pyroscope-server.md
+      - NGINX: pyroscope-guide-nginx.md
+    - Uptime & Downtime Report Configuration:
+      - uptime-and-downtime-report-configuration/index.md
+      - Prerequisites: custom-reports-prerequisites.md
+      - Verify: custom-reports-verify.md
+    - Redis:
+      - redis/index.md
+      - Standalone Mode: redis-standalone-mode.md
+      - Stitching Keys TTL: redis-stitching-keys-ttl.md
+      - Redis Cluster and Consul Keys: redis-cluster-and-consul-keys.md
+    - Roll-Up Data Guide:
+      - roll-up-data-guide/index.md
+      - 'Roll-Up Data Guide: Overview': roll-up-data-guide-overview.md
+      - Roll-Up Database Changes & Queries: roll-up-data-guide-db-changes-and-queries.md
+      - Roll-Up Consul Keys and Verification: roll-up-data-guide-consul-keys.md
+    - Secure Configuration Guide:
+      - secure-configuration-guide/index.md
+      - 'Secure Configuration Guide: Overview': heal-secure-configuration-document.md
+      - OpenSearch Secure Configuration: heal-secure-configuration-document-opensearch.md
+      - Percona Secure Configuration: heal-secure-configuration-document-percona.md
+      - Redis Secure Configuration: heal-secure-configuration-document-redis.md
+    - Percona Guide: percona-guide.md
+    - Segregate Data Receiver Traffic by Account: data-receiver-segregation-config-guide.md
+  - Upgrade & Migration:
+    - upgrade-and-migration/index.md
+    - Upgrading to HEAL v2.4.2:
+      - upgrading-to-heal-v2-4-2-guide/index.md
+      - Introduction: upg241-introduction.md
+      - Architecture Overview: upg241-architecture-overview.md
+      - Prerequisites: upg241-prerequisites.md
+      - Upgrade from HEAL v2.3.4 to HEAL v2.4.2: upg241-upgrade-from-heal-v2-3-4-to-heal-v2-4-1.md
+      - Installation: upg241-installation.md
+      - Post Installation: upg241-post-installation.md
+      - Configure External Dashboards: configure-external-dashboards.md
+      - Migrating HEAL to TLS 1.3: migrating-heal-to-tls-1-3.md
+      - Additional Node Configuration: upg241-additional-node-configuration.md
+      - Upgrade Issues and Resolutions: upg241-upgrade-issues-and-resolutions.md
+      - Uninstallation: upg241-uninstallation.md
+      - FAQs: upg241-faqs.md
+    - Migrate HEAL from Podman to Docker:
+      - migrate-heal-from-podman-to-docker/index.md
+      - Podman-to-Docker Migration Prerequisites: p2d-pre-requisites.md
+      - Migrate HEAL from Podman to Docker: p2d-procedure.md
+    - Multi-Level Signal Escalation:
+      - multi-level-signal-escalation-deployment/index.md
+      - Signal Escalation — Database Configuration: signal-escalation-database-configuration.md
+    - Deploying a Patch for HEAL Module: deploying-a-patch-for-heal-module.md
+    - Pre-Upgrade Backups: platform-installation-setup-prerequisites.md
+    - Upgrade Percona to v8.4.8 (HEAL v2.3.2 to v2.3.4): upgrade-percona-to-v8-4-8.md
+    - HEAL Patch Management: heal-patch-management.md
+  - Backup & Disaster Recovery:
+    - backup-and-disaster-recovery/index.md
+    - Jaeger Trace Snapshot and Restore through NFS Mount: os-snapshot-and-restore-through-nfs-mount.md
+    - DC–DR Switchover and Switchback SOP: dc-dr-switchover-and-switchback-sop.md
+  - Uninstallation Guide:
+    - uninstallation-guide/index.md
+    - JIM & EUM Integration Removal (Linux):
+      - jim-eum-integration-removal/index.md
+      - JIM Removal and EUM Web-Server Cleanup: jim-removal-and-eum-web-server-cleanup.md
+      - EUM/DEM Backend Cleanup and Validation: eum-dem-backend-cleanup-and-validation.md
+    - HEAL Complete Uninstallation Guide: heal-complete-uninstallation-guide.md
+    - Post-Uninstallation Validation & Cleanup: post-uninstallation-validation-and-cleanup.md
+  - Grafana:
+    - grafana/index.md
+    - Install the Grafana Polystat Panel Plugin: install-the-grafana-polystat-panel-plugin.md
+- Administration Guide:
+  - administration/index.md
+  - Control Center Overview & Task Index:
+    - control-center-administration-guide/index.md
+    - Control Center Overview: control-center-overview.md
+  - Accounts, Users & Access:
+    - admin-accounts-users-access/index.md
+    - User Access Management:
+      - user-access-management/index.md
+      - 'User Access Management: Introduction': user-access-management-introduction.md
+      - Managing Users: managing-users.md
+    - Authentication & Sessions (Keycloak):
+      - security-and-access/index.md
+      - Keycloak Administration Console: keycloak-administration-console.md
+      - Password Policy: password-policy.md
+      - Session Timeouts and Concurrent-Session Limits: heal-ui-security.md
+    - Create and manage accounts: control-center-administration-guide-account.md
+    - Audit Trail: audit-trail.md
+    - Configure account mail, SMS, license and notification preferences: account-settings.md
+  - Topology & Discovery:
+    - admin-topology-discovery/index.md
+    - Auto Discovery of Target Components:
+      - auto-discovery-of-target-components/index.md
+      - 'Auto Discovery of Target Components: Introduction': auto-discovery-of-target-components-introduction.md
+      - Managing Hosts: managing-hosts.md
+      - Ignored Entities: ignored-entities.md
+      - Mapping Instances to System: mapping-instances-to-system.md
+    - Managing Applications: managing-applications.md
+    - Managing Services: managing-services.md
+    - Managing Component Instances: managing-component-instances.md
+    - Managing Connections: managing-connections.md
+    - Uploading CSV: uploading-csv.md
+    - Instance Attributes: instances-attributes.md
+  - Agents & Data Collection:
+    - admin-agents-data-collection/index.md
+    - Supporting Additional Components:
+      - supporting-additional-components/index.md
+      - Supporting Apache ActiveMQ: supporting-apache-activemq.md
+      - Supporting Cloudant DB Component: supporting-cloudant-db-component.md
+      - Supporting DB2 Component: supporting-db2-component.md
+      - Supporting .NET Component: supporting-dotnet-component.md
+      - Supporting Elasticsearch Component: supporting-elasticsearch-component.md
+      - Supporting F5 Load Balancer: supporting-f5-load-balancer.md
+      - Supporting FFDC Log Monitoring: supporting-ffdc-log-monitoring.md
+      - Supporting Finacle Component: supporting-finacle-component.md
+      - Supporting GemFire Locator: supporting-gemfire-locator.md
+      - Supporting GemFire Server: supporting-gemfire-server.md
+      - Supporting HAProxy Component: supporting-haproxy-component.md
+      - Supporting IBM HTTP Server Component: supporting-ibm-http-server-component.md
+      - Supporting IBM MQ Component: supporting-ibm-mq-component.md
+      - Supporting IBM Storage Component: supporting-ibm-storage-component.md
+      - Supporting IIB Component: supporting-iib-component.md
+      - Supporting IIB Connector: supporting-iib-connector.md
+      - Supporting IPCQ Component: supporting-ipcq-component.md
+      - Supporting Kafka Component: supporting-kafka-component.md
+      - Supporting KeyDB Component: supporting-keydb-component.md
+      - Supporting Logstash Component: supporting-logstash-component.md
+      - Supporting MariaDB Component: supporting-maria-db-component.md
+      - Supporting MongoDB Component: supporting-mongo-db-component.md
+      - Supporting NGINX Component: supporting-nginx-component.md
+      - Supporting Node.js Component: supporting-node-js-component.md
+      - Supporting PostgreSQL Component: supporting-postgre-sql-component.md
+      - Supporting Power BI Component: supporting-power-bi-component.md
+      - Supporting SUSE Linux Host: supporting-suse-linux-host.md
+      - Supporting WebSphere Component: supporting-websphere-component.md
+      - SNMP Configuration Guide: snmp-configuration-guide.md
+    - Data Collection Alert Module: data-collection-alert-module.md
+    - Mapping Agents to Instances: mapping-agents-to-instances.md
+    - Configuring Agents: configuring-agents.md
+    - Java Intrusive Agent Setting: java-intrusive-agent-setting.md
+    - Agent Status: agent-status.md
+    - Agent Heartbeat: agent-heartbeat.md
+    - Data Collection: data-collection.md
+  - Monitoring & Anomaly Configuration:
+    - admin-monitoring-anomalies/index.md
+    - Configuration Watch:
+      - configuration-watch-x/index.md
+      - ConfigWatch Configuration: administration-configwatch-configuration.md
+    - Multi-Level Thresholds:
+      - thresholds-anomaly-settings/index.md
+      - About multi-level thresholds: mltg-about-multi-level-thresholds.md
+      - Set severity levels and closure counts for an account: mltg-set-account-anomaly-settings.md
+      - Set anomaly settings for an application or a service: mltg-set-anomaly-settings.md
+      - Set KPI thresholds for a service: mltg-set-service-thresholds.md
+      - Set the severity for availability KPIs: mltg-set-availability-severity.md
+      - Set or remove a threshold for an instance KPI: mltg-set-instance-kpi-threshold.md
+      - Set thresholds for group KPI attributes: mltg-set-group-kpi-thresholds.md
+      - Set your signal notification preferences: mltg-set-notification-preferences.md
+      - Check anomalies after you change thresholds: mltg-check-anomalies.md
+      - Find and read a signal in the Classic HEAL UI: mltg-read-signals.md
+      - Read the KPI charts of an instance or a cluster: mltg-read-kpi-charts.md
+      - How HEAL evaluates multi-level thresholds: mltg-how-heal-evaluates-thresholds.md
+      - Troubleshoot multi-level thresholds: mltg-troubleshoot.md
+      - Review threshold settings after you upgrade to v2.4.2: mltg-review-after-upgrade.md
+    - KPI Details For Instances:
+      - kpi-details-for-instances/index.md
+      - Editing KPI Metric Details: editing-kpi-metric-details.md
+      - Editing Group Values: editing-group-values.md
+    - Managing Metrics:
+      - managing-metrics/index.md
+      - Metrics Overview & Navigation: metrics-overview-and-navigation.md
+      - Standard Metrics & Filtering: standard-metrics-and-filtering.md
+      - Creating Custom Metrics: creating-custom-metrics.md
+      - Managing Custom Metrics: managing-custom-metrics.md
+      - Creating a Computed Metric: creating-a-computed-metric.md
+      - Viewing Computed Metrics: viewing-computed-metrics.md
+      - Managing Computed Metrics: managing-computed-metrics.md
+    - Request Configuration:
+      - request-configuration/index.md
+      - 'Request Configuration: Navigation Path': request-configuration-navigation-path.md
+      - Edit Request Rules: edit-request-rules.md
+      - Edit Request Classification: edit-request-classification.md
+    - Managing Categories: categories.md
+    - FileWatch Configuration: administration-filewatch-configuration.md
+    - Folder Monitoring: administration-folder-monitoring.md
+    - Ping Status: administration-ping-status.md
+    - URL & API Monitor Configuration: administration-url-api-monitor-configuration.md
+    - Tagging and Grouping: tagging-and-grouping.md
+    - Transactions Monitoring: transactions-monitoring.md
+    - Transaction Response Time in Percentiles: transaction-response-time-in-percentiles.md
+    - Transactions Audit Data: transactions-audit-data.md
+    - Monitor and Retrigger Roll-Up Jobs: monitor-and-retrigger-roll-up-jobs.md
+  - Notification Delivery & Escalation:
+    - control-center-configuration-tasks/index.md
+    - Signal Notifications Templates:
+      - signal-notifications-templates/index.md
+      - When notifications fire: signal-notifications-templates-when-notifications-fire.md
+      - 'Email sample: Lead Problem Closed': signal-notifications-templates-email-sample-lead-problem-closed.md
+    - Application Notification Preferences & APIs: application-notification-preferences-and-apis.md
+    - Configuring Signal Escalation in the Control Center: configuring-signal-escalation-control-center.md
+  - Maintenance & Forensics:
+    - admin-maintenance-forensics/index.md
+    - Maintenance Window:
+      - maintenance-window/index.md
+      - 'Maintenance Window: Introduction': maintenance-window-introduction.md
+      - Setting an Ad Hoc Maintenance Window: setting-an-ad-hoc-maintenance-window.md
+      - Maintenance Windows and Anomalies: maintenance-windows-and-anomalies.md
+    - Excluding or Including KPIs from Maintenance: excluding-or-including-kpis-from-maintenance.md
+    - Forensics: forensics.md
+    - Configuring Forensic Action Instance Wise: configuring-forensic-action-instance-wise.md
+- User Guide:
+  - user-guide/index.md
+  - Navigation & Preferences:
+    - navigation/index.md
+    - Navigating to the HEAL UI: navigating-to-the-heal-ui.md
+    - Setting Date and Time: setting-date-and-time.md
+    - Time Zones: time-zones.md
+    - My Profile and Preferences: my-profile-and-preferences.md
+    - Signal Notifications: signal-notifications.md
+    - Configuring Email Notifications for Multi-Level Escalation in HEAL UI: configuring-email-and-escalation-notifications.md
+  - Dashboards & Application Health:
+    - dashboards/index.md
+    - Application health across interfaces: application-health-across-interfaces.md
+    - Viewing Application Health: viewing-application-health.md
+    - Viewing HEAL Platform Health: heal-health-kpis.md
+  - Applications, Services & KPIs:
+    - services-tab/index.md
+    - Service Details:
+      - service-details/index.md
+      - Component KPIs:
+        - component-kpis/index.md
+        - Component KPIs Overview: component-kpis-supported-components.md
+        - Viewing MongoDB KPIs: component-kpis-mongodb.md
+        - Viewing MariaDB KPIs: component-kpis-mariadb.md
+        - Viewing Cloudant DB KPIs: component-kpis-cloudant-db.md
+        - Viewing KeyDB KPIs: component-kpis-keydb.md
+        - Viewing IBM HTTP Server KPIs: component-kpis-ibm-http-server.md
+        - Viewing WebSphere KPIs: component-kpis-websphere.md
+        - Viewing FFDC Log Monitoring KPIs: component-kpis-ffdc-log-monitoring.md
+        - Viewing NGINX KPIs: component-kpis-nginx.md
+        - Viewing DOTNET KPIs: component-kpis-dotnet.md
+        - Viewing Apache ActiveMQ KPIs: component-kpis-apache-activemq.md
+        - Viewing IIB Connector KPIs: component-kpis-iib-connector.md
+        - Viewing IBM Storage KPIs: component-kpis-ibm-storage.md
+        - Viewing JMX MBean KPIs: component-kpis-jmx-mbeans.md
+      - Service Details Overview: viewing-service-details-what-you-can-do-here.md
+      - Heat Maps & Maintenance: viewing-service-details-monthly-heat-map-data.md
+      - KPI Data at Cluster and Instance Level: viewing-kpi-data-cluster-instance.md
+      - Searching and Analyzing KPIs: viewing-service-details-search-metrics-and-categories.md
+      - Viewing Availability KPIs: viewing-availability-kpi.md
+    - Application Summary: application-summary.md
+    - Mobile App Monitoring Dashboard: mobile-applications-monitoring.md
+  - Transactions & Traces:
+    - request-dashboard/index.md
+    - Investigate a transaction: user-guide-transaction-monitoring.md
+    - Using the Request Dashboard: viewing-request-dashboard-open-the-request-dashboard.md
+    - JIM Code Snapshots & Transaction Audit: viewing-request-dashboard-java-intrusive-monitoring-jim.md
+  - Incidents, Signals & Root Cause:
+    - signals-tab/index.md
+    - Incident Investigation:
+      - new-ui-incidents/index.md
+      - Early Warning: early-warning.md
+      - Incident Details: incident-details.md
+      - Root Cause Analysis: root-cause-analysis.md
+      - Event Correlation: event-correlation.md
+      - Anomaly Detection: anomaly-detection-ad.md
+      - Gen AI Assistant (HEAL Chatbot): gen-ai-assistant-heal-chatbot.md
+    - Signals List:
+      - signals-list/index.md
+      - Using the Signals List: navigating-signal-tab-what-you-can-do-here.md
+      - Signal Severity, Status & Filters: navigating-signal-tab-signal-severity.md
+    - Incidents and signals across interfaces: incidents-and-signals-across-interfaces.md
+    - Signals & Events: user-guide-signals-events.md
+    - Viewing an Early Warning Report: view-early-warning-report.md
+    - Viewing a Problem Report: view-problem-report.md
+    - Using the Root Cause Walk: using-the-root-cause-walk.md
+    - Viewing Solution Recommendations: view-solution-recommendation.md
+    - Viewing ML Insights in Signal Reports: view-ml-insights.md
+    - Viewing Forensics: viewing-forensics.md
+    - Reading an Anomaly: reading-an-anomaly.md
+  - Capacity Planning:
+    - new-ui-capacity/index.md
+    - Viewing Capacity Trend: viewing-capacity-trend.md
+    - Viewing Capacity Heat Map: viewing-capacity-heat-map.md
+    - Generating Capacity Forecast: generating-capacity-forecast.md
+    - KPI in Heat Map: cfg-kpi-in-heat-map.md
+    - MLE Automatic Transaction Trend Prediction: cfg-mle-automatic-transaction-trend-prediction.md
+  - Configuration & File Changes:
+    - configwatch-filewatch/index.md
+    - Configuration Watch Overview: configuration-watch.md
+    - File, Query & Property Watchers: configuration-watch-watchers.md
+    - Comparing Configuration Changes: configuration-watch-compare-changes.md
+    - Viewing ConfigWatch and FileWatch Data: viewing-configwatch-filewatch-data.md
+    - Searching and Exporting Configuration Data: heal-apm-configwatch-filewatch-searching-for-specific-metrics.md
+  - Reports & ML Insights:
+    - reports-tab/index.md
+    - ML Insights:
+      - ml-insights/index.md
+      - Viewing the ML Insights Dashboard: viewing-mle-insights-dashboard.md
+      - Workload Signature Display: workload-signature-display.md
+    - Generate, Schedule & Manage Reports: reports-tab-overview.md
+    - Current-Day Report Reference: current-day-report-reference.md
+    - Day-End Report Reference: day-end-report-reference.md
+  - External Dashboards & Mobile Access:
+    - external-dashboards/index.md
+    - JIM Tracing & Dashboards:
+      - jim-tracing-and-dashboards/index.md
+      - JIM Summary Dashboard: jim-summary-dashboard.md
+      - JIM Deep Dive Dashboards: jim-deep-dive-dashboards.md
+      - JIM Audit Dashboard: jim-audit-dashboard.md
+      - JIM Data in Grafana: jim-data-in-grafana.md
+    - Opening External Dashboards: opening-external-dashboards.md
+    - Batch Job Monitoring: batch-job-monitoring.md
+    - Using the HEAL Mobile App: heal-mobile-application.md
+- Supported Technologies:
+  - supported-technologies/index.md
+  - Component KPI Index (A–Z):
+    - component-kpi-inventory/index.md
+  - Operating Systems:
+    - operating-systems/index.md
+    - AIX: supported-technologies-aix.md
+    - CentOS: supported-technologies-centos.md
+    - RHEL: supported-technologies-rhel.md
+    - Solaris: supported-technologies-solaris.md
+    - HP-UX: supported-technologies-hp-ux.md
+    - Windows: supported-technologies-windows.md
+    - Ubuntu: supported-technologies-ubuntu.md
+    - SUSE Linux: supported-technologies-suse-linux.md
+  - Web Servers:
+    - web-servers/index.md
+    - Apache HTTP Server: supported-technologies-apache-http-server.md
+    - Microsoft IIS: supported-technologies-microsoft-iis.md
+    - IBM HTTP Server (IHS): supported-technologies-ibm-http-server.md
+    - Oracle HTTP Server (OHS): supported-technologies-oracle-http-server.md
+    - NGINX: supported-technologies-nginx.md
+  - Application Servers:
+    - application-servers/index.md
+    - Apache Tomcat: supported-technologies-apache-tomcat.md
+    - JBoss: supported-technologies-jboss.md
+    - IBM WebSphere: supported-technologies-websphere.md
+    - Oracle WebLogic: supported-technologies-weblogic.md
+    - Resin: supported-technologies-resin.md
+    - SAP Server: supported-technologies-sap-netweaver.md
+  - Runtimes & Frameworks:
+    - runtimes-and-frameworks/index.md
+    - Node.js: supported-technologies-node-js-applications.md
+    - Java: supported-technologies-java-applications.md
+    - .NET: supported-technologies-net-applications.md
+    - gRPC: supported-technologies-grpc.md
+    - JPPF Node: kpi-jppf-node.md
+    - JPPF Server: kpi-jppf-server.md
+    - Angular KPI reference: csv-kpi-reference-angular.md
+    - Express Backend KPI reference: csv-kpi-reference-express-backend.md
+    - Quarkus KPI reference: csv-kpi-reference-quarkus.md
+    - Spring Boot KPI reference: csv-kpi-reference-springboot.md
+  - Databases & Data Services:
+    - databases-and-data-services/index.md
+    - Cloudera:
+      - component-kpi-inventory-cloudera/index.md
+      - Cloudera ATLAS KPI reference: csv-kpi-reference-cloudera-atlas.md
+      - Cloudera Cluster KPI reference: csv-kpi-reference-cloudera-cluster.md
+      - Cloudera CORE SETTINGS KPI reference: csv-kpi-reference-cloudera-core-settings.md
+      - Cloudera CRUISE CONTROL KPI reference: csv-kpi-reference-cloudera-cruise-control.md
+      - Cloudera FLINK KPI reference: csv-kpi-reference-cloudera-flink.md
+      - Cloudera HBASE KPI reference: csv-kpi-reference-cloudera-hbase.md
+      - Cloudera HDFS KPI reference: csv-kpi-reference-cloudera-hdfs.md
+      - Cloudera Hive KPI reference: csv-kpi-reference-cloudera-hive.md
+      - Cloudera HUE KPI reference: csv-kpi-reference-cloudera-hue.md
+      - Cloudera ICEBERG REPLICATION KPI reference: csv-kpi-reference-cloudera-iceberg-replication.md
+      - Cloudera Impala KPI reference: csv-kpi-reference-cloudera-impala.md
+      - Cloudera KAFKA KPI reference: csv-kpi-reference-cloudera-kafka.md
+      - Cloudera KNOX KPI reference: csv-kpi-reference-cloudera-knox.md
+      - Cloudera KUDU KPI reference: csv-kpi-reference-cloudera-kudu.md
+      - Cloudera NIFI KPI reference: csv-kpi-reference-cloudera-nifi.md
+      - Cloudera NIFIREGISTRY KPI reference: csv-kpi-reference-cloudera-nifiregistry.md
+      - Cloudera Nodes KPI reference: csv-kpi-reference-cloudera-nodes.md
+      - Cloudera OOZIE KPI reference: csv-kpi-reference-cloudera-oozie.md
+      - Cloudera OZONE KPI reference: csv-kpi-reference-cloudera-ozone.md
+      - Cloudera QUERY PROCESSOR KPI reference: csv-kpi-reference-cloudera-query-processor.md
+      - Cloudera QUEUEMANAGER KPI reference: csv-kpi-reference-cloudera-queuemanager.md
+      - Cloudera RANGER KPI reference: csv-kpi-reference-cloudera-ranger.md
+      - Cloudera RANGER KMS KPI reference: csv-kpi-reference-cloudera-ranger-kms.md
+      - Cloudera SCHEMAREGISTRY KPI reference: csv-kpi-reference-cloudera-schemaregistry.md
+      - Cloudera SOLR KPI reference: csv-kpi-reference-cloudera-solr.md
+      - Cloudera Spark KPI reference: csv-kpi-reference-cloudera-spark.md
+      - Cloudera SQL STREAM BUILDER KPI reference: csv-kpi-reference-cloudera-sql-stream-builder.md
+      - Cloudera SQOOP CLIENT KPI reference: csv-kpi-reference-cloudera-sqoop-client.md
+      - Cloudera STREAMS MESSAGING MANAGER KPI reference: csv-kpi-reference-cloudera-streams-messaging-manager.md
+      - Cloudera STREAMS REPLICATION MANAGER KPI reference: csv-kpi-reference-cloudera-streams-replication-manager.md
+      - Cloudera TEZ KPI reference: csv-kpi-reference-cloudera-tez.md
+      - Cloudera YARN KPI reference: csv-kpi-reference-cloudera-yarn.md
+      - Cloudera ZOOKEEPER KPI reference: csv-kpi-reference-cloudera-zookeeper.md
+    - Data Warehousing & Analytics:
+      - component-kpi-inventory-databases-storage-and-messaging/index.md
+      - DataLakehouse API Analytics KPI reference: csv-kpi-reference-datalakehouse-api-analytics.md
+      - IBM IAS KPI reference: csv-kpi-reference-ibm-ias.md
+      - Oracle Exadata KPI reference: csv-kpi-reference-oracle-exadata.md
+      - TrinoDB KPI reference: csv-kpi-reference-trinodb.md
+    - MySQL: supported-technologies-mysql-percona.md
+    - Oracle Database: supported-technologies-oracle-database.md
+    - IBM DB2: supported-technologies-db2.md
+    - Elasticsearch: supported-technologies-elasticsearch.md
+    - Microsoft SQL Server: supported-technologies-microsoft-sql-server.md
+    - Apache Cassandra: supported-technologies-cassandra.md
+    - PostgreSQL: supported-technologies-postgresql.md
+    - MariaDB: supported-technologies-mariadb.md
+    - Redis: supported-technologies-redis.md
+    - MongoDB: supported-technologies-mongodb.md
+    - IBM Cloudant: supported-technologies-cloudant.md
+    - SAP HANA: supported-technologies-sap-hana.md
+    - KeyDB: supported-technologies-keydb.md
+    - GemFire Server: kpi-gemfire-server.md
+    - GemFire Locator: kpi-gemfire-locator.md
+    - Coherence KPI reference: csv-kpi-reference-coherence.md
+    - Elasticsearch Cluster KPI reference: csv-kpi-reference-elasticsearchcluster.md
+    - Oracle GoldenGate KPI reference: csv-kpi-reference-oracle-goldengate.md
+  - Messaging & Middleware:
+    - messaging-and-middleware/index.md
+    - Oracle Tuxedo: supported-technologies-tuxedo.md
+    - Apache ZooKeeper: supported-technologies-zookeeper.md
+    - IBM Integration Bus (IIB): supported-technologies-iib.md
+    - IBM MQ: supported-technologies-ibm-mq.md
+    - RabbitMQ: supported-technologies-rabbitmq.md
+    - Kafka Server: supported-technologies-kafka-server.md
+    - Kafka Producer: supported-technologies-kafka-producer.md
+    - Kafka Consumer: supported-technologies-kafka-consumer.md
+    - Solace: supported-technologies-solace.md
+    - Apache ActiveMQ: supported-technologies-activemq.md
+    - Microsoft Message Queuing (MSMQ): supported-technologies-msmq.md
+    - Kafka MirrorMaker KPI reference: csv-kpi-reference-kafka-mirromaker.md
+    - Kafka Raft KPI reference: csv-kpi-reference-kafka-raft.md
+  - Containers & Orchestration:
+    - st-containers-cloud/index.md
+    - Kubernetes Workload Integrations:
+      - component-kpi-inventory-cloud-and-container-platforms/index.md
+      - Istio KPI reference: csv-kpi-reference-istio.md
+      - Kube AMQ KPI reference: csv-kpi-reference-kube-amq.md
+      - Kube Infinispan KPI reference: csv-kpi-reference-kube-infinispan.md
+      - Kube WAS Liberty KPI reference: csv-kpi-reference-kube-was-liberty.md
+    - Kubernetes Pod: kpi-kubernetes-pod.md
+    - Kubernetes Cluster KPI reference: csv-kpi-reference-kubernetes-cluster.md
+    - Kubernetes Node KPI reference: csv-kpi-reference-kubernetes-node.md
+    - Nomad KPI reference: csv-kpi-reference-nomad.md
+  - Cloud Platforms:
+    - cloud-platforms/index.md
+    - AWS: supported-technologies-aws.md
+    - Azure App: supported-technologies-azure-app.md
+    - Azure VM: supported-technologies-azure-vm.md
+    - Azure API Management (APIM) KPI reference: csv-kpi-reference-azure-api-management-apim.md
+    - Azure Blob Storage KPI reference: csv-kpi-reference-azure-blob-storage.md
+    - Azure Event Hub KPI reference: csv-kpi-reference-azure-event-hub.md
+    - Azure Functions KPI reference: csv-kpi-reference-azure-functions.md
+    - Azure SQL Database KPI reference: csv-kpi-reference-azure-sql-database.md
+  - Network, Load Balancing & Storage:
+    - network-load-balancing-and-storage/index.md
+    - Network Monitoring Integrations:
+      - component-kpi-inventory-networks-and-load-balancers/index.md
+      - BMC Entuity KPI reference: csv-kpi-reference-bmc-entuity.md
+      - Motadata Load Balancer KPI reference: csv-kpi-reference-motadata-loadbalancer.md
+      - Motadata Router KPI reference: csv-kpi-reference-motadata-router.md
+      - Motadata Switch KPI reference: csv-kpi-reference-motadata-switch.md
+      - Riverbed KPI reference: csv-kpi-reference-riverbed.md
+    - IBM Storage: supported-technologies-ibm-storage.md
+    - HAProxy: supported-technologies-haproxy.md
+    - HPE Storage: supported-technologies-hpe-storage.md
+    - FS1 Storage: supported-technologies-fs1-storage.md
+    - SNMP Storage: supported-technologies-snmp-storage.md
+    - SNMP Load Balancer: supported-technologies-snmp-load-balancer.md
+    - F5 Load Balancer: supported-technologies-f5-load-balancer.md
+    - Brocade SAN Switch: supported-technologies-brocade-san-switch.md
+    - SNMP Switch: supported-technologies-snmp-switch.md
+    - SNMP Firewall: supported-technologies-snmp-firewall.md
+    - Cisco Firepower Firewall: supported-technologies-cisco-firepower-firewall.md
+    - Motadata Firewall: supported-technologies-motadata-firewall.md
+    - Radware Rest: kpi-radware-rest.md
+    - SNMP: kpi-snmp.md
+    - Application Gateway KPI reference: csv-kpi-reference-application-gateway.md
+    - Avi Load Balancer KPI reference: csv-kpi-reference-avi-load-balancer.md
+    - Brocade SAN Port KPI reference: csv-kpi-reference-brocade-san-port.md
+    - C8500-12x Router KPI reference: csv-kpi-reference-router-c8500-12x.md
+    - CEPH KPI reference: csv-kpi-reference-ceph.md
+    - Cisco ASR1006-X Router KPI reference: csv-kpi-reference-router-ciscoasr1006-x.md
+    - Cisco Nexus 9000 Switch KPI reference: csv-kpi-reference-switch-cisco-nexus9000.md
+    - DNS Server KPI reference: csv-kpi-reference-dns-server.md
+    - HPE XP8 Storage KPI reference: csv-kpi-reference-hpe-xp8-storage.md
+    - IBM WAS Edge Hardware KPI reference: csv-kpi-reference-ibm-was-edge-hardware.md
+    - IBM WAS Edge Virtual Server KPI reference: csv-kpi-reference-ibm-was-edge-virtual-server.md
+    - SNMP LB KPI reference: csv-kpi-reference-snmp-lb.md
+    - SNMP Router KPI reference: csv-kpi-reference-snmp-router.md
+    - VA KPI reference: csv-kpi-reference-va.md
+    - vADC KPI reference: csv-kpi-reference-vadc.md
+  - Enterprise Applications & Data Tools:
+    - enterprise-applications-and-data-tools/index.md
+    - Application & Workload Metrics:
+      - component-kpi-inventory-applications-and-workloads/index.md
+      - API Monitoring KPI reference: csv-kpi-reference-api-monitoring.md
+      - Application KPIs KPI reference: csv-kpi-reference-applicationkpis.md
+      - Batch Job KPI reference: csv-kpi-reference-batchjob.md
+      - Batch Process KPI reference: csv-kpi-reference-batchprocess.md
+      - Branch Monitoring KPI reference: csv-kpi-reference-branch-monitoring.md
+      - CBS Gateway KPI reference: csv-kpi-reference-cbs-gateway.md
+      - Channel Transactions KPI reference: csv-kpi-reference-channel-transactions.md
+      - EUM Transaction KPI reference: csv-kpi-reference-eum-transaction.md
+      - RTSORA KPI reference: csv-kpi-reference-rtsora.md
+      - Service Transaction KPI reference: csv-kpi-reference-service-transaction.md
+      - Service KPIs KPI reference: csv-kpi-reference-servicekpis.md
+      - Transaction Declines KPI reference: csv-kpi-reference-transactiondeclines.md
+    - Logstash: supported-technologies-logstash.md
+    - Finacle: supported-technologies-finacle.md
+    - Power BI: supported-technologies-power-bi.md
+    - AD KPI reference: csv-kpi-reference-ad.md
+    - ADCS KPI reference: csv-kpi-reference-adcs.md
+    - ADFS KPI reference: csv-kpi-reference-adfs.md
+    - Logstash Service KPI reference: csv-kpi-reference-logstash-service.md
+    - Ollama LLM KPI reference: csv-kpi-reference-ollama-llm.md
+    - Tableau KPI reference: csv-kpi-reference-tableau.md
+  - HEAL Platform Services:
+    - component-kpi-inventory-heal-services/index.md
+    - A1 Event KPI reference: csv-kpi-reference-a1event.md
+    - A1 Event Handler KPI reference: csv-kpi-reference-a1eventhandler.md
+    - Action Detector KPI reference: csv-kpi-reference-actiondetector.md
+    - Advanced Analytics DS KPI reference: csv-kpi-reference-advancedanalyticsds.md
+    - Computed Service KPI reference: csv-kpi-reference-computedservice.md
+    - Control Center KPI reference: csv-kpi-reference-controlcenter.md
+    - Data Aggregator KPI reference: csv-kpi-reference-dataaggregator.md
+    - Data Emitter KPI reference: csv-kpi-reference-dataemitter.md
+    - Data Receiver KPI reference: csv-kpi-reference-datareceiver.md
+    - Event Detector KPI reference: csv-kpi-reference-eventdetector.md
+    - HEAL API Service KPI reference: csv-kpi-reference-healapiservice.md
+    - Job Executor KPI reference: csv-kpi-reference-jobexecutor.md
+    - LLM Integration Service KPI reference: csv-kpi-reference-llmintegrationservice.md
+    - Notification Processor KPI reference: csv-kpi-reference-notificationprocessor.md
+    - Redis Microservice KPI reference: csv-kpi-reference-redismicroservice.md
+    - Reporting Data Service KPI reference: csv-kpi-reference-reportingdataservice.md
+    - Scheduler Service KPI reference: csv-kpi-reference-schedulerservice.md
+    - Signal Detector KPI reference: csv-kpi-reference-signaldetector.md
+    - Supervisor Controller KPI reference: csv-kpi-reference-supervisorcontroller.md
+    - UI Dashboard KPI reference: csv-kpi-reference-uidashboard.md
+  - Monitoring & Automation Tools:
+    - component-kpi-inventory-monitoring-and-automation-tools/index.md
+    - Ansible AWX KPI reference: csv-kpi-reference-ansible-awx.md
+    - AppDynamics KPI reference: csv-kpi-reference-appdynamics.md
+    - AppDynamics App KPI reference: csv-kpi-reference-appdynamics-app.md
+    - Dynatrace KPI reference: csv-kpi-reference-dynatrace.md
+    - Dynatrace JVM App KPI reference: csv-kpi-reference-dynatrace-jvm-app.md
+    - Filebeat KPI reference: csv-kpi-reference-filebeat.md
+    - Fluentd KPI reference: csv-kpi-reference-fluentd.md
+    - Grafana KPI reference: csv-kpi-reference-grafana.md
+    - Jaeger KPI reference: csv-kpi-reference-jaeger.md
+    - Motadata ObserveOps KPI reference: csv-kpi-reference-motadata-observeops.md
+    - OpenTelemetry Collector KPI reference: csv-kpi-reference-otel.md
+    - Stonebranch UDMG KPI reference: csv-kpi-reference-stonebranch-udmg.md
+    - Stonebranch Universal Controller KPI reference: csv-kpi-reference-stonebranch-universal-controller.md
+    - Zabbix KPI reference: csv-kpi-reference-zabbix.md
+  - IPCQ KPIs: kpi-ipcq.md
+  - Transaction KPIs: kpi-transaction.md
+- Agents & Connectors:
+  - agents-and-connectors/index.md
+  - Agents:
+    - agents/index.md
+    - Supervisor: agents-connectors-supervisor.md
+    - Component Agent: agents-connectors-component-agent.md
+    - JIM Agent: agents-connectors-jim-agent.md
+    - Monitor-JVM: agents-connectors-monitor-jvm.md
+    - Forensic Agent: agents-connectors-forensic-agent.md
+    - Discovery Agent: agents-connectors-discovery-agent.md
+    - NetAgent: agents-connectors-netagent.md
+    - .NET Monitoring Agent: agents-connectors-dotnet-agent.md
+    - Log Forwarding (LFA & Rsyslog): agents-connectors-lfa-log-forwarding.md
+  - Data-source Connectors:
+    - data-source-connectors/index.md
+    - SAP Connector: data-source-connector-sap.md
+    - SAP HANA Connector: data-source-connector-sap-hana.md
+    - Dynatrace Connector: data-source-connector-dynatrace.md
+    - Kubernetes Connector: data-source-connector-kubernetes.md
+    - Azure Connector: data-source-connector-azure.md
+    - AWS Connector: data-source-connector-aws.md
+    - AppDynamics Connector: data-source-connector-appdynamics.md
+    - Elasticsearch Connector: data-source-connector-elasticsearch.md
+- Troubleshooting:
+  - troubleshooting/index.md
+  - Common Issues & Symptom Lookup:
+    - common-issues/index.md
+    - Data Collection Issues:
+      - data-collection-issues/index.md
+      - Troubleshooting Missing Data in HEAL: reference-data-collection-issues-data-collection-issues.md
+      - ConfigWatch Data Flow: reference-data-collection-issues-configwatch-data-flow.md
+    - Multi-Level Signal Escalation — Troubleshooting: multi-level-signal-escalation-troubleshooting.md
+    - Troubleshooting Overview: reference-troubleshooting-overview.md
+    - General Troubleshooting: reference-general-troubleshooting.md
+    - Agent Installation Issues: reference-installation-issues.md
+    - Agent Issues: reference-agent-issues.md
+    - UI & Dashboard Issues: reference-ui-dashboard-issues.md
+    - AIOps Issues: reference-aiops-issues.md
+  - Diagnostic Script:
+    - diagnostic-script/index.md
+    - Diagnostic — Prerequisites: diag-guide-prerequisites.md
+    - Preparation Steps: diag-guide-preparation-steps.md
+    - Diagnostic — Configuration: diag-guide-configuration.md
+    - Running the Diagnostic Script: diag-guide-running-the-diagnostic-script.md
+    - Understanding the Output: diag-guide-understanding-the-output.md
+  - Platform:
+    - platform/index.md
+    - Basic Commands:
+      - basic-commands/index.md
+      - Files and Directories: basic-commands-files-and-directories.md
+      - Remove the directory: basic-commands-remove-the-directory.md
+    - HEAL Installation Issues:
+      - heal-installation-issues/index.md
+      - Failure Due to Missing Perl Dependencies: failure-due-to-missing-perl-dependencies.md
+      - Server Unavailable Issues: heal-installation-issues-server-unavailable-issues.md
+      - HEAL v2.4.2 Upgrade Debug Steps: upg241-upgrade-debug-steps.md
+      - Failure Due to Missing Perl Dependencies: heal-installation-issues-failure-due-to-missing-perl-dependencies.md
+    - System and Infrastructure Issues:
+      - system-and-infrastructure-issues/index.md
+      - Var Partition Is Full:
+        - var-partition-is-full/index.md
+        - 'Case 1: Docker/Podman': var-partition-is-full-case-1-docker-podman.md
+        - Issue with User Account Automatic Inactivation: issue-with-user-account-automatic-inactivation.md
+      - Out-of-Memory Issues with Services: out-of-memory-issues-with-services.md
+      - Unassigned Shards Detected: system-and-infrastructure-issues-unassigned-shards-detected.md
+      - Infrastructure and Maintenance Issues: infrastructure-and-maintenance-issues.md
+    - Login and User Interface Issues:
+      - login-and-user-interface-issues/index.md
+      - Unable to Access UI:
+        - unable-to-access-ui/index.md
+        - Check the Status of the UI Service: check-the-status-of-the-ui-service.md
+        - Check the UI Logs For Errors: check-the-ui-logs-for-errors.md
+        - Verifying Correct DNS Entry: verifying-correct-dns-entry.md
+      - Post Login Issues:
+        - post-login-issues/index.md
+        - The UI Appears Blank Post Login: the-ui-appears-blank-post-login.md
+        - Users are not able to open the CF page on Heal UI: users-are-not-able-to-open-the-cf-page-on-heal-ui.md
+      - 'Login Issues: Specific Users Denied Access': login-issues-specific-users-denied-access.md
+      - UI Error Messages: login-and-user-interface-issues-ui-error-messages.md
+    - Keycloak Issues:
+      - keycloak-issues/index.md
+      - Keycloak Accessing Issues:
+        - keycloak-accessing-issues/index.md
+        - Unable to Start Keycloak: unable-to-start-keycloak.md
+        - Password Reset Using Keycloak Admin Page: password-reset-using-keycloak-admin-page.md
+        - Keycloak-CC-UI and CC Logs Access Denied Error: keycloak-cc-ui-and-cc-logs-access-denied-error.md
+      - Keycloak Operational Issues:
+        - keycloak-operational-issues/index.md
+        - Create Multiple Wildfly Services Configuration: create-multiple-wildfly-services-configuration.md
+        - Unable to send an email notification: unable-to-send-an-email-notification.md
+        - Port Status Attributes Cause Error 500 in Control center: port-status-attributes-cause-error-500-in-control-center.md
+        - Unable to Log in as 'appsoneadmin' in HEAL: unable-to-log-in-as-appsoneadmin-in-heal.md
+    - Nomad Issues:
+      - nomad-issues/index.md
+      - Check Nomad Cluster Formation: nomad-issues-check-nomad-cluster-formation.md
+      - Nomad Cluster Leader not Created: nomad-issues-nomad-cluster-leader-not-created.md
+      - 'Nomad Exception: no route to host on one node': nomad-issues-nomad-exception-no-route-to-host-on-one-node.md
+    - Docker Issues: docker-issues.md
+    - Podman Issues: podman-issues.md
+    - Exit Codes: exit-codes.md
+  - Data & Storage:
+    - data-and-storage/index.md
+    - OpenSearch Issues:
+      - opensearch-issues/index.md
+      - Unable to Initiate OpenSearch After Rebooting HEAL Servers: unable-to-initiate-opensearch-after-rebooting-heal-servers.md
+      - Error Occurred while setting ISM Policy for Data Retention in OpenSearch: error-occurred-while-setting-ism-policy-for-data-retention-in-opensearch.md
+      - OpenSearch Unassigned Shards Clearance: opensearch-issues-opensearch-unassigned-shards-clearance.md
+      - OpenSearch Security Initialization Error and Resolution: opensearch-security-initialization-error-and-resolution.md
+    - Percona Issues:
+      - percona-issues/index.md
+      - Out of Memory (OOM) Issues With Percona: percona-issues-out-of-memory-oom-issues-with-percona.md
+      - Disabling the Percona general_log: percona-issues-disabling-the-percona-general-log.md
+      - Data Collection Issue for FI Log KPI in OOB Category: data-collection-issue-for-fi-log-kpi-in-oob-category.md
+      - 'ERROR 1820 (HY000): Reset the Password Issue': percona-issues-error-1820-hy000-reset-the-password-issue.md
+    - RabbitMQ Issues:
+      - rabbitmq-issues/index.md
+      - RabbitMQ Clusters not Forming: rabbitmq-issues-rabbitmq-clusters-not-forming.md
+      - Queue Limit in RabbitMQ for non-HA: rabbitmq-issues-queue-limit-in-rabbitmq-for-non-ha.md
+      - RabbitMQ GUI Access Issue: rabbitmq-issues-rabbitmq-gui-access-issue.md
+    - Redis Issues:
+      - redis-issues/index.md
+      - Redis Cluster Formation Failure: redis-issues-redis-cluster-formation-failure.md
+      - Redis Service Failed to Start: redis-issues-redis-service-failed-to-start.md
+      - Redis Cluster Issue with Memory and Connections: redis-issues-redis-cluster-issue-with-memory-and-connections.md
+    - Grafana Issues:
+      - grafana-issues-x/index.md
+      - Grafana Plugin Not Loading After a HEAL Upgrade: grafana-plugin-not-loading-after-a-heal-upgrade.md
+    - Grafana Issues: grafana-issues.md
+    - Trino Issues: trino-issues.md
+  - Services:
+    - services/index.md
+    - Alerts and Anomaly Issues:
+      - alerts-and-anomaly-issues/index.md
+      - SMS:
+        - sms/index.md
+        - SMS Process: sms-process.md
+        - SMS alerts not working: sms-alerts-not-working.md
+      - Email: alerts-and-anomaly-issues-email.md
+    - Key Performance Indicator (KPI) Issues:
+      - kpi-issues/index.md
+      - Unable to see the Category for Custom KPI: unable-to-see-the-category-for-custom-kpi.md
+      - Resin 2.1.7 Version Application Service Issue: resin-217-version-application-service-issue.md
+    - MLE Issues:
+      - mle-issues/index.md
+      - MLE UI goes blank after refresh: mle-issues-mle-ui-goes-blank-after-refresh.md
+      - MLE Baseline Failed: mle-issues-mle-baseline-failed.md
+    - A1 Event Handler Issues: a1-event-handler-issues.md
+    - Control Center (CC) Issues: cc-issues.md
+    - Data Emitter Issues: data-emitter-issues.md
+    - Data Receiver Issues: data-receiver-issues.md
+    - Dynatrace Connector Guide: dynatrace-connector-guide.md
+    - Event Detector Issues: event-detector-issues.md
+    - Logstash Issues: logstash-issues.md
+    - Otel Collector Issues: otel-collector-issues.md
+    - Service Dependency Map (SDM) Issues: service-dependency-map-issues.md
+    - Transaction (Trace) Data Not Appearing in HEAL: transaction-trace-data-not-appearing.md
+    - Tail Sampling Trace Drop Calculation (Unintentional Drops): tail-sampling-trace-drop-calculation-unintentional-drops.md
+  - Agents:
+    - troubleshooting-agents/index.md
+    - Component Agent Issues:
+      - component-agent-issues/index.md
+      - CA Monitoring Issues:
+        - ca-monitoring-issues/index.md
+        - Issues in Port Monitoring Using CA: issues-in-port-monitoring-using-ca.md
+        - Issues with Component Behavior Data Not Displaying in UI: issues-with-component-behavior-data-not-displaying-in-ui.md
+      - CA Operational Issues:
+        - ca-operational-issues/index.md
+        - Debugging Script Execution Time: debugging-script-execution-time.md
+        - SSL Connection Errors: ssl-connection-errors.md
+        - Config Data Retrieval Issues: config-data-retrieval-issues.md
+        - Error Fetching Agent Config Data in OpenShift: error-fetching-agent-config-data-in-openshift.md
+      - CA KPI Issues:
+        - ca-kpi-issues/index.md
+        - Unable to collect specific KPIs using CA: unable-to-collect-specific-kpis-using-ca.md
+        - Multiple Producers for the same KPI: multiple-producers-for-the-same-kpi.md
+        - Failure to Collect Disk Space KPI Data (Error E1203): failure-to-collect-disk-space-kpi-data-error-e1203.md
+        - WebSphere IBM WAS (BASE 9.0.5.8) Performance KPIs Data Collection Issue: websphere-ibm-was-base-9058-performance-kpis-data-collection-issue.md
+      - Jump to a symptom:
+        - jump-to-a-symptom/index.md
+        - Unable to start Agent With HAProxy Server IP and port: unable-to-start-agent-with-haproxy-server-ip-and-port.md
+        - CA not starting or failing: ca-not-starting-or-failing.md
+      - CA - WebLogic KPI Issues:
+        - ca-weblogic-kpi-issues/index.md
+        - 'Case 1: JMX Port Configuration': ca-weblogic-kpi-issues-case-1-jmx-port-configuration.md
+        - 'Case 2: Certificate Issues': ca-weblogic-kpi-issues-case-2-certificate-issues.md
+    - JIM Agent Issues:
+      - jim-agent-issues/index.md
+      - Dealing with Java Security Access Control Exception: dealing-with-java-security-access-control-exception.md
+      - Trace ID Redirection Issue in Grafana: jim-agent-issues-trace-id-redirection-issue-in-grafana.md
+      - WebSphere Not Starting After Application Restart: websphere-not-starting-after-application-restart.md
+    - Log Forwarder Agent Issues:
+      - log-forwarder-agent-issues/index.md
+      - Data Collection issues in LFA: log-forwarder-agent-issues-data-collection-issues-in-lfa.md
+      - Log Agent Unable to Transmit Data to GRPC: log-agent-unable-to-transmit-data-to-grpc.md
+      - High CPU Utilization (HP-UX, 8 Core Box): log-forwarder-agent-issues-high-cpu-utilization-hp-ux-8-core-box.md
+      - Agent Identifier Uniqueness Error: log-forwarder-agent-issues-agent-identifier-uniqueness-error.md
+    - Agent Maintenance Tool Issues: agent-maintenance-tool-issues.md
+    - Supervisor Agent Issues: supervisor-agent-issues.md
+    - Forensic Agent Issues: forensic-agent-issues.md
+    - PS Agent Issues: ps-agent-issues.md

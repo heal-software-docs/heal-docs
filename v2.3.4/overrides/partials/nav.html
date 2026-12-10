@@ -1,0 +1,27 @@
+{#- Left navigation: the portal's "Documentation" heading on wide screens, the HEAL Docs lockup in the mobile drawer. The
+    docs-as-code design adds group labels above sections (extra.heal.nav_groups, from home.json navGroups); its button that hides
+    the navigation on wide screens is in main.html, on the sidebar itself, so it stays in view. -#}
+{%- set rail = config.extra.heal.design == 'rail' %}
+{% import "partials/nav-item.html" as item with context %}
+<nav class="md-nav md-nav--primary" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <label class="md-nav__title heal-nav-title" for="__drawer">
+    <span class="heal-brand heal-nav-brand">
+      <img src="{{ 'assets/heal/heal-mark.png' | url }}" alt="" width="26" height="26">
+      <span class="heal-brand-name">HEAL</span>
+      <span class="heal-brand-docs">Docs</span>
+    </span>
+    <span class="heal-nav-heading">
+      <strong>Documentation</strong>
+      <span>{{ config.extra.heal.sections }} sections · {{ config.extra.heal.articles }} articles</span>
+    </span>
+  </label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav.items %}
+      {% set path = "__nav_" ~ loop.index %}
+      {%- if rail and config.extra.heal.nav_groups and nav_item.title in config.extra.heal.nav_groups %}
+      <li class="heal-nav-group" role="presentation">{{ config.extra.heal.nav_groups[nav_item.title] }}</li>
+      {%- endif %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+</nav>

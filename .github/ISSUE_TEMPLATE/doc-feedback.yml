@@ -1,0 +1,29 @@
+# The form behind "Was this doc helpful? → No" on docs.healsoftware.ai. The site fills in page, version, and details from the
+# address (?template=doc-feedback.yml&page=...&version=...&details=...).
+name: Docs feedback
+description: Something on a docs page is missing, wrong, or unclear.
+title: "Docs feedback: "
+labels: ["docs-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for telling us. Issues are public, so please leave out passwords, IP addresses, and customer names.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page.
+      placeholder: https://docs.healsoftware.ai/v2.4.2/...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: HEAL version
+      placeholder: v2.4.2
+  - type: textarea
+    id: details
+    attributes:
+      label: What was missing, wrong, or unclear?
+    validations:
+      required: true

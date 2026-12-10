@@ -1,0 +1,28 @@
+---
+title: "AWS Connector"
+description: "Bring configured CloudWatch metrics and mapped log-derived KPIs into HEAL."
+reading_time: 1
+updated: "Sep 9, 2026"
+updated_iso: "2026-09-09T16:35:39.554Z"
+authors: [{"name":"Samir Senapati","initials":"SS"}]
+heal_id: "e0283cf8-0f4f-4ab0-bf7c-b96c41a93506"
+---
+
+The AWS Connector integrates supported AWS CloudWatch monitoring data with HEAL.
+
+## What HEAL collects {#what-heal-collects}
+
+-   Configured standard and custom CloudWatch metrics.
+-   Mapped log-derived KPIs documented by the connector.
+
+## When to use it {#when-to-use-it}
+
+Use this connector when selected AWS service or workload telemetry must be monitored and analyzed in HEAL.
+
+## Scope and boundaries {#scope-and-boundaries}
+
+-   The connector collects only accessible namespaces, resources, metrics, and log mappings selected in its configuration.
+-   Coverage depends on AWS permissions, configured queries and mappings, and the HEAL release.
+-   This capability page does not replace IAM, certificate, adapter, Control Center, or validation procedures.
+
+<div class="admonition info"><p class="admonition-title">Installation and configuration</p><p><a href="../aws-connector/">Open the AWS Connector guide</a>.</p></div>

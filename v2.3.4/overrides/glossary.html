@@ -1,0 +1,42 @@
+{#- Glossary page, after the portal's (components/kb/heal/HealGlossaryPage.tsx): sticky heading with search and an A-Z
+    filter, then the terms as cards grouped by letter. The exporter writes the cards into the page content (so the site
+    search finds every term); heal.js does the filtering. -#}
+{% extends "main.html" %}
+
+{% block container %}
+<div class="md-content heal-glossary-page" data-md-component="content">
+  <section class="heal-glossary" aria-label="Glossary">
+    <div class="heal-glossary-sticky">
+      <div class="heal-glossary-heading">
+        <div>
+          <span class="heal-glossary-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Reference</span>
+          <h1>Glossary</h1>
+        </div>
+        <p>Know the terms. Understand the platform.<span>Definitions, abbreviations, and concepts used across HEAL.</span></p>
+      </div>
+      <div class="heal-glossary-search-row">
+        <div class="heal-glossary-search">
+          {% include ".icons/octicons/search-16.svg" %}
+          <input id="heal-glossary-q" type="search" aria-label="Search glossary terms and definitions" placeholder="Search terms, abbreviations, or definitions" maxlength="250" autocomplete="off">
+          <button type="button" class="heal-glossary-clear" aria-label="Clear glossary search" hidden>{% include ".icons/material/close.svg" %}</button>
+        </div>
+        <span class="heal-glossary-count" role="status" aria-live="polite">{{ page.meta.heal_terms }} terms</span>
+      </div>
+      <nav class="heal-glossary-alphabet" aria-label="Filter glossary by first letter">
+        <button type="button" data-letter="" aria-pressed="true">All</button>
+        {%- for letter in "#ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+        <button type="button" data-letter="{{ letter }}" aria-pressed="false" aria-label="{{ 'Terms starting with numbers or symbols' if letter == '#' else 'Terms starting with ' ~ letter }}"{% if letter not in page.meta.heal_letters %} disabled{% endif %}>{{ letter }}</button>
+        {%- endfor %}
+      </nav>
+    </div>
+    <div class="heal-glossary-content">
+      {{ page.content }}
+      <div class="heal-glossary-state" hidden>
+        <h2>No matching terms</h2>
+        <p>Try a different term or abbreviation, or browse all definitions.</p>
+        <button type="button" class="heal-glossary-reset">Clear filters</button>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

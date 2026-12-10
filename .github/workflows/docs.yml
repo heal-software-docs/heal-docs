@@ -1,0 +1,79 @@
+# Checks for every pull request and every push to main.
+#  - Build: each HEAL version is built with MkDocs in strict mode, so a warning (such as a link to a page that doesn't exist)
+#    fails the check.
+#  - Writing style: Vale (https://vale.sh, rules in .vale.ini) reviews only the lines a pull request changes and reports
+#    warnings on them. It never fails a pull request. Pull requests from forks ("Edit this doc") get a read-only token, so the
+#    notes are plain workflow annotations, which need none.
+name: Docs checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [v2.4.2, v2.4.1, v2.3.4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build (strict)
+        run: mkdocs build --strict --config-file "${{ matrix.version }}/mkdocs.yml" --site-dir "$RUNNER_TEMP/site"
+
+  style:
+    name: Writing style (Vale)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Find the changed Markdown lines
+        id: changed
+        run: |
+          base="origin/${{ github.base_ref }}"
+          git diff --name-only --diff-filter=AM "$base...HEAD" -- '*.md' > "$RUNNER_TEMP/files.txt"
+          git diff -U0 "$base...HEAD" -- '*.md' > "$RUNNER_TEMP/changes.diff"
+          echo "count=$(wc -l < "$RUNNER_TEMP/files.txt")" >> "$GITHUB_OUTPUT"
+      - name: Run Vale on them
+        if: steps.changed.outputs.count != '0'
+        run: |
+          mapfile -t files < "$RUNNER_TEMP/files.txt"
+          docker run --rm -v "$PWD:/docs" -w /docs jdkato/vale sync
+          docker run --rm -v "$PWD:/docs" -w /docs jdkato/vale --output=JSON --no-exit "${files[@]}" > "$RUNNER_TEMP/vale.json"
+          python3 - "$RUNNER_TEMP/changes.diff" "$RUNNER_TEMP/vale.json" <<'PY'
+          import json, re, sys
+          changed, current = {}, None
+          for line in open(sys.argv[1], encoding='utf-8'):
+              if line.startswith('+++ b/'):
+                  current = line[6:].rstrip('\n')
+                  changed.setdefault(current, set())
+              m = re.match(r'@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@', line)
+              if m and current:
+                  start, count = int(m.group(1)), int(m.group(2) or 1)
+                  changed[current].update(range(start, start + count))
+          text = open(sys.argv[2], encoding='utf-8').read().strip()
+          alerts = json.loads(text) if text else {}
+          notes = 0
+          for path, items in alerts.items():
+              for a in items:
+                  if a['Line'] in changed.get(path, set()):
+                      notes += 1
+                      message = a['Message'].replace('%', '%25').replace('\r', ' ').replace('\n', ' ')
+                      print(f"::warning file={path},line={a['Line']},col={a['Span'][0]},title=Vale {a['Check']}::{message}")
+          print(f'{notes} writing-style notes on the changed lines')
+          PY

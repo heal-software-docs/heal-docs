@@ -1,0 +1,4 @@
+# Static site generator for the HEAL Docs static site. Pinned: MkDocs 2.0 removes plugins and themes (Material warns).
+mkdocs==1.6.1
+mkdocs-material==9.7.5
+pymdown-extensions==10.21

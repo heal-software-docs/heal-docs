@@ -1,0 +1,10 @@
+---
+title: "Auto Discovery of Target Components"
+description: "Auto-discover hosts, instances, and services to populate the topology."
+heal_count: 4
+---
+
+Review discovered hosts, component instances and service relationships, then add and map the required records. Start with [Auto Discovery of Target Components](../auto-discovery-of-target-components-introduction.md). For application and service setup, use [Managing Applications](../managing-applications.md) and [Managing Services](../managing-services.md) in the Administration Guide.
+
+
+<nav class="heal-category-sections" aria-label="In this section" data-search-exclude><section class="heal-category-section"><div class="heal-category-section-title"><div class="heal-category-section-name">In this section</div><span>4 articles</span></div><div class="heal-category-links"><a href="../auto-discovery-of-target-components-introduction/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>Auto Discovery of Target Components: Introduction</span></a><a href="../managing-hosts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>Managing Hosts</span></a><a href="../ignored-entities/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>Ignored Entities</span></a><a href="../mapping-instances-to-system/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>Mapping Instances to System</span></a></div></section></nav>

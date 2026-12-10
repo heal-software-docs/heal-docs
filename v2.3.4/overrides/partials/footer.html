@@ -1,0 +1,23 @@
+{#- The portal's footer: brand, What's New and Support shortcuts, copyright. -#}
+<footer class="md-footer heal-footer">
+  <div class="heal-footer-main md-grid">
+    <div class="heal-footer-brand">
+      <img src="{{ 'assets/heal/heal-mark.png' | url }}" alt="" width="30" height="30">
+      <span>HEAL Documentation</span>
+    </div>
+    {%- if config.extra.heal.whats_new %}
+    <div><strong>What’s New</strong><p>New features and improvements</p><a href="{{ config.extra.heal.whats_new | url }}">Release notes →</a></div>
+    {%- endif %}
+    {%- if config.extra.heal.design == 'rail' and config.extra.heal.repo %}
+    <div><strong>Docs on GitHub</strong><p>These pages are Markdown on GitHub. Propose a change or report a problem.</p><a href="{{ config.extra.heal.repo.url }}" target="_blank" rel="noopener">Repository ↗</a><a class="heal-footer-second" href="{{ config.extra.heal.repo.url }}/issues/new?template={{ config.extra.heal.repo.template }}" target="_blank" rel="noopener">Report an issue ↗</a></div>
+    {%- endif %}
+    {%- if config.extra.heal.troubleshooting %}
+    <div><strong>Support</strong><p>Troubleshooting and support guidance</p><a href="{{ config.extra.heal.troubleshooting | url }}">Troubleshooting →</a></div>
+    {%- endif %}
+  </div>
+  <div class="heal-footer-bottom md-grid">
+    <span>{{ config.copyright }}</span>
+    <span class="heal-footer-spacer"></span>
+    <span>HEAL {{ config.extra.heal.version }}</span>
+  </div>
+</footer>

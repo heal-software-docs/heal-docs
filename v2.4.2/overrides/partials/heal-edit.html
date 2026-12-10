@@ -1,0 +1,7 @@
+{#- "Edit this doc" (the docs-as-code design): the page's Markdown file in GitHub's editor, where a change is proposed as a pull
+    request. The portal stays the source: the docs team applies accepted changes there, and the next sync brings them back. -#}
+{%- if page.edit_url and page.meta and (page.meta.heal_id or page.meta.heal_count) %}
+<a class="heal-edit-doc" href="{{ page.edit_url }}" target="_blank" rel="noopener" title="Opens this page's Markdown file in GitHub's editor, where you can propose a change">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg><span>Edit this doc</span>
+</a>
+{%- endif %}

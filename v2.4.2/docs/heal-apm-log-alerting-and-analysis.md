@@ -1,0 +1,49 @@
+---
+title: "Log Alerting & Analysis"
+description: "Configure error-pattern log alerts and analyze collected logs."
+reading_time: 1
+updated: "Aug 26, 2026"
+updated_iso: "2026-08-26T11:10:04.023Z"
+authors: [{"name":"Samir Senapati","initials":"SS"}]
+heal_id: "b6309b8b-d10f-4d13-ad20-61b38baafc21"
+---
+
+## Log-Based Alerting {#log-based-alerting}
+
+HEAL monitors logs for specific pre-configured error patterns and generates alerts when matches are found:
+
+1.  Define error patterns (e.g., `OutOfMemoryError`, `Connection refused`, custom regex patterns)
+2.  HEAL scans incoming logs against these patterns in real-time
+3.  When a match is found, an alert is generated and routed through the configured [alert channels](heal-apm-alert-management.md)
+
+---
+
+## Supported Log Sources {#supported-log-sources}
+
+| Source Type | Examples | Collection Method |
+| --- | --- | --- |
+| **Application logs** | Tomcat catalina.out, Spring Boot logs, custom app logs | Filebeat / LFA |
+| **System logs** | syslog, auth.log, messages | Filebeat / Rsyslog |
+| **Web server logs** | Apache access/error logs, Nginx logs | Filebeat / LFA |
+| **Container logs** | Kubernetes pod stdout/stderr | Fluentd |
+| **Database logs** | Oracle alert log, MySQL error log | Filebeat / LFA |
+
+---
+
+## Viewing Logs {#viewing-logs}
+
+### Grafana / OpenSearch Dashboards {#grafana-opensearch-dashboards}
+
+For log search and visualization, use Grafana or OpenSearch Dashboards to:
+
+-   Search logs by keyword, severity, source, or time range
+-   Create dashboards with log volume trends and error breakdowns
+-   Set up real-time log tailing for active troubleshooting
+
+### HEAL UI {#heal-ui}
+
+In the HEAL UI, log-derived metrics appear alongside other KPIs:
+
+1.  Navigate to your **Application** &gt; **Service** &gt; **Instance**
+2.  Log-based metrics are available in the Workload and Behaviour tabs
+3.  Log alerts appear in the Signals &amp; Events view

@@ -1,0 +1,51 @@
+{#- HEAL Docs header: the portal's lockup (mark, HEAL, DOCS tag, version), the main-section top bar, search and the light/dark toggle. -#}
+<header class="md-header heal-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon heal-header-menu" for="__drawer" aria-label="Open navigation">
+      {% include ".icons/octicons/three-bars-16.svg" %}
+    </label>
+    <a href="{{ nav.homepage.url | url }}" class="heal-brand" aria-label="HEAL Docs home">
+      <img src="{{ 'assets/heal/heal-mark.png' | url }}" alt="" width="28" height="28">
+      <span class="heal-brand-name">HEAL</span>
+      <span class="heal-brand-docs">Docs</span>
+    </a>
+    {#- Material's version selector is appended to the first .md-header__topic -#}
+    <div class="md-header__topic heal-header-version"></div>
+    {#- the top bar, as the portal's: the main sections; the one this page is in is marked -#}
+    {%- if config.extra.heal.topnav %}
+    {%- set top = (page.ancestors | last).title if page and page.ancestors else '' %}
+    <nav class="heal-header-nav" aria-label="Main sections">
+      {%- for item in config.extra.heal.topnav %}
+      {%- if item.external %}
+      <a href="{{ item.url }}" target="_blank" rel="noopener" class="heal-header-nav-external" title="{{ item.title | e }}: {{ item.url | replace('https://', '') | replace('/', '') }} (opens in a new tab)">{{ item.title | e }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      {%- else %}
+      <a href="{{ item.url | url }}"{% if top == item.title %} aria-current="page"{% endif %}>{{ item.title | e }}</a>
+      {%- endif %}
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+    <div class="heal-header-spacer"></div>
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon heal-header-search-button" for="__search" aria-label="Search">
+          {% include ".icons/octicons/search-16.svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+    {%- if config.extra.heal.glossary %}
+    <a class="heal-header-glossary" href="{{ 'glossary/' | url }}" title="Glossary"{% if page and page.url == 'glossary/' %} aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Glossary</span>
+    </a>
+    {%- endif %}
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+  </nav>
+</header>

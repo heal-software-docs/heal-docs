@@ -1,0 +1,14 @@
+---
+title: "Mobile SDK Integration Guides"
+description: "Integrate the HEAL mobile SDK into Flutter, React Native, Android, or iOS apps."
+heal_count: 5
+---
+
+Choose the guide for Flutter, React Native, native Android, or native iOS. Obtain the exact SDK artifact and version approved for your HEAL release before changing the application.
+
+Use an HTTPS OTLP endpoint, apply the approved sampling and URL exclusions, and allowlist only non-sensitive operational attributes. Keep location and unrestricted header capture disabled unless separately approved.
+
+Complete the shared server-side steps in [Backend Configuration for OTEL Data Ingestion](../backend-configuration-for-otel-data-ingestion.md), then validate trace correlation, exporter failure, telemetry volume, and application performance in non-production.
+
+
+<nav class="heal-category-sections" aria-label="In this section" data-search-exclude><section class="heal-category-section"><div class="heal-category-section-title"><div class="heal-category-section-name">In this section</div><span>5 articles</span></div><div class="heal-category-links"><a href="../heal-apm-mobile-flutter-sdk-integration/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>Flutter SDK Integration</span></a><a href="../react-native-sdk-integration/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>React Native SDK Integration</span></a><a href="../native-android-sdk-integration/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>Native Android SDK Integration</span></a><a href="../native-ios-sdk-integration/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>Native iOS SDK Integration</span></a><a href="../heal-apm-mobile-ios-configuration-reference/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span>Native iOS SDK Configuration Reference</span></a></div></section></nav>

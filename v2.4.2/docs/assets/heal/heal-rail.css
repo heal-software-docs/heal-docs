@@ -1,0 +1,202 @@
+/* HEAL Docs static site: the docs-as-code design (export.mjs --design rail; a preview since 2026-12-10). Loaded after heal.css,
+   only when the design is on. Layout after docs.newrelic.com: a right column with "On this page" and "Was this doc helpful?" in
+   one card and "Edit this doc" under it, page tools under the title, labelled groups in the left navigation (which can be
+   hidden), and a home page of numbered steps and topic tiles. Colours are HEAL's (heal.css tokens). */
+
+:root {
+  --heal-tile-1: #007a8c; --heal-tile-2: #c2410c; --heal-tile-3: #7c3aed; --heal-tile-4: #be185d; --heal-tile-5: #1d4ed8; --heal-tile-6: #15803d; --heal-tile-7: #b45309;
+}
+[data-md-color-scheme=slate] {
+  --heal-tile-1: #66d3de; --heal-tile-2: #fdba74; --heal-tile-3: #c4b5fd; --heal-tile-4: #f9a8d4; --heal-tile-5: #93c5fd; --heal-tile-6: #86efac; --heal-tile-7: #fcd34d;
+}
+.heal-rail svg, .heal-rail-bottom svg, .heal-tools svg, .heal-nav-hide svg, .heal-nav-show svg {
+  width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- right column: one card with "On this page" and "Was this doc helpful?", then "Edit this doc" */
+@media screen and (min-width: 60em) {
+  .md-sidebar--secondary { width: 264px; }
+  .md-sidebar--secondary .md-sidebar__inner.heal-rail { padding: 32px 24px 40px 0; }
+}
+.heal-rail-card { border: 1px solid var(--heal-border); border-radius: 12px; background: var(--heal-surface); overflow: hidden; }
+.heal-rail-card:not(:has(.md-nav__list, .heal-helpful)) { display: none; }
+.heal-rail-card .md-nav--secondary { padding: 14px 0 10px; }
+.heal-rail-card .md-nav--secondary:not(:has(.md-nav__list)) { display: none; }
+.heal-rail-card .md-nav--secondary .md-nav__title { padding: 0 16px 8px; font-family: var(--heal-font); font-size: 14.5px; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--heal-text); }
+/* the list scrolls inside the card, so the feedback stays in view (Material's toc.follow scrolls it to the current section) */
+.heal-rail-card .md-nav--secondary > .md-nav__list { max-height: max(96px, calc(100vh - var(--heal-header-height) - 370px)); overflow-y: auto; padding: 0 8px 2px; border-left: 0; scrollbar-width: thin; overscroll-behavior: contain; }
+.heal-rail-card .md-nav--secondary .md-nav__link { margin: 1px 0; padding: 6px 10px; border-left: 0; border-radius: 7px; font-size: 13.5px; line-height: 1.4; }
+.heal-rail-card .md-nav--secondary .md-nav .md-nav__link { padding-left: 22px; }
+.heal-rail-card .md-nav--secondary .md-nav .md-nav .md-nav__link { padding-left: 34px; }
+.heal-rail-card .md-nav--secondary .md-nav__link:hover { background: var(--heal-surface-hover); color: var(--heal-text); }
+.heal-rail-card .md-nav--secondary .md-nav__link--active, .heal-rail-card .md-nav--secondary .md-nav__link--active:hover { background: var(--heal-accent-solid); color: var(--heal-on-accent); font-weight: 700; }
+
+/* "Was this doc helpful?" */
+.heal-helpful { padding: 14px 16px 16px; border-top: 1px solid var(--heal-border); text-align: center; font-family: var(--heal-font); }
+.heal-helpful[hidden], .heal-helpful [hidden] { display: none !important; }
+.heal-rail-card .md-nav--secondary:not(:has(.md-nav__list)) + .heal-helpful { border-top: 0; }
+.heal-helpful-question { margin: 0 0 10px; font-size: 14.5px; font-weight: 800; line-height: 1.3; color: var(--heal-text); }
+.heal-helpful-buttons { display: flex; gap: 8px; }
+.heal-helpful-buttons button { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--heal-border-strong); border-radius: 8px; background: var(--heal-page); color: var(--heal-text); font: 600 14px/1.2 var(--heal-font); cursor: pointer; }
+.heal-helpful-buttons button:hover, .heal-helpful-buttons button:focus-visible { border-color: var(--heal-accent); color: var(--heal-accent); }
+.heal-helpful-buttons button[aria-pressed=true] { border-color: var(--heal-accent); background: var(--heal-accent-soft); color: var(--heal-accent); }
+.heal-helpful-thanks { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--heal-success); }
+.heal-helpful-more { margin-top: 12px; text-align: left; }
+.heal-helpful-more label > span { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; color: var(--heal-text); }
+.heal-helpful-more textarea { box-sizing: border-box; display: block; width: 100%; min-height: 72px; resize: vertical; padding: 8px 10px; border: 1px solid var(--heal-border-strong); border-radius: 8px; background: var(--heal-page); color: var(--heal-text); font: 400 14px/1.45 var(--heal-font); }
+.heal-helpful-more textarea:focus { outline: 2px solid var(--heal-accent); outline-offset: -1px; }
+.heal-helpful-more textarea::placeholder { color: var(--heal-muted); }
+a.heal-helpful-github { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--heal-inverse); color: var(--heal-on-inverse); font-size: 14px; font-weight: 700; line-height: 1.2; text-decoration: none; }
+a.heal-helpful-github:hover, a.heal-helpful-github:focus-visible { opacity: .88; color: var(--heal-on-inverse); }
+.heal-helpful-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--heal-muted); }
+
+/* "Edit this doc" */
+a.heal-edit-doc { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 11px 14px; border: 1px solid var(--heal-border); border-radius: 12px; background: var(--heal-surface); color: var(--heal-text); font: 700 14.5px/1.2 var(--heal-font); text-decoration: none; }
+a.heal-edit-doc:hover, a.heal-edit-doc:focus-visible { border-color: var(--heal-accent); color: var(--heal-accent); }
+
+/* narrow screens, where Material hides the right column: the same two under the page */
+.heal-rail-bottom { display: none; }
+@media screen and (max-width: 59.984375em) {
+  .heal-rail-bottom { display: grid; gap: 12px; max-width: 520px; margin-top: 48px; }
+  .heal-rail-bottom:not(:has(.heal-helpful, .heal-edit-doc)) { display: none; }
+  .heal-rail-bottom .heal-helpful { border: 1px solid var(--heal-border); border-radius: 12px; background: var(--heal-surface); }
+  .heal-rail-bottom a.heal-edit-doc { margin-top: 0; }
+}
+@media print { .heal-rail-bottom, .heal-tools { display: none !important; } }
+
+/* ---------- page tools under the title: Copy for LLM | View as Markdown | Download PDF */
+.heal-tools { margin-left: auto; display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+.heal-tools:not(:has(> :not([hidden]))) { display: none; }
+.heal-tools > [hidden] { display: none; }
+.heal-tools .heal-tool, .heal-tools .heal-pdf-button { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 2px 12px; border: 0; border-radius: 0; background: none; color: var(--heal-secondary); font: 500 13.5px/1.5 var(--heal-font); text-decoration: none; cursor: pointer; }
+.heal-tools > :not([hidden]) ~ :not([hidden]) { border-left: 1px solid var(--heal-border-strong); }
+.heal-tools > :not([hidden]):last-child { padding-right: 0; }
+.heal-tools .heal-tool:hover, .heal-tools .heal-tool:focus-visible, .heal-tools .heal-pdf-button:hover, .heal-tools .heal-pdf-button:focus-visible { color: var(--heal-accent); text-decoration: underline; text-underline-offset: 3px; }
+.heal-tools .heal-pdf-button + .heal-pdf-button { margin-left: 0; }
+.heal-tools .heal-tool.is-done { color: var(--heal-success); }
+@media (max-width: 700px) { .heal-tools { margin-left: -12px; width: 100%; } }
+
+/* ---------- left navigation: group labels, and a button that hides it on wide screens */
+.heal-nav-group { margin: 20px 0 6px; padding: 0 10px; list-style: none; font-family: var(--heal-mono); font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .09em; text-transform: uppercase; color: var(--heal-muted); }
+.md-nav--primary > .md-nav__list > .heal-nav-group:first-child { margin-top: 6px; }
+@media screen and (max-width: 76.234375em) {
+  .heal-nav-group { margin: 0; padding: 16px 16px 6px; border-top: 1px solid var(--heal-divider); }
+  .md-nav--primary > .md-nav__list > .heal-nav-group:first-child { margin-top: 0; }
+  .heal-nav-group + .md-nav__item { border-top: 0; }
+}
+.heal-nav-hide, .heal-nav-show { display: none; }
+@media screen and (min-width: 76.25em) {
+  .heal-nav-hide, .heal-nav-show { align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--heal-border); border-radius: 999px; background: var(--heal-surface); color: var(--heal-muted); cursor: pointer; }
+  .heal-nav-hide:hover, .heal-nav-hide:focus-visible, .heal-nav-show:hover, .heal-nav-show:focus-visible { border-color: var(--heal-accent); color: var(--heal-accent); }
+  .md-sidebar--primary > .heal-nav-hide { display: inline-flex; position: absolute; z-index: 2; top: 16px; right: 14px; }
+  .heal-nav-hidden .md-sidebar--primary { display: none; }
+  .heal-nav-hidden .heal-nav-show { display: inline-flex; position: fixed; z-index: 3; left: 16px; top: calc(var(--heal-header-height) + 24px); box-shadow: 0 4px 14px rgba(13,21,38,.1); }
+  .heal-nav-hidden [dir=ltr] .md-sidebar--primary ~ .md-content > .md-content__inner { margin-left: 80px; }
+}
+
+/* ---------- footer: the GitHub repository */
+.heal-footer-main a.heal-footer-second { margin-left: 18px; }
+
+/* ---------- home page: hero, numbered steps for the reader's role, popular pages, topic tiles */
+.md-main:has(.heal-hub) { background: var(--heal-page); }
+@media screen and (min-width: 76.25em) { .heal-home-drawer { display: none; } }
+.heal-hub { flex: 1; min-width: 0; font-family: var(--heal-font); color: var(--heal-text); }
+.heal-hub a { text-decoration: none; }
+.heal-hub h1, .heal-hub h2, .heal-hub h3 { font-family: inherit; color: var(--heal-text); }
+.heal-hub-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--heal-border); background: linear-gradient(180deg, var(--heal-surface) 0%, var(--heal-canvas) 100%); }
+/* a dot grid fading out from the top centre, and a soft teal glow: HEAL's own, not a copy of any other site's artwork */
+.heal-hub-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--heal-accent) 38%, transparent) 1.1px, transparent 1.6px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 65% 95% at 50% 0%, #000 15%, transparent 72%); mask-image: radial-gradient(ellipse 65% 95% at 50% 0%, #000 15%, transparent 72%); }
+.heal-hub-hero::after { content: ""; position: absolute; left: 50%; top: -280px; width: 960px; height: 560px; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--heal-accent) 18%, transparent), transparent); }
+.heal-hub-hero-inner { position: relative; z-index: 1; box-sizing: border-box; max-width: 880px; margin: 0 auto; padding: 64px 24px 46px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.heal-hub-eyebrow { font-family: var(--heal-mono); font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--heal-muted); }
+.heal-hub-hero h1 { margin: 14px 0 0; font-size: clamp(36px, 5vw, 54px); line-height: 1.04; font-weight: 800; letter-spacing: -.035em; color: var(--heal-accent); text-wrap: balance; }
+.heal-hub-hero p { margin: 14px 0 0; max-width: 620px; font-size: 18.5px; line-height: 1.5; color: var(--heal-secondary); text-wrap: balance; }
+.heal-hub-search { margin-top: 26px; }
+.heal-hub-hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-top: 18px; font-size: 15px; font-weight: 700; }
+.heal-hub-hero-links a { color: var(--heal-accent); }
+.heal-hub-hero-links a:hover, .heal-hub-hero-links a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+.heal-hub-inner { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 40px) 88px; }
+.heal-hub h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+
+/* get started: the role switch (radio buttons, as the portal's home) */
+.heal-hub-start-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.heal-hub-roles { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--heal-border); border-radius: 999px; background: var(--heal-surface); }
+.heal-hub-roles > span { padding: 0 6px 0 10px; font-size: 13.5px; color: var(--heal-muted); }
+.heal-hub-roles label { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--heal-secondary); cursor: pointer; }
+.heal-hub-roles label:hover { background: var(--heal-surface-hover); color: var(--heal-text); }
+#heal-role-operator:checked ~ .heal-hub-start-head label[data-role=operator],
+#heal-role-admin:checked ~ .heal-hub-start-head label[data-role=admin] { background: var(--heal-inverse); color: var(--heal-on-inverse); }
+#heal-role-operator:focus-visible ~ .heal-hub-start-head label[data-role=operator],
+#heal-role-admin:focus-visible ~ .heal-hub-start-head label[data-role=admin] { outline: 2px solid var(--heal-accent); outline-offset: 2px; }
+.heal-hub-role { display: none; }
+#heal-role-operator:checked ~ .heal-hub-role[data-role=operator],
+#heal-role-admin:checked ~ .heal-hub-role[data-role=admin] { display: block; }
+.heal-hub-role-lead { margin: 12px 0 20px; font-size: 16px; line-height: 1.5; color: var(--heal-secondary); }
+.heal-hub-role-lead strong { color: var(--heal-text); }
+
+/* the steps: one panel, divided by chevrons; the first step is tinted up to its chevron */
+.heal-hub-steps { display: flex; margin: 0; padding: 0; list-style: none; border: 1px solid var(--heal-border); border-radius: 14px; background: var(--heal-surface); overflow: hidden; }
+.heal-hub-step { position: relative; flex: 1 1 0; min-width: 0; margin: 0; }
+.heal-hub-step + .heal-hub-step::before { content: ""; position: absolute; z-index: 2; left: -9px; top: 0; bottom: 0; width: 18px; pointer-events: none; background: var(--heal-accent-border);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 100' preserveAspectRatio='none'%3E%3Cpolyline points='2,-1 16,50 2,101' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 100' preserveAspectRatio='none'%3E%3Cpolyline points='2,-1 16,50 2,101' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.heal-hub-step-first + .heal-hub-step::before { background: var(--heal-accent); }
+.heal-hub-step-first::after { content: ""; position: absolute; z-index: 0; left: 0; top: 0; bottom: 0; right: -9px; background: var(--heal-accent-soft); clip-path: polygon(0 0, calc(100% - 16px) 0, calc(100% - 2px) 50%, calc(100% - 16px) 100%, 0 100%); }
+.heal-hub-step a { position: relative; z-index: 1; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 18px 18px 28px; color: var(--heal-text); }
+.heal-hub-step:first-child a { padding-left: 22px; }
+.heal-hub-step a:focus-visible { outline: 2px solid var(--heal-accent); outline-offset: -3px; border-radius: 12px; }
+.heal-hub-step-number { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1.5px solid var(--heal-border-strong); border-radius: 999px; font-size: 13px; font-weight: 800; color: var(--heal-secondary); }
+.heal-hub-step-first .heal-hub-step-number { border-color: var(--heal-accent-solid); background: var(--heal-accent-solid); color: var(--heal-on-accent); }
+.heal-hub-step-title { font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+.heal-hub-step-description { flex: 1; font-size: 13.5px; line-height: 1.45; color: var(--heal-secondary); }
+.heal-hub-step-cta { margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--heal-accent); }
+.heal-hub-step a:hover .heal-hub-step-title { color: var(--heal-accent); }
+.heal-hub-step a:hover .heal-hub-step-cta { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 959px) {
+  .heal-hub-steps { flex-direction: column; }
+  .heal-hub-step + .heal-hub-step { border-top: 1px solid var(--heal-border); }
+  .heal-hub-step + .heal-hub-step::before { display: none; }
+  .heal-hub-step-first::after { right: 0; clip-path: none; }
+  .heal-hub-step a, .heal-hub-step:first-child a { padding: 16px 18px; }
+}
+
+/* the role's most-read pages and concepts */
+.heal-hub-subhead { margin: 34px 0 14px; font-size: 18px; font-weight: 800; line-height: 1.3; }
+.heal-hub-popular { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.heal-hub-card { display: flex; flex-direction: column; gap: 6px; min-height: 118px; box-sizing: border-box; padding: 16px 18px; border: 1px solid var(--heal-border); border-radius: 12px; background: var(--heal-surface); color: var(--heal-text); }
+.heal-hub-card:hover, .heal-hub-card:focus-visible { border-color: var(--heal-accent-border); box-shadow: 0 6px 18px rgba(13,21,38,.06); }
+.heal-hub-card-title { font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+.heal-hub-card-section { font-family: var(--heal-mono); font-size: 12px; color: var(--heal-muted); }
+.heal-hub-card-cta { margin-top: auto; align-self: flex-end; font-size: 13.5px; font-weight: 700; color: var(--heal-accent); }
+.heal-hub-card:hover .heal-hub-card-cta { text-decoration: underline; text-underline-offset: 3px; }
+.heal-hub-concepts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.heal-hub-concepts-label { margin-right: 4px; font-family: var(--heal-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--heal-muted); }
+.heal-hub-concepts a { padding: 5px 12px; border: 1px solid var(--heal-border); border-radius: 999px; background: var(--heal-surface); font-size: 13.5px; color: var(--heal-secondary); }
+.heal-hub-concepts a:hover, .heal-hub-concepts a:focus-visible { border-color: var(--heal-accent); color: var(--heal-accent); }
+.heal-hub-concepts a.heal-hub-glossary { border-color: transparent; background: none; font-weight: 700; color: var(--heal-accent); }
+
+/* browse by topic */
+.heal-hub-browse { margin-top: 64px; }
+.heal-hub-group { margin: 30px 0 12px; font-family: var(--heal-mono); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: .09em; text-transform: uppercase; color: var(--heal-muted); }
+.heal-hub-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.heal-hub-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 104px; box-sizing: border-box; padding: 16px 18px 14px; border: 1px solid var(--heal-border); border-radius: 12px; background: var(--heal-surface); color: var(--heal-text); }
+.heal-hub-tile:hover, .heal-hub-tile:focus-visible { border-color: var(--heal-accent-border); background: var(--heal-surface-hover); }
+.heal-hub-tile-title { font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+.heal-hub-tile-icon { align-self: flex-end; display: inline-flex; color: var(--heal-tile-1); }
+.heal-hub-tile-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.heal-hub-tiles:nth-of-type(7n+2) .heal-hub-tile-icon { color: var(--heal-tile-2); }
+.heal-hub-tiles:nth-of-type(7n+3) .heal-hub-tile-icon { color: var(--heal-tile-3); }
+.heal-hub-tiles:nth-of-type(7n+4) .heal-hub-tile-icon { color: var(--heal-tile-4); }
+.heal-hub-tiles:nth-of-type(7n+5) .heal-hub-tile-icon { color: var(--heal-tile-5); }
+.heal-hub-tiles:nth-of-type(7n+6) .heal-hub-tile-icon { color: var(--heal-tile-6); }
+.heal-hub-tiles:nth-of-type(7n) .heal-hub-tile-icon { color: var(--heal-tile-7); }
+@media (max-width: 1000px) { .heal-hub-popular, .heal-hub-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .heal-hub-hero-inner { padding: 44px 20px 34px; }
+  .heal-hub-hero p { font-size: 16.5px; }
+  .heal-hub-popular, .heal-hub-tiles { grid-template-columns: minmax(0, 1fr); }
+  .heal-hub-card, .heal-hub-tile { min-height: 0; }
+  .heal-hub-tile { flex-direction: row; align-items: center; }
+  .heal-hub-tile-icon { order: -1; align-self: center; }
+}

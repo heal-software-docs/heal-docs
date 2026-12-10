@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: HEAL documentation
+    url: https://docs.healsoftware.ai/
+    about: Search the documentation.
+  - name: HEAL training
+    url: https://training.healsoftware.ai/
+    about: Courses on using and running HEAL.

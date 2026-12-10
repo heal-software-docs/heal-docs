@@ -1,0 +1,113 @@
+{#- Home page, after the portal's (components/kb/heal/HealHomePage.tsx): hero with search, role cards with guided
+    paths (switched with radio buttons, so it works without JavaScript), and "Browse everything". The exporter puts
+    the resolved links in the page's front matter (heal_home). -#}
+{% extends "main.html" %}
+
+{% block htmltitle %}
+  <title>HEAL Documentation · {{ page.meta.heal_home.version }}</title>
+{% endblock %}
+
+{#- keep the navigation for the mobile drawer only -#}
+{% block site_nav %}
+  <div class="md-sidebar md-sidebar--primary heal-home-drawer" data-md-component="sidebar" data-md-type="navigation">
+    <div class="md-sidebar__scrollwrap">
+      <div class="md-sidebar__inner">
+        {% include "partials/nav.html" %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block container %}
+{%- set h = page.meta.heal_home %}
+<div class="md-content heal-home" data-md-component="content">
+  <div class="heal-home-inner">
+    <section class="heal-home-hero" aria-labelledby="heal-home-title">
+      <div class="heal-home-eyebrow">HEAL Documentation · {{ h.version }}</div>
+      <h1 id="heal-home-title">How can HEAL help you?</h1>
+      <p>Choose your role for a guided path, or search the documentation.</p>
+      <label class="heal-home-search" for="__search">
+        {% include ".icons/octicons/search-16.svg" %}
+        <span>Search guides, installation, and troubleshooting</span>
+        <kbd class="heal-kbd">Ctrl K</kbd>
+      </label>
+      {%- if h.whats_new %}
+      <div class="heal-home-hero-actions">
+        <a class="heal-home-whats-new" href="{{ h.whats_new }}">What’s new in {{ h.version }} →</a>
+      </div>
+      {%- endif %}
+    </section>
+
+    <div class="heal-home-roles">
+      {%- for r in h.roles %}
+      <input class="heal-role-radio" type="radio" name="heal-role" id="heal-role-{{ r.key }}" value="{{ r.key }}" {% if loop.first %}checked{% endif %}>
+      {%- endfor %}
+      <div class="heal-home-role-grid" role="group" aria-label="Choose your role">
+        {%- for r in h.roles %}
+        <label class="heal-home-role" for="heal-role-{{ r.key }}" data-role="{{ r.key }}">
+          <span class="heal-home-role-top"><span>{{ r.label }}</span><span class="heal-home-selected-label"><span></span>Selected</span></span>
+          <span class="heal-home-role-title">{{ r.title }}</span>
+          <span class="heal-home-role-description">{{ r.desc }}</span>
+        </label>
+        {%- endfor %}
+      </div>
+      {%- for r in h.roles %}
+      <section class="heal-home-role-panel" data-role="{{ r.key }}" aria-label="{{ r.path }}">
+        <div class="heal-home-path">
+          <div class="heal-home-path-heading"><h2>{{ r.path }}</h2><span>{{ r.steps | length }} guides</span></div>
+          <div class="heal-home-steps">
+            {%- for s in r.steps %}
+            <a class="heal-home-step" href="{{ s.url }}">
+              <span class="heal-home-step-number{% if loop.first %} heal-home-step-first{% endif %}">{{ loop.index }}</span>
+              <span class="heal-home-step-copy"><span class="heal-home-step-title">{{ s.title }}</span><span class="heal-home-step-description">{{ s.desc }}</span></span>
+              <span class="heal-home-step-cta">{% if loop.first %}Start here →{% else %}Read →{% endif %}</span>
+            </a>
+            {%- endfor %}
+          </div>
+        </div>
+        <aside class="heal-home-role-resources" aria-label="Resources for {{ r.as }}">
+          {%- if r.reads %}
+          <div>
+            <h3 class="heal-home-resource-label">{{ r.most }}</h3>
+            <div class="heal-home-most-read">
+              {%- for x in r.reads %}
+              <a class="heal-home-read-link" href="{{ x.url }}"><span>{{ x.title }}</span><span class="heal-home-read-section">{{ x.section }}</span></a>
+              {%- endfor %}
+            </div>
+          </div>
+          {%- endif %}
+          {%- if r.concepts %}
+          <div>
+            <h3 class="heal-home-resource-label">Concepts for you</h3>
+            <div class="heal-home-concepts">
+              {%- for x in r.concepts %}
+              <a href="{{ x.url }}">{{ x.title }}</a>
+              {%- endfor %}
+            </div>
+            {%- if config.extra.heal.glossary %}
+            <a class="heal-home-glossary-link" href="glossary/">View glossary <span aria-hidden="true">→</span></a>
+            {%- endif %}
+          </div>
+          {%- endif %}
+        </aside>
+      </section>
+      {%- endfor %}
+    </div>
+
+    <section class="heal-home-browse" aria-labelledby="heal-home-browse-title">
+      <div class="heal-home-browse-heading"><h2 id="heal-home-browse-title">Browse everything</h2><span>{{ h.total }} articles in {{ h.sections | length }} sections</span></div>
+      <div class="heal-home-browse-grid">
+        {%- for s in h.sections %}
+        <div class="heal-home-browse-section">
+          <a class="heal-home-browse-category" href="{{ s.url }}"><span>{{ s.title }}</span><span>{{ s.count }}</span></a>
+          {%- for e in s.entries %}
+          <a class="heal-home-browse-link" href="{{ e.url }}">{{ e.title }}</a>
+          {%- endfor %}
+          <a class="heal-home-browse-all" href="{{ s.url }}">All {{ s.count }} →</a>
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

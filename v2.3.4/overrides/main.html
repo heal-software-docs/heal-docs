@@ -1,0 +1,61 @@
+{#- HEAL Docs static site: base template additions (font preloads, link-preview tags). The docs-as-code design
+    (extra.heal.design 'rail', export.mjs --design rail) also applies the reader's choice to hide the left navigation before
+    the page draws, and puts "Was this doc helpful?" and "Edit this doc" in the right column under "On this page". -#}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <link rel="preload" href="{{ 'assets/heal/fonts/atkinson-next-400.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'assets/heal/fonts/atkinson-next-800.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  {%- set heal_description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ page.title | striptags }}">
+  <meta property="og:description" content="{{ heal_description | e }}">
+  {%- if page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary">
+  {%- if config.extra.heal.design == 'rail' %}
+  <script>try{if(localStorage.getItem('healNavHidden')==='1')document.documentElement.classList.add('heal-nav-hidden')}catch(e){}</script>
+  {%- endif %}
+{% endblock %}
+
+{#- Material's sidebars (base.html, 9.7). The docs-as-code design wraps the right one's contents and the feedback in one card,
+    with "Edit this doc" under it; the table of contents partial itself stays Material's, as the mobile drawer reuses it. -#}
+{% block site_nav %}
+  {%- if config.extra.heal.design == 'rail' %}
+    {%- set heal_features = config.theme.features or [] %}
+    {% if nav %}
+      {% if page.meta and page.meta.hide %}
+        {% set hidden = "hidden" if "navigation" in page.meta.hide %}
+      {% endif %}
+      <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" {{ hidden }}>
+        <button type="button" class="heal-nav-hide" aria-label="Hide navigation" title="Hide navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg></button>
+        <div class="md-sidebar__scrollwrap">
+          <div class="md-sidebar__inner">
+            {% include "partials/nav.html" %}
+          </div>
+        </div>
+      </div>
+      <button type="button" class="heal-nav-show" aria-label="Show navigation" title="Show navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg></button>
+    {% endif %}
+    {% if "toc.integrate" not in heal_features %}
+      {% if page.meta and page.meta.hide %}
+        {% set hidden = "hidden" if "toc" in page.meta.hide %}
+      {% endif %}
+      <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" {{ hidden }}>
+        <div class="md-sidebar__scrollwrap">
+          <div class="md-sidebar__inner heal-rail">
+            <div class="heal-rail-card">
+              {% include "partials/toc.html" %}
+              {% include "partials/heal-helpful.html" %}
+            </div>
+            {% include "partials/heal-edit.html" %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  {%- else %}
+    {{ super() }}
+  {%- endif %}
+{% endblock %}
