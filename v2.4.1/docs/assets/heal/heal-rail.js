@@ -89,3 +89,72 @@
   document.querySelectorAll('.heal-nav-hide').forEach(function (b) { b.addEventListener('click', function () { setNav(true); }); });
   document.querySelectorAll('.heal-nav-show').forEach(function (b) { b.addEventListener('click', function () { setNav(false); }); });
 })();
+
+// ---------- home page: the hero's glow follows the mouse and the dots under the pointer light up (owner 2026-12-10, "when
+// hover mouse the glow light should move"). Mouse and pen only (a finger scrolls the page), never with reduced motion. The
+// glow eases toward the pointer and back to the top centre when it leaves; the animation stops once the glow is in place.
+(function () {
+  var hero = document.querySelector('.heal-hub-hero');
+  if (!hero || !window.requestAnimationFrame) return;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var dx = 0, dy = 0, tx = 0, ty = 0, raf = 0;
+  function step() {
+    dx += (tx - dx) * 0.09; dy += (ty - dy) * 0.09;
+    if (Math.abs(tx - dx) < 0.4 && Math.abs(ty - dy) < 0.4) { dx = tx; dy = ty; raf = 0; } else { raf = window.requestAnimationFrame(step); }
+    hero.style.setProperty('--glow-dx', dx.toFixed(1) + 'px');
+    hero.style.setProperty('--glow-dy', dy.toFixed(1) + 'px');
+  }
+  function go() { if (!raf) raf = window.requestAnimationFrame(step); }
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch' || (reduce && reduce.matches)) return;
+    var r = hero.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    tx = px - r.width / 2; ty = py;   // the glow's centre rests at the top centre
+    hero.style.setProperty('--lit-x', Math.round(px) + 'px');
+    hero.style.setProperty('--lit-y', Math.round(py) + 'px');
+    hero.classList.add('heal-hub-hero--lit');
+    go();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; hero.classList.remove('heal-hub-hero--lit'); go(); });
+})();
+
+// ---------- home page: the chosen role's sentence under "Get started" types itself out (owner 2026-12-10) the first time the
+// section is on screen, and again whenever the role changes. The whole sentence stays in the page, the part not typed yet
+// transparent, so the layout never moves and screen readers read it whole. Not with reduced motion or without
+// IntersectionObserver (the sentence then simply shows).
+(function () {
+  var leads = [].slice.call(document.querySelectorAll('.heal-hub-type'));
+  var section = document.querySelector('.heal-hub-start');
+  if (!leads.length || !section || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var timer = 0;
+  leads.forEach(function (el) {
+    var text = el.textContent, shown = document.createElement('span'), caret = document.createElement('span'), rest = document.createElement('span');
+    shown.className = 'heal-hub-type-shown'; caret.className = 'heal-hub-type-caret'; caret.setAttribute('aria-hidden', 'true'); rest.className = 'heal-hub-type-rest';
+    rest.textContent = text; el.textContent = '';
+    el.appendChild(shown); el.appendChild(caret); el.appendChild(rest);
+    el.healType = { text: text, shown: shown, rest: rest };
+  });
+  function show(el, n) { var t = el.healType; t.shown.textContent = t.text.slice(0, n); t.rest.textContent = t.text.slice(n); }
+  function type(el) {
+    clearTimeout(timer);
+    leads.forEach(function (o) { if (o !== el) { show(o, o.healType.text.length); o.classList.add('heal-hub-typed'); } });
+    var i = 0, text = el.healType.text;
+    el.classList.remove('heal-hub-typed');
+    (function next() {
+      show(el, i);
+      if (i >= text.length) { el.classList.add('heal-hub-typed'); return; }
+      var ch = text.charAt(i++);
+      timer = setTimeout(next, ch === ',' || ch === '.' ? 120 : 18);   // a bit faster (owner 2026-12-10): was 180 / 28
+    })();
+  }
+  function current() { for (var i = 0; i < leads.length; i++) if (leads[i].offsetParent !== null) return leads[i]; return null; }
+  var io = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (e) { return e.isIntersecting; })) return;
+    io.disconnect();
+    var el = current(); if (el) type(el);
+  }, { threshold: 1 });
+  leads.forEach(function (el) { io.observe(el.parentNode); });   // the sentence itself (a hidden role's never intersects)
+  [].forEach.call(document.querySelectorAll('.heal-role-radio'), function (r) {
+    r.addEventListener('change', function () { window.requestAnimationFrame(function () { var el = current(); if (el) type(el); }); });
+  });
+})();

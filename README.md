@@ -55,4 +55,4 @@ Written and maintained by **Samir Senapati** ([@heal-software-docs](https://gith
 
 ## License
 
-© 2026 HEAL Documentation. All rights reserved. The Atkinson Hyperlegible fonts in `assets/heal/fonts/` are under the SIL Open Font License.
+© 2026 HEAL Documentation. All rights reserved. The Inter and Atkinson Hyperlegible fonts in `assets/heal/fonts/` are under the SIL Open Font License (the licence texts are beside them).

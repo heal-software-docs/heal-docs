@@ -33,7 +33,8 @@
     {%- if page.meta and page.meta.heal_count %}
     <span>{{ page.meta.heal_count }} article{{ "s" if page.meta.heal_count != 1 }}</span>
     {%- endif %}
-    {%- if page.meta and page.meta.reading_time %}
+    {#- the docs-as-code design shows no reading time (owner 2026-12-10: "remove the 2 min read from the article") -#}
+    {%- if page.meta and page.meta.reading_time and not rail %}
     <span>{{ page.meta.reading_time }} min read</span>
     {%- endif %}
     {%- if page.meta and page.meta.updated %}
@@ -50,13 +51,17 @@
     {#- Download PDF: the page in the portal's HEAL template, made ahead of time (render-pdfs.mjs, versions in build.mjs
         --pdf-versions); other versions: "Save as PDF", the browser's print window with the print layout in heal.css.
         A section page's Download PDF holds the whole section, its subsections included, titled with the section's name.
-        Pages in a guide (pdf-guides.json) also offer the whole guide as one PDF. -#}
+        Pages in a guide (pdf-guides.json) also offer the whole guide as one PDF.
+        The docs-as-code design splits them (owner 2026-12-10): an article offers only its own PDF; a category or subcategory
+        page offers "Full guide PDF" (the whole category, its subcategories included); whoever wants a full guide downloads
+        it from that guide's category page. So the guides in pdf-guides.json are not offered on article pages there. -#}
     {%- set heal_pdf = config.extra.heal.pdf %}
     {%- set src = page.file.src_path %}
     {%- set pdf_name = src[:-3] if (src.endswith('.md') and '/' not in src) else '' %}
     {%- set section_dir = src[:-9] if (src.endswith('/index.md') and src.count('/') == 1) else '' %}
     {#- the docs-as-code design: "Copy for LLM" and "View as Markdown" (the page's Markdown next to it, build.mjs), then the PDFs,
-        as one row of tools -#}
+        as one row of tools; there a PDF button reads just "PDF" after the download icon (owner 2026-12-10), and its aria-label
+        keeps the full name for screen readers -#}
     {%- set md_name = pdf_name or section_dir %}
     {%- if rail %}<div class="heal-tools" role="group" aria-label="Page tools">{% endif %}
     {%- if rail and config.extra.heal.markdown and md_name and page.meta and (page.meta.heal_id or page.meta.heal_count) %}
@@ -69,20 +74,20 @@
     {%- endif %}
     {%- if page.meta and page.meta.heal_id %}
     {%- if heal_pdf and pdf_name in heal_pdf.pages %}
-    <a class="heal-pdf-button" href="{{ pdf_name }}.pdf" download="HEAL {{ config.extra.heal.version }} - {{ page.title | replace('/', '-') | e }}.pdf" title="Download this page as a PDF">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>Download PDF</span>
+    <a class="heal-pdf-button" href="{{ pdf_name }}.pdf" download="HEAL {{ config.extra.heal.version }} - {{ page.title | replace('/', '-') | e }}.pdf" title="Download this page as a PDF"{% if rail %} aria-label="Download PDF"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>{{ 'PDF' if rail else 'Download PDF' }}</span>
     </a>
     {%- else %}
-    <button type="button" class="heal-pdf-button" data-heal-print title="Opens your browser's print window; choose Save as PDF as the destination">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>Save as PDF</span>
+    <button type="button" class="heal-pdf-button" data-heal-print title="Opens your browser's print window; choose Save as PDF as the destination"{% if rail %} aria-label="Save as PDF"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>{{ 'PDF' if rail else 'Save as PDF' }}</span>
     </button>
     {%- endif %}
     {%- elif heal_pdf and section_dir and section_dir in (heal_pdf.sections or []) %}
-    <a class="heal-pdf-button" href="{{ section_dir }}.pdf" download="HEAL {{ config.extra.heal.version }} - {{ page.title | replace('/', '-') | e }}.pdf" title="Download this section, with all its pages, as one PDF">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>Download PDF</span>
+    <a class="heal-pdf-button" href="{{ section_dir }}.pdf" download="HEAL {{ config.extra.heal.version }} - {{ page.title | replace('/', '-') | e }}.pdf" title="Download this section, with all its pages, as one PDF"{% if rail %} aria-label="Download the full guide as a PDF"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>{{ 'Full guide PDF' if rail else 'Download PDF' }}</span>
     </a>
     {%- endif %}
-    {%- for g in (heal_pdf.guides if heal_pdf else []) %}
+    {%- for g in (heal_pdf.guides if heal_pdf and not rail else []) %}
     {%- if pdf_name and pdf_name in g.pages %}
     <a class="heal-pdf-button" href="{{ g.href }}" download="HEAL {{ config.extra.heal.version }} - {{ (g.download or g.title) | replace('/', '-') | e }}.pdf" title="Download the whole guide as one PDF">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM15 4v4h4M9 13h6M9 17h6"/></svg><span>Full guide (PDF)</span>

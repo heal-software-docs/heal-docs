@@ -5,8 +5,14 @@
       {% include ".icons/octicons/three-bars-16.svg" %}
     </label>
     <a href="{{ nav.homepage.url | url }}" class="heal-brand" aria-label="HEAL Docs home">
+      {%- if config.extra.heal.design == 'rail' %}
+      {#- the docs-as-code design: HEAL's full logo (owner 2026-12-10), with a light-lettered copy for the dark scheme -#}
+      <img class="heal-brand-logo heal-brand-logo-light" src="{{ 'assets/heal/heal-logo.png' | url }}" alt="" width="121" height="32">
+      <img class="heal-brand-logo heal-brand-logo-dark" src="{{ 'assets/heal/heal-logo-dark.png' | url }}" alt="" width="121" height="32">
+      {%- else %}
       <img src="{{ 'assets/heal/heal-mark.png' | url }}" alt="" width="28" height="28">
       <span class="heal-brand-name">HEAL</span>
+      {%- endif %}
       <span class="heal-brand-docs">Docs</span>
     </a>
     {#- Material's version selector is appended to the first .md-header__topic -#}
@@ -18,6 +24,9 @@
       {%- for item in config.extra.heal.topnav %}
       {%- if item.external %}
       <a href="{{ item.url }}" target="_blank" rel="noopener" class="heal-header-nav-external" title="{{ item.title | e }}: {{ item.url | replace('https://', '') | replace('/', '') }} (opens in a new tab)">{{ item.title | e }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      {%- elif item.home %}
+      {#- the docs-as-code design's "Docs": the version's home page, the section every page is in -#}
+      <a href="{{ nav.homepage.url | url }}" aria-current="page">{{ item.title | e }}</a>
       {%- else %}
       <a href="{{ item.url | url }}"{% if top == item.title %} aria-current="page"{% endif %}>{{ item.title | e }}</a>
       {%- endif %}
@@ -47,5 +56,13 @@
     {% if not config.theme.palette is mapping %}
       {% include "partials/javascripts/palette.html" %}
     {% endif %}
+    {%- if config.extra.heal.sign_in %}
+    {#- the docs-as-code design's "Sign in" (owner 2026-12-10): the site's own sign-in page (/login/, written by build.mjs), which
+        explains that signing in works on the HEAL network and links on to the portal's sign-in. Only that page carries the
+        portal's address, a host name only the HEAL network's DNS knows (build.mjs --sign-in-url refuses IP addresses). -#}
+    <a class="heal-sign-in" href="{{ config.extra.heal.sign_in.page | e }}" title="Sign in to HEAL Docs">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg><span>Sign in</span>
+    </a>
+    {%- endif %}
   </nav>
 </header>

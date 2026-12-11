@@ -258,6 +258,10 @@ body { background: var(--heal-page); color: var(--heal-text); -webkit-font-smoot
 .md-typeset pre > code { padding: 14px 16px; border: 1px solid var(--heal-border); border-radius: 10px; background: var(--heal-pre-bg); color: var(--heal-text); font-size: 14.5px; line-height: 1.6; }
 .md-typeset .md-clipboard { color: var(--heal-icon); }
 .md-typeset .md-clipboard:hover { color: var(--heal-accent); }
+/* Material's "Copied to clipboard" pop-up: its text took .md-typeset's text colour, the same as the pop-up's own background
+   (Material paints it in the text colour), so the message was invisible in both light and dark */
+.md-dialog { border-radius: 10px; background-color: var(--heal-text); box-shadow: 0 14px 30px -14px rgba(16, 24, 40, .5); }
+.md-dialog__inner.md-typeset { color: var(--heal-surface); font-size: 14px; font-weight: 600; line-height: 1.4; }
 /* tables (GFM ones are wrapped by Material; kept HTML ones sit in .heal-table-scroll) */
 .md-typeset .md-typeset__scrollwrap, .md-typeset .heal-table-scroll, .md-typeset .kb-table-wrapper { margin: 20px 0; overflow-x: auto; }
 .md-typeset .md-typeset__table { display: block; padding: 0; margin: 0; }

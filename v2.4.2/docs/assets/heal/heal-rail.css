@@ -74,7 +74,12 @@ a.heal-edit-doc:hover, a.heal-edit-doc:focus-visible { border-color: var(--heal-
 .heal-tools .heal-tool:hover, .heal-tools .heal-tool:focus-visible, .heal-tools .heal-pdf-button:hover, .heal-tools .heal-pdf-button:focus-visible { color: var(--heal-accent); text-decoration: underline; text-underline-offset: 3px; }
 .heal-tools .heal-pdf-button + .heal-pdf-button { margin-left: 0; }
 .heal-tools .heal-tool.is-done { color: var(--heal-success); }
-@media (max-width: 700px) { .heal-tools { margin-left: -12px; width: 100%; } }
+/* phones: the row wraps, and a divider would start the second line; space the tools instead */
+@media (max-width: 700px) {
+  .heal-tools { margin-left: 0; width: 100%; column-gap: 20px; }
+  .heal-tools > :not([hidden]) ~ :not([hidden]) { border-left: 0; }
+  .heal-tools .heal-tool, .heal-tools .heal-pdf-button { padding: 2px 0; }
+}
 
 /* ---------- left navigation: group labels, and a button that hides it on wide screens */
 .heal-nav-group { margin: 20px 0 6px; padding: 0 10px; list-style: none; font-family: var(--heal-mono); font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .09em; text-transform: uppercase; color: var(--heal-muted); }
@@ -104,9 +109,24 @@ a.heal-edit-doc:hover, a.heal-edit-doc:focus-visible { border-color: var(--heal-
 .heal-hub a { text-decoration: none; }
 .heal-hub h1, .heal-hub h2, .heal-hub h3 { font-family: inherit; color: var(--heal-text); }
 .heal-hub-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--heal-border); background: linear-gradient(180deg, var(--heal-surface) 0%, var(--heal-canvas) 100%); }
-/* a dot grid fading out from the top centre, and a soft teal glow: HEAL's own, not a copy of any other site's artwork */
+/* a dot grid fading out from the top centre, and a soft teal glow (below): HEAL's own, not a copy of any other site's artwork */
 .heal-hub-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--heal-accent) 38%, transparent) 1.1px, transparent 1.6px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 65% 95% at 50% 0%, #000 15%, transparent 72%); mask-image: radial-gradient(ellipse 65% 95% at 50% 0%, #000 15%, transparent 72%); }
-.heal-hub-hero::after { content: ""; position: absolute; left: 50%; top: -280px; width: 960px; height: 560px; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--heal-accent) 18%, transparent), transparent); }
+/* "Get started": the role's sentence types itself out (owner 2026-12-10). heal-rail.js splits it into the typed part, a caret
+   and the rest, which stays in the page but transparent, so nothing moves while it types; the caret blinks a few times when
+   it is done, then goes */
+.heal-hub-type-rest { color: transparent; }
+.heal-hub-type-caret { display: inline-block; width: 0; height: 1.1em; margin-right: -2px; border-left: 2px solid var(--heal-accent); vertical-align: -.18em; }
+.heal-hub-typed .heal-hub-type-caret { animation: heal-hub-caret 1s step-end 3 forwards; }
+@keyframes heal-hub-caret { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+/* the glow (owner 2026-12-10: "when hover mouse the glow light should move"): at rest it sits at the top centre, as before,
+   and drifts slowly; with a mouse or pen over the hero it follows the pointer (heal-rail.js sets --glow-dx/--glow-dy, its
+   offset from the top centre) and the dots under the pointer light up (--lit-x/--lit-y). Still with reduced motion. */
+.heal-hub-glow { position: absolute; left: 50%; top: 0; width: 960px; height: 560px; margin: -280px 0 0 -480px; pointer-events: none; transform: translate3d(var(--glow-dx, 0px), var(--glow-dy, 0px), 0); will-change: transform; }
+.heal-hub-glow span { position: absolute; inset: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--heal-accent) 20%, transparent), transparent); animation: heal-hub-drift 18s ease-in-out infinite alternate; }
+@keyframes heal-hub-drift { 0% { transform: translate3d(-6%, -10px, 0) scale(1); } 50% { transform: translate3d(2%, 18px, 0) scale(1.07); } 100% { transform: translate3d(6%, 0, 0) scale(.96); } }
+.heal-hub-lit { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--heal-accent) 90%, transparent) 1.25px, transparent 1.8px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(circle 200px at var(--lit-x, 50%) var(--lit-y, 0px), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%); mask-image: radial-gradient(circle 200px at var(--lit-x, 50%) var(--lit-y, 0px), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%); }
+.heal-hub-hero--lit .heal-hub-lit { opacity: 1; transition-duration: .25s; }
+@media (prefers-reduced-motion: reduce) { .heal-hub-glow span { animation: none; } .heal-hub-lit { display: none; } }
 .heal-hub-hero-inner { position: relative; z-index: 1; box-sizing: border-box; max-width: 880px; margin: 0 auto; padding: 64px 24px 46px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .heal-hub-eyebrow { font-family: var(--heal-mono); font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--heal-muted); }
 .heal-hub-hero h1 { margin: 14px 0 0; font-size: clamp(36px, 5vw, 54px); line-height: 1.04; font-weight: 800; letter-spacing: -.035em; color: var(--heal-accent); text-wrap: balance; }
@@ -116,7 +136,32 @@ a.heal-edit-doc:hover, a.heal-edit-doc:focus-visible { border-color: var(--heal-
 .heal-hub-hero-links a { color: var(--heal-accent); }
 .heal-hub-hero-links a:hover, .heal-hub-hero-links a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
-.heal-hub-inner { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 40px) 88px; }
+/* the column keeps its share of the window when it is wider than 1440px (owner 2026-12-10: no blank space at the sides when
+   zooming out), so a zoomed-out home page looks like the 100% one; at 1440px and below it is 1200px wide, as before */
+.heal-hub-inner { box-sizing: border-box; max-width: max(1200px, 83.333vw); margin: 0 auto; padding: 48px clamp(20px, 4vw, 40px) 88px; }
+/* below the hero: soft glows in the HEAL logo colours (the step rows' teal, yellow, green and coral), alternating left
+   and right all the way down (owner 2026-12-10, option B of four mock-ups). Each glow is one layer repeating every 2400px,
+   centred in its tile so it fades out long before a tile edge (no seams); the layers sit 600px apart. They are the
+   wrapper's own background, so nothing covers the cards or catches the mouse. Widths follow the window, within limits:
+   vw, never %, because browsers drop the whole background when a clamp() in a gradient's size mixes % with px */
+.heal-hub-body {
+  --hub-glow-1: rgba(1, 157, 181, .19); --hub-glow-2: rgba(253, 214, 102, .32); --hub-glow-3: rgba(79, 184, 167, .22); --hub-glow-4: rgba(237, 118, 122, .19);
+  background-image:
+    radial-gradient(clamp(240px, 44vw, 760px) 460px at 4% 50%, var(--hub-glow-1), transparent 70%),
+    radial-gradient(clamp(220px, 40vw, 700px) 440px at 96% 50%, var(--hub-glow-2), transparent 70%),
+    radial-gradient(clamp(240px, 44vw, 760px) 480px at 6% 50%, var(--hub-glow-3), transparent 70%),
+    radial-gradient(clamp(230px, 42vw, 730px) 440px at 94% 50%, var(--hub-glow-4), transparent 70%);
+  background-size: 100% 2400px;
+  background-repeat: repeat-y;
+  background-position: 0 -900px, 0 -300px, 0 300px, 0 900px;   /* glow centres at 300, 900, 1500, 2100px, then +2400 */
+}
+[data-md-color-scheme=slate] .heal-hub-body { --hub-glow-1: rgba(1, 157, 181, .23); --hub-glow-2: rgba(253, 214, 102, .12); --hub-glow-3: rgba(79, 184, 167, .19); --hub-glow-4: rgba(237, 118, 122, .16); }
+/* a bit stronger since 2026-12-10 (owner), about half again; phones less so, because there the text sits right on the
+   glows and the grey text must keep 4.5:1 contrast (bg-check measures it from pixels) */
+@media (max-width: 760px) {
+  .heal-hub-body { --hub-glow-1: rgba(1, 157, 181, .14); --hub-glow-2: rgba(253, 214, 102, .26); --hub-glow-3: rgba(79, 184, 167, .16); --hub-glow-4: rgba(237, 118, 122, .15); }
+  [data-md-color-scheme=slate] .heal-hub-body { --hub-glow-1: rgba(1, 157, 181, .20); --hub-glow-2: rgba(253, 214, 102, .10); --hub-glow-3: rgba(79, 184, 167, .16); --hub-glow-4: rgba(237, 118, 122, .14); }
+}
 .heal-hub h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
 
 /* get started: the role switch (radio buttons, as the portal's home) */
@@ -135,30 +180,41 @@ a.heal-edit-doc:hover, a.heal-edit-doc:focus-visible { border-color: var(--heal-
 .heal-hub-role-lead { margin: 12px 0 20px; font-size: 16px; line-height: 1.5; color: var(--heal-secondary); }
 .heal-hub-role-lead strong { color: var(--heal-text); }
 
-/* the steps: one panel, divided by chevrons; the first step is tinted up to its chevron */
-.heal-hub-steps { display: flex; margin: 0; padding: 0; list-style: none; border: 1px solid var(--heal-border); border-radius: 14px; background: var(--heal-surface); overflow: hidden; }
-.heal-hub-step { position: relative; flex: 1 1 0; min-width: 0; margin: 0; }
-.heal-hub-step + .heal-hub-step::before { content: ""; position: absolute; z-index: 2; left: -9px; top: 0; bottom: 0; width: 18px; pointer-events: none; background: var(--heal-accent-border);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 100' preserveAspectRatio='none'%3E%3Cpolyline points='2,-1 16,50 2,101' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 100' preserveAspectRatio='none'%3E%3Cpolyline points='2,-1 16,50 2,101' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-.heal-hub-step-first + .heal-hub-step::before { background: var(--heal-accent); }
-.heal-hub-step-first::after { content: ""; position: absolute; z-index: 0; left: 0; top: 0; bottom: 0; right: -9px; background: var(--heal-accent-soft); clip-path: polygon(0 0, calc(100% - 16px) 0, calc(100% - 2px) 50%, calc(100% - 16px) 100%, 0 100%); }
-.heal-hub-step a { position: relative; z-index: 1; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 18px 18px 28px; color: var(--heal-text); }
-.heal-hub-step:first-child a { padding-left: 22px; }
-.heal-hub-step a:focus-visible { outline: 2px solid var(--heal-accent); outline-offset: -3px; border-radius: 12px; }
-.heal-hub-step-number { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1.5px solid var(--heal-border-strong); border-radius: 999px; font-size: 13px; font-weight: 800; color: var(--heal-secondary); }
-.heal-hub-step-first .heal-hub-step-number { border-color: var(--heal-accent-solid); background: var(--heal-accent-solid); color: var(--heal-on-accent); }
-.heal-hub-step-title { font-size: 15.5px; font-weight: 800; line-height: 1.3; }
-.heal-hub-step-description { flex: 1; font-size: 13.5px; line-height: 1.45; color: var(--heal-secondary); }
-.heal-hub-step-cta { margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--heal-accent); }
-.heal-hub-step a:hover .heal-hub-step-title { color: var(--heal-accent); }
+/* the steps: one guide per row, numbered, as the live site's and the portal reader's home page ("Your path as …"). Each row has
+   an icon tile and is filled with one of the HEAL logo's colours (teal, green, gold, rose, then a deep teal), the number on the
+   tile's corner. Owner 2026-12-10: this list replaced a strip of cards divided by chevrons that looked copied from New Relic;
+   then "add some graphics to look them solid and beautiful" (option B of three mockups) and "place colors in each line". */
+.heal-hub-steps { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 8px; list-style: none; border: 1px solid var(--heal-border); border-radius: 18px; background: var(--heal-surface); box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 16px 36px -20px rgba(16,24,40,.25); }
+.heal-hub-step { margin: 0; --c1: #22b4c8; --c2: #017f93; --glow: rgba(1,127,147,.6); --fill: rgba(1,157,181,.14); --fill-end: rgba(1,157,181,.04); --cta: #00687a; }
+.heal-hub-step:nth-child(5n+2) { --c1: #62c9b8; --c2: #2e9785; --glow: rgba(46,151,133,.55); --fill: rgba(79,184,167,.18); --fill-end: rgba(79,184,167,.05); --cta: #1b7163; }
+.heal-hub-step:nth-child(5n+3) { --c1: #fdd255; --c2: #e6a20f; --glow: rgba(230,162,15,.55); --fill: rgba(253,214,102,.32); --fill-end: rgba(253,214,102,.08); --cta: #7f5200; }
+.heal-hub-step:nth-child(5n+4) { --c1: #f58f92; --c2: #dc5a60; --glow: rgba(220,90,96,.55); --fill: rgba(237,118,122,.17); --fill-end: rgba(237,118,122,.05); --cta: #b1323a; }
+.heal-hub-step:nth-child(5n+5) { --c1: #2a9db0; --c2: #005d6c; --glow: rgba(0,93,108,.6); --fill: rgba(0,110,128,.13); --fill-end: rgba(0,110,128,.04); --cta: #005766; }
+[data-md-color-scheme=slate] .heal-hub-step { --fill: rgba(1,157,181,.20); --fill-end: rgba(1,157,181,.06); --cta: #6fd3e2; }
+[data-md-color-scheme=slate] .heal-hub-step:nth-child(5n+2) { --fill: rgba(79,184,167,.20); --fill-end: rgba(79,184,167,.06); --cta: #86dccc; }
+[data-md-color-scheme=slate] .heal-hub-step:nth-child(5n+3) { --fill: rgba(253,214,102,.18); --fill-end: rgba(253,214,102,.05); --cta: #f6d47a; }
+[data-md-color-scheme=slate] .heal-hub-step:nth-child(5n+4) { --fill: rgba(237,118,122,.20); --fill-end: rgba(237,118,122,.06); --cta: #f7a7aa; }
+[data-md-color-scheme=slate] .heal-hub-step:nth-child(5n+5) { --fill: rgba(42,157,176,.18); --fill-end: rgba(42,157,176,.05); --cta: #7ccbd8; }
+.heal-hub-step a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 20px; row-gap: 2px; align-items: center; padding: 16px 22px 16px 18px; border-radius: 12px; background: linear-gradient(90deg, var(--fill), var(--fill-end)); color: var(--heal-text); }
+.heal-hub-step a:hover { background: var(--fill); }
+.heal-hub-step a:focus-visible { outline: 2px solid var(--heal-accent); outline-offset: 2px; }
+.heal-hub-step-icon { grid-row: 1 / span 2; position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; box-shadow: 0 8px 16px -8px var(--glow), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .15s; }
+.heal-hub-step-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.heal-hub-step a:hover .heal-hub-step-icon { transform: translateY(-2px); }
+.heal-hub-step-number { position: absolute; top: -7px; left: -7px; display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; box-sizing: border-box; border: 1.5px solid var(--heal-border-strong); border-radius: 999px; background: var(--heal-surface); color: var(--heal-text); font-size: 11px; font-weight: 800; box-shadow: 0 1px 3px rgba(16,24,40,.12); }
+.heal-hub-step-icon:not(:has(svg)) .heal-hub-step-number { position: static; width: auto; height: auto; border: 0; background: none; box-shadow: none; color: #fff; font-size: 19px; }
+.heal-hub-step-title { grid-column: 2; font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+.heal-hub-step-description { grid-column: 2; font-size: 13.5px; line-height: 1.45; color: var(--heal-secondary); }
+.heal-hub-step-cta { grid-column: 3; grid-row: 1 / span 2; font-size: 13.5px; font-weight: 700; color: var(--cta); white-space: nowrap; }
 .heal-hub-step a:hover .heal-hub-step-cta { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 959px) {
-  .heal-hub-steps { flex-direction: column; }
-  .heal-hub-step + .heal-hub-step { border-top: 1px solid var(--heal-border); }
-  .heal-hub-step + .heal-hub-step::before { display: none; }
-  .heal-hub-step-first::after { right: 0; clip-path: none; }
-  .heal-hub-step a, .heal-hub-step:first-child a { padding: 16px 18px; }
+@media (prefers-reduced-motion: reduce) { .heal-hub-step-icon { transition: none; } .heal-hub-step a:hover .heal-hub-step-icon { transform: none; } }
+@media (max-width: 600px) {
+  /* phones: a smaller tile, and the call to action under the description so the title has the full width */
+  .heal-hub-steps { gap: 6px; padding: 6px; }
+  .heal-hub-step a { grid-template-columns: 42px minmax(0, 1fr); column-gap: 14px; padding: 14px 14px 14px 12px; }
+  .heal-hub-step-icon { grid-row: 1 / span 3; align-self: start; width: 42px; height: 42px; border-radius: 12px; }
+  .heal-hub-step-icon svg { width: 21px; height: 21px; }
+  .heal-hub-step-cta { grid-column: 2; grid-row: auto; margin-top: 6px; }
 }
 
 /* the role's most-read pages and concepts */
@@ -180,11 +236,43 @@ a.heal-edit-doc:hover, a.heal-edit-doc:focus-visible { border-color: var(--heal-
 .heal-hub-browse { margin-top: 64px; }
 .heal-hub-group { margin: 30px 0 12px; font-family: var(--heal-mono); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: .09em; text-transform: uppercase; color: var(--heal-muted); }
 .heal-hub-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.heal-hub-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 104px; box-sizing: border-box; padding: 16px 18px 14px; border: 1px solid var(--heal-border); border-radius: 12px; background: var(--heal-surface); color: var(--heal-text); }
-.heal-hub-tile:hover, .heal-hub-tile:focus-visible { border-color: var(--heal-accent-border); background: var(--heal-surface-hover); }
+/* a tile: the link holds its grid cell with a hidden copy of the title and icon (.heal-hub-tile-size); the visible card lies over
+   it. On hover or keyboard focus the card slowly pops out (bigger, lifted, over its neighbours), then its description opens
+   (owner 2026-12-10: "make it bigger and slowly pop out and adding a description after becoming big card"). The grid never
+   moves. Touch screens have no hover, so there the tiles stay as they are; long descriptions stop at four lines. */
+.heal-hub-tile { position: relative; display: block; border-radius: 12px; color: var(--heal-text); }
+.heal-hub-tile:hover, .heal-hub-tile:focus-visible { z-index: 5; }
+.heal-hub-tile:focus-visible { outline: none; }
+.heal-hub-tile-size { visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 104px; box-sizing: border-box; padding: 16px 18px 14px; border: 1px solid transparent; }
+.heal-hub-tile-card { position: absolute; top: 0; left: 0; right: 0; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 16px 18px 14px; border: 1px solid var(--heal-border); border-radius: 12px; background: var(--heal-surface); transform-origin: 50% 25%; transition: transform .5s cubic-bezier(.2, 1.3, .35, 1), box-shadow .5s ease, border-color .3s ease; }
+.heal-hub-tile-card .heal-hub-tile-icon { margin-top: auto; padding-top: 16px; }
+.heal-hub-tile-desc { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s ease, opacity .2s ease; }
+.heal-hub-tile-desc > span { min-height: 0; overflow: hidden; }
+.heal-hub-tile-desc > span > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; padding-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--heal-secondary); }
+.heal-hub-tile:focus-visible .heal-hub-tile-card { outline: 2px solid var(--heal-accent); outline-offset: 2px; }
+@media (hover: hover) {
+  .heal-hub-tile:hover .heal-hub-tile-card, .heal-hub-tile:focus-visible .heal-hub-tile-card { transform: translateY(-6px) scale(1.08); border-color: var(--heal-accent-border); box-shadow: 0 28px 50px -24px rgba(16,24,40,.5); transition-delay: .06s; }
+  [data-md-color-scheme=slate] .heal-hub-tile:hover .heal-hub-tile-card, [data-md-color-scheme=slate] .heal-hub-tile:focus-visible .heal-hub-tile-card { box-shadow: 0 28px 50px -22px rgba(0,0,0,.8); }
+  .heal-hub-tile:hover .heal-hub-tile-desc, .heal-hub-tile:focus-visible .heal-hub-tile-desc { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1) .34s, opacity .35s ease .42s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heal-hub-tile-card, .heal-hub-tile-desc, .heal-hub-tile:hover .heal-hub-tile-card, .heal-hub-tile:hover .heal-hub-tile-desc { transition: none; }
+  .heal-hub-tile:hover .heal-hub-tile-card, .heal-hub-tile:focus-visible .heal-hub-tile-card { transform: none; }
+}
 .heal-hub-tile-title { font-size: 15.5px; font-weight: 700; line-height: 1.35; }
 .heal-hub-tile-icon { align-self: flex-end; display: inline-flex; color: var(--heal-tile-1); }
 .heal-hub-tile-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* hover: the Get started rows and "Most read" cards come forward a little and grow slightly (owner 2026-12-10: "while hover over
+   the card will move forward slightly and larger"); keyboard focus does the same, and readers who ask for less motion get none.
+   The topic tiles pop out instead (above). */
+.heal-hub-step a, .heal-hub-card { transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease, border-color .2s ease, background-color .2s ease; }
+.heal-hub-step a:hover, .heal-hub-step a:focus-visible { transform: translateY(-2px) scale(1.012); box-shadow: 0 14px 26px -16px var(--glow); }
+.heal-hub-card:hover, .heal-hub-card:focus-visible { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 30px -18px rgba(16,24,40,.38); }
+[data-md-color-scheme=slate] .heal-hub-card:hover, [data-md-color-scheme=slate] .heal-hub-card:focus-visible { box-shadow: 0 16px 30px -16px rgba(0,0,0,.7); }
+@media (prefers-reduced-motion: reduce) {
+  .heal-hub-step a, .heal-hub-card { transition: none; }
+  .heal-hub-step a:hover, .heal-hub-step a:focus-visible, .heal-hub-card:hover, .heal-hub-card:focus-visible { transform: none; }
+}
 .heal-hub-tiles:nth-of-type(7n+2) .heal-hub-tile-icon { color: var(--heal-tile-2); }
 .heal-hub-tiles:nth-of-type(7n+3) .heal-hub-tile-icon { color: var(--heal-tile-3); }
 .heal-hub-tiles:nth-of-type(7n+4) .heal-hub-tile-icon { color: var(--heal-tile-4); }
@@ -196,7 +284,123 @@ a.heal-edit-doc:hover, a.heal-edit-doc:focus-visible { border-color: var(--heal-
   .heal-hub-hero-inner { padding: 44px 20px 34px; }
   .heal-hub-hero p { font-size: 16.5px; }
   .heal-hub-popular, .heal-hub-tiles { grid-template-columns: minmax(0, 1fr); }
-  .heal-hub-card, .heal-hub-tile { min-height: 0; }
-  .heal-hub-tile { flex-direction: row; align-items: center; }
-  .heal-hub-tile-icon { order: -1; align-self: center; }
+  .heal-hub-card { min-height: 0; }
+  /* phones: a topic tile is one row (icon, then title) with no pop-out; the description stays for screen readers only */
+  .heal-hub-tile-size { display: none; }
+  .heal-hub-tile-card { position: static; flex-direction: row; align-items: center; gap: 16px; }
+  .heal-hub-tile-card .heal-hub-tile-icon { order: -1; align-self: center; margin-top: 0; padding-top: 0; }
+  .heal-hub-tile-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .heal-hub-tile:hover .heal-hub-tile-card, .heal-hub-tile:focus-visible .heal-hub-tile-card { transform: none; }
 }
+
+/* ---------- Typography: New Relic's type sizes (docs.newrelic.com, measured at 1440 px on 2026-12-10). Their typeface,
+   Söhne (Klim Type Foundry), is commercial, so this design self-hosts Inter, the free font closest to it (SIL Open Font
+   License: fonts/inter-OFL.txt; @fontsource-variable/inter 5.3.1, Latin, weights 100-900). Code uses New Relic's Menlo
+   where the reader's system has it. The small labels the portal design sets in a monospace font use Inter, as New Relic
+   does. Sizes: page title 36, section headings 27, subheadings 20, text and tables 18 (line height 1.75), top bar 18, left
+   navigation 14, "On this page" 16 and 14, home title 48, home headings 24. Code blocks are 13 (New Relic's are 12). */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-wght-italic.woff2) format('woff2'); }
+:root {
+  --heal-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --heal-code: Menlo, ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  --heal-mono: var(--heal-font);
+}
+:root, [data-md-color-scheme] { --md-text-font: 'Inter'; --md-code-font: Menlo; }
+body { font-family: var(--heal-font); }
+.md-typeset code, .md-typeset kbd, .md-typeset pre, .md-typeset pre > code { font-family: var(--heal-code); }
+
+/* articles */
+.md-typeset { font-size: 18px; line-height: 1.75; }
+.md-typeset .heal-page-head h1 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.md-typeset h2 { font-size: 27px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+.md-typeset h3 { font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -.01em; }
+.md-typeset h4 { font-size: 18px; line-height: 1.5; font-weight: 600; letter-spacing: 0; }
+.md-typeset pre > code { font-size: 12px; line-height: 1.5; }
+.md-typeset :not(pre) > code { font-size: .85em; }
+.md-content .md-typeset table { font-size: 18px; line-height: 1.5; }
+.md-content .md-typeset th { font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.md-typeset .admonition-title, .md-typeset summary { font-size: 18px; font-weight: 600; }
+.md-typeset .admonition, .md-typeset details { font-size: 18px; line-height: 1.75; }
+.md-typeset .heal-lead { font-size: 18px; line-height: 1.75; }
+.heal-breadcrumb { font-size: 14px; }
+.heal-meta { font-size: 14px; }
+
+/* top bar, left navigation, "On this page" */
+.heal-header-nav { font-size: 18px; font-weight: 400; }
+.md-nav { font-size: 14px; line-height: 1.5; }
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container > a.md-nav__link { font-size: 14px; font-weight: 600; }
+}
+.md-nav--primary .md-nav__link--active { font-weight: 600; }
+.heal-nav-group { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+.heal-rail-card .md-nav--secondary .md-nav__title { font-size: 16px; font-weight: 500; }
+.heal-rail-card .md-nav--secondary .md-nav__link { font-size: 14px; line-height: 1.5; font-weight: 400; }
+.heal-rail-card .md-nav--secondary .md-nav__link--active { font-weight: 500; }
+.heal-helpful-question { font-size: 14px; font-weight: 400; }
+.heal-header-glossary { font-size: 18px; font-weight: 400; }   /* Sign in: in its own rule below */
+/* footer at New Relic's footer size (12px) */
+.heal-footer-brand { font-size: 14px; font-weight: 700; }
+.heal-footer-main strong { font-size: 14px; font-weight: 600; }
+.heal-footer-main p { font-size: 12px; line-height: 1.5; }
+.heal-footer-main a { font-size: 12px; font-weight: 600; }
+.heal-footer-bottom { font-size: 12px; }
+
+/* home page */
+.heal-hub-hero h1 { font-size: 48px; line-height: 1.1; font-weight: 500; letter-spacing: -.02em; }
+.heal-hub h2 { font-size: 24px; line-height: 1.5; font-weight: 500; letter-spacing: -.01em; }
+.heal-hub-step-title, .heal-hub-card-title, .heal-hub-tile-title { font-size: 16px; font-weight: 600; }
+.heal-hub-step-description, .heal-hub-role-lead { font-size: 14px; }
+.heal-hub-eyebrow, .heal-hub-group, .heal-hub-concepts-label { font-size: 12px; font-weight: 600; }
+@media (max-width: 700px) { .heal-hub-hero h1 { font-size: 36px; } .md-typeset .heal-page-head h1 { font-size: 30px; } }
+
+/* the top bar's logo: HEAL's full logo (owner 2026-12-10: "can we use this logo in the top bar") in place of the mark and
+   the word HEAL; the dark scheme shows a copy with light letters. Both files are trimmed to the artwork, 3x the display size. */
+.heal-brand img.heal-brand-logo { width: auto; height: 32px; }
+.heal-brand img.heal-brand-logo-dark, [data-md-color-scheme=slate] .heal-brand img.heal-brand-logo-light { display: none; }
+[data-md-color-scheme=slate] .heal-brand img.heal-brand-logo-dark { display: block; }
+@media (max-width: 600px) { .heal-brand img.heal-brand-logo { height: 26px; } }
+
+/* the top bar's "Sign in" (owner 2026-12-10), at the far right: the internal portal, for the HEAL team on the HEAL network;
+   just the icon on phones (its name stays for screen readers) */
+.heal-sign-in { position: relative; display: inline-flex; align-items: center; gap: 7px; flex: none; height: 36px; margin-left: 10px; padding: 0 15px 0 13px; border-radius: 9px; background: var(--heal-accent); color: #fff; font-size: 18px; font-weight: 400; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, box-shadow .15s ease; }
+.heal-sign-in:hover, .heal-sign-in:focus-visible { background: #00687a; color: #fff; box-shadow: 0 6px 14px -8px rgba(0,104,122,.8); }
+.heal-sign-in:focus-visible { outline: 2px solid var(--heal-accent); outline-offset: 2px; }
+.heal-sign-in svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[data-md-color-scheme=slate] .heal-sign-in { color: #0d1526; }
+[data-md-color-scheme=slate] .heal-sign-in:hover, [data-md-color-scheme=slate] .heal-sign-in:focus-visible { background: #8fe0e8; color: #0d1526; }
+@media (max-width: 640px) {   /* 640, not 600: its 18px label needs the room */
+  .heal-sign-in { width: 36px; padding: 0; justify-content: center; margin-left: 4px; }
+  .heal-sign-in span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* room for the logo and Sign in: an open search box takes the space the other top-bar items leave (up to 560px, at least
+   300px) instead of a fixed width, and small phones tighten the top bar's gaps and buttons so every item (logo, version,
+   search, glossary, theme, Sign in) still fits */
+@media screen and (min-width: 60em) {
+  [data-md-toggle=search]:checked ~ .heal-header .md-search { flex: 0 1 560px; min-width: 300px; }
+  [data-md-toggle=search]:checked ~ .heal-header .md-search__inner { width: 100%; }
+}
+/* the 18px top-bar labels (New Relic's size) need more room: Glossary shows only its icon up to 760px wide (600px in the
+   live design); the phone rules below still shrink it further */
+@media (max-width: 760px) {
+  .heal-header-glossary { width: 36px; height: 36px; justify-content: center; padding: 0; }
+  .heal-header-glossary span { display: none; }
+}
+@media (max-width: 400px) {
+  .heal-header .md-header__inner { gap: 6px; padding: 0 10px; }
+  .heal-brand img.heal-brand-logo { height: 22px; }
+  .heal-header-glossary, .heal-sign-in { width: 34px; height: 34px; }
+  .heal-header .md-header__option > label.md-header__button { width: 34px; height: 34px; }
+  .heal-sign-in { margin-left: 0; }
+}
+@media (max-width: 359px) {
+  .heal-header .md-header__inner { gap: 4px; padding: 0 8px; }
+  .heal-brand img.heal-brand-logo { height: 18px; }
+}
+
+/* author avatars: the name label under an avatar is out of the layout until hover or keyboard focus, and grows leftwards from
+   the avatar's right edge, so a long name never makes a phone page scroll sideways (it did by 23px at 360px) */
+.heal-avatar::after { display: none; left: auto; right: 0; }
+.heal-avatar:hover::after, .heal-avatar:focus-visible::after { display: block; }

@@ -56,14 +56,8 @@ extra:
     whats_new: release-notes/
     troubleshooting: troubleshooting/
     topnav:
-    - title: What's New
-      url: release-notes/
-    - title: User Guide
-      url: user-guide/
-    - title: Install & Upgrade
-      url: install-and-upgrade/
-    - title: Troubleshooting
-      url: troubleshooting/
+    - title: Docs
+      home: true
     - title: Learn
       url: https://training.healsoftware.ai/
       external: true
@@ -78,6 +72,8 @@ extra:
       url: https://github.com/heal-software-docs/heal-docs
       branch: main
       template: doc-feedback.yml
+    sign_in:
+      page: /login/
 plugins:
 - search
 markdown_extensions:

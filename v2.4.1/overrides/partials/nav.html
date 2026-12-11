@@ -12,7 +12,10 @@
     </span>
     <span class="heal-nav-heading">
       <strong>Documentation</strong>
+      {#- the docs-as-code design leaves out the counts (owner 2026-12-10: "we dont need the 11 sections · 831 articles") -#}
+      {%- if not rail %}
       <span>{{ config.extra.heal.sections }} sections · {{ config.extra.heal.articles }} articles</span>
+      {%- endif %}
     </span>
   </label>
   <ul class="md-nav__list" data-md-scrollfix>

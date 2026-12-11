@@ -23,10 +23,14 @@
 {%- set h = page.meta.heal_home %}
 <div class="md-content heal-hub" data-md-component="content">
   <section class="heal-hub-hero" aria-labelledby="heal-hub-title">
+    {#- the glow behind the title follows the mouse, and the dots under it light up (owner 2026-12-10; heal-rail.js) -#}
+    <div class="heal-hub-glow" aria-hidden="true"><span></span></div>
+    <div class="heal-hub-lit" aria-hidden="true"></div>
     <div class="heal-hub-hero-inner">
       <div class="heal-hub-eyebrow">HEAL {{ h.version }} documentation</div>
-      <h1 id="heal-hub-title">Welcome to HEAL docs</h1>
-      <p>Guides, reference, and troubleshooting for HEAL, the AI-based observability and AIOps platform.</p>
+      {#- the live home page's question (owner 2026-12-10; "Welcome to HEAL docs" echoed New Relic's "Welcome to New Relic docs!") -#}
+      <h1 id="heal-hub-title">How can HEAL help you?</h1>
+      <p>Guides, reference, and troubleshooting for HEAL, an AI-based Full Stack Observability (FSO) and AIOps platform.</p>
       <label class="heal-home-search heal-hub-search" for="__search">
         {% include ".icons/octicons/search-16.svg" %}
         <span>Search guides, installation, and troubleshooting</span>
@@ -41,6 +45,8 @@
     </div>
   </section>
 
+  {#- everything below the hero, full width: its background carries the soft logo-colour glows (.heal-hub-body in heal-rail.css) -#}
+  <div class="heal-hub-body">
   <div class="heal-hub-inner">
     <section class="heal-hub-start" aria-labelledby="heal-hub-start-title">
       {%- for r in h.roles %}
@@ -57,12 +63,14 @@
       </div>
       {%- for r in h.roles %}
       <div class="heal-hub-role" data-role="{{ r.key }}">
-        <p class="heal-hub-role-lead"><strong>{{ r.title }}.</strong> {{ r.desc }}</p>
+        {#- the sentence types itself out (owner 2026-12-10; heal-rail.js) -#}
+        <p class="heal-hub-role-lead"><strong>{{ r.title }}.</strong> <span class="heal-hub-type">{{ r.desc }}</span></p>
         <ol class="heal-hub-steps" aria-label="{{ r.path }}">
           {%- for s in r.steps %}
           <li class="heal-hub-step{% if loop.first %} heal-hub-step-first{% endif %}">
             <a href="{{ s.url }}">
-              <span class="heal-hub-step-number">{{ loop.index }}</span>
+              {#- the step's icon tile (home.json roles[].steps[][2]) with its number on the corner; without an icon, the number fills the tile -#}
+              <span class="heal-hub-step-icon">{{ s.icon or '' }}<span class="heal-hub-step-number">{{ loop.index }}</span></span>
               <span class="heal-hub-step-title">{{ s.title }}</span>
               <span class="heal-hub-step-description">{{ s.desc }}</span>
               <span class="heal-hub-step-cta">{% if loop.first %}Start here{% else %}Read{% endif %} <span aria-hidden="true">→</span></span>
@@ -100,12 +108,15 @@
       <h3 class="heal-hub-group">{{ g.label }}</h3>
       <div class="heal-hub-tiles">
         {%- for t in g.tiles %}
-        <a class="heal-hub-tile" href="{{ t.url }}"{% if t.desc %} title="{{ t.desc | e }}"{% endif %}><span class="heal-hub-tile-title">{{ t.title }}</span><span class="heal-hub-tile-icon">{{ t.icon }}</span></a>
+        {#- a hidden copy of the title and icon holds the tile's place in the grid; the card over it pops out on hover and opens
+            the description (owner 2026-12-10), so the grid never moves -#}
+        <a class="heal-hub-tile" href="{{ t.url }}"><span class="heal-hub-tile-size" aria-hidden="true"><span class="heal-hub-tile-title">{{ t.title }}</span><span class="heal-hub-tile-icon">{{ t.icon }}</span></span><span class="heal-hub-tile-card"><span class="heal-hub-tile-title">{{ t.title }}</span>{% if t.desc %}<span class="heal-hub-tile-desc"><span><span>{{ t.desc | e }}</span></span></span>{% endif %}<span class="heal-hub-tile-icon">{{ t.icon }}</span></span></a>
         {%- endfor %}
       </div>
       {%- endfor %}
     </section>
     {%- endif %}
+  </div>
   </div>
 </div>
 {% endblock %}
