@@ -1,8 +1,8 @@
 ---
 title: "FAQs"
-reading_time: 10
-updated: "Dec 4, 2026"
-updated_iso: "2026-12-04T11:14:09.518Z"
+reading_time: 11
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T12:57:38.805Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "b544604a-84c4-4efb-8f98-0a860dcaffb3"
 ---
@@ -49,7 +49,7 @@ Setup Prerequisites applies to both standalone and HA environments. The steps th
 
 -   To enable Percona HA, ensure a virtual IP and netmask are configured and available (chapter 4, step 2).
 -   For HA setup, remove the mnesia on all the servers (6. Post Installation, step 2).
--   Check the RabbitMQ queues after you start the services (6. Post Installation, step 17).
+-   Check the RabbitMQ queues after you start the services (6. Post Installation, step 19).
 
 **What must I back up before starting the upgrade?**
 
@@ -105,22 +105,24 @@ Go to the &lt;a1home&gt;/HEAL\_Upgrade\_2.4.2 directory and run bash Wrapper.sh 
 
 **What do I do after the upgrade, before I start the services again?**
 
-Follow  Post Installation, steps 1 to 13. Stop all the services (step 1), then:
+Follow  Post Installation, steps 1 to 15. Stop all the services (step 1), then:
 
 -   Remove all the mnesia in &lt;a1home&gt;/Appsone\_Service/data/rabbitmq (for HA setup, on all the servers) and update the Consul key: consul kv put service/rabbitmq/replication/status 1 (steps 2 and 3).
 -   Remove the correlation\_db and mlflow databases from Percona (step 4).
 -   Remove the login.ftl mount from the Keycloak Nomad file, if present; the new Keycloak does not start with it mounted (step 5).
 -   If your ComponentAgents stay on the previous version, restore the signature backup from pre-upgrade (step 7).
 -   For the conf.properties mount in the Data Receiver Nomad files and for customised OTel configuration, see steps 6, 8 and 9 and 6.4 OTEL Backup and Restore.
--   Let Grafana open inside HEAL: replace grafana.ini.tpl with the updated template that HEAL provides, and copy the Grafana icon files (step 10).
+-   Let Grafana open inside HEAL: replace grafana.ini.tpl with the updated template that HEAL provides, add your HAProxy address to two of its lines, and copy the Grafana icon files (step 10).
 -   Set the Consul keys service/notificationprocessor/rabbitmq/customAlert/ackMode and service/notificationprocessor/rabbitmq/signalMessage/ackMode to MANUAL (step 11).
 -   If the notification\_flag column is missing from the service\_transaction\_thresholds table, add it (step 12).
+-   Add the MLFLOW\_SERVER\_ENABLE\_JOB\_EXECUTION line to the MLflow Nomad file, so that MLflow uses less memory (step 13).
+-   Add the JVM option -XX:-UseBASE64Intrinsics to the jvmparameters Consul keys of the services (step 14).
 
-Then start all the services (step 13).
+Then start all the services (step 15).
 
 **What do I do after the services are started again?**
 
-Post Installation, steps 14 to 17:
+Post Installation, steps 16 to 19:
 
 -   Run the MLE baseline again. The baseline built on v2.3.4 does not work with the new Correlation Engine and MLE, so it must be rebuilt on the new version.
 -   Test customized VM templates in UAT before using them in production.

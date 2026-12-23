@@ -1,9 +1,9 @@
 ---
 title: "Types of HEAL Connectors"
 description: "Types of HEAL Connectors in HEAL Connectors – Standard Operating Procedure (SOP)."
-reading_time: 6
-updated: "Aug 26, 2026"
-updated_iso: "2026-08-26T11:10:02.315Z"
+reading_time: 7
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T07:35:51.106Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "d54dd1c4-3e70-41c6-863c-ec606f5e81fc"
 ---
@@ -74,6 +74,26 @@ APM / Observability Connectors integrate HEAL with existing monitoring and traci
 
 This connector allows HEAL to visualize and analyze containerized workloads and microservices alongside traditional infrastructure and application components.  
 
+### Storage Connectors {#storage-connectors}
+
+Storage Connectors bring data from storage management tools into HEAL.
+
+-   **HPE Storage Connector**
+    -   Reads the performance, capacity, and hardware status of HPE XP8 arrays from the REST API of HPE XP Performance Advisor.
+    -   Reports KPIs for hosts, ports, MP blades, cache partitions, and pools.
+    -   Runs as a container on a HEAL server. Nothing is installed on the arrays.
+    -   See [HPE Storage — Prerequisites](prereq-storage-hpe.md).
+
+### Network Connectors {#network-connectors}
+
+Network Connectors bring data from network monitoring tools into HEAL.
+
+-   **Riverbed Connector**
+    -   Reads the traffic of branch links from the reporting REST API of Riverbed NetProfiler, which collects NetFlow data.
+    -   Reports the utilization, bytes per second, and packets per second of each host.
+    -   Runs as a container on a HEAL server. Nothing is installed on NetProfiler.
+    -   See [Riverbed Integration](supported-technologies-riverbed.md).
+
 ### Customer-Specific Connectors {#customer-specific-connectors}
 
 In addition to standard productized connectors, HEAL supports customer-specific connectors for other monitoring and IT operations tools, such as (but not limited to):
@@ -82,7 +102,6 @@ In addition to standard productized connectors, HEAL supports customer-specific 
 -   SolarWinds
 -   PRTG
 -   Motadata
--   Riverbed 
 
 These connectors follow the same design principles:  
 

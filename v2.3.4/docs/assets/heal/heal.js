@@ -103,7 +103,7 @@
   if (!radios.length) return;
   try {
     var saved = localStorage.getItem('healDocsRole');
-    if (saved === 'integrator') saved = 'admin'; // the Integrator role was merged into Platform admin (2026-12-07)
+    if (saved === 'integrator') saved = 'implementer'; // six roles (2026-12-15): Integrator -> Implementation engineer
     var radio = saved && document.getElementById('heal-role-' + saved);
     if (radio) radio.checked = true;
   } catch (err) { /* storage is optional */ }

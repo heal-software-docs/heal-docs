@@ -1,8 +1,31 @@
-{#- "Was this doc helpful?" (the docs-as-code design). Yes thanks the reader; No asks what was missing, and "Continue on GitHub"
-    opens a feedback issue in the docs repository, filled in with the page, its version and the reader's words (heal-rail.js).
-    Nothing is stored on this site. Hidden until the script shows it, so it never sits there doing nothing. -#}
+{#- "Was this doc helpful?" (the docs-as-code design; heal-rail.js does the rest). Hidden until the script shows it, so it
+    never sits there doing nothing.
+    - Built with --feedback-url (owner 2026-12-18: "make it similar to newrelic"): Yes is sent at once; No opens a short form
+      (what was missing, an optional email) that "Send feedback" sends from the page, then a thank-you with Reset. The
+      address is a feedback receiver: static-site/feedback-google/ (a Google Sheet, no IT needed) or feedback-lambda/ (AWS).
+      The hidden "website" field traps bots.
+    - Without it: Yes thanks the reader; No asks what was missing, and "Continue on GitHub" opens a feedback issue in the docs
+      repository, filled in with the page, its version and the reader's words. Nothing is stored on this site. -#}
 {%- set heal_repo = config.extra.heal.repo %}
-{%- if heal_repo and page.meta and (page.meta.heal_id or page.meta.heal_count) %}
+{%- set heal_feedback = config.extra.heal.feedback_url %}
+{%- if heal_feedback and page.meta and (page.meta.heal_id or page.meta.heal_count) %}
+<section class="heal-helpful" aria-label="Page feedback" hidden data-endpoint="{{ heal_feedback | e }}" data-article-id="{{ page.meta.heal_id or '' }}" data-title="{{ page.title | e }}" data-url="{{ page.canonical_url or '' }}" data-version="{{ config.extra.heal.version }}">
+  <p class="heal-helpful-question">Was this doc helpful?</p>
+  <div class="heal-helpful-buttons">
+    <button type="button" data-helpful="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Yes</span></button>
+    <button type="button" data-helpful="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg><span>No</span></button>
+  </div>
+  <p class="heal-helpful-thanks" role="status" hidden><span>Thanks for your feedback!</span> <button type="button" class="heal-helpful-reset">Reset</button></p>
+  <form class="heal-helpful-more" hidden novalidate>
+    <label><span>What was missing or wrong? <em>(optional)</em></span><textarea rows="3" maxlength="1500" placeholder="For example, a step that didn't work"></textarea></label>
+    <label><span>Email <em>(optional)</em></span><input type="email" maxlength="254" autocomplete="email" placeholder="name@company.com"></label>
+    <p class="heal-helpful-note">Only used to follow up on this feedback.</p>
+    <label class="heal-helpful-trap" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <button type="submit" class="heal-helpful-send">Send feedback</button>
+  </form>
+  <p class="heal-helpful-error" role="alert" hidden></p>
+</section>
+{%- elif heal_repo and page.meta and (page.meta.heal_id or page.meta.heal_count) %}
 <section class="heal-helpful" aria-label="Page feedback" hidden data-issues="{{ heal_repo.url }}/issues/new" data-template="{{ heal_repo.template }}" data-title="{{ page.title | e }}" data-url="{{ page.canonical_url or '' }}" data-version="{{ config.extra.heal.version }}">
   <p class="heal-helpful-question">Was this doc helpful?</p>
   <div class="heal-helpful-buttons">

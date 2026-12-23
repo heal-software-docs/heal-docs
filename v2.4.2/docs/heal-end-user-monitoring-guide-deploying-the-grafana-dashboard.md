@@ -2,13 +2,11 @@
 title: "Deploying the Grafana Dashboard"
 description: "Deploying the Grafana Dashboard in EUM Installation & Integration Guide."
 reading_time: 4
-updated: "Sep 9, 2026"
-updated_iso: "2026-09-09T16:35:38.895Z"
+updated: "Dec 23, 2026"
+updated_iso: "2026-12-23T05:31:56.562Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "6d2f98b5-b099-4ce9-b529-b1a334e3e427"
 ---
-
-## Deploying the Grafana Dashboard {#deploying-the-grafana-dashboard}
 
 ### Creating the EUM Data Source {#creating-the-eum-data-source}
 

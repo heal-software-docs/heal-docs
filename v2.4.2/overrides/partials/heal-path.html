@@ -1,0 +1,60 @@
+{#- The role's learning path on the home page (staircase 2026-12-16, reworked the same day to the owner's design brief;
+    since the owner's second note that day: no step numbers and no line, a small arrow between each two cards instead;
+    since a later note that day, "remove the description, keep only the title": a card in a row shows only its icon and
+    title, and grows to show the rest when pointed at).
+    One macro for every role: its steps (each card is one link) and the role's PDF guide at the end; heal-rail.css draws the
+    arrows. heal-path-more holds what a card shows only when pointed at (its description and link); it is still part of the
+    link, so a screen reader reads it all. The guide's "Complete guide" label sits in the guide's top corner, or over its
+    title in a staircase, where the book needs the room (heal-rail.css). heal-rail.js chooses the layout from the width
+    available and the number of steps (a rising staircase, two rows in a zig-zag, or a vertical list); without JavaScript
+    the steps are the vertical list. Nothing here assumes how many steps a role has: every step is shown.
+      r       - the role from home.json, as export.mjs resolved it for this version (title, desc, path, steps)
+      guide   - the role's PDF guide (title, slug), or none where this version has no role PDFs
+      version - the version label, e.g. v2.4.2, for the PDF's address and the book cover -#}
+{% macro heal_path(r, guide, version) -%}
+{%- set steps = r.steps %}
+<div class="heal-path{% if guide %} heal-path-has-guide{% endif %}" style="--n: {{ steps|length }}; --cols: {{ steps|length + 1 }}">
+  {#- the sentence types itself out (owner 2026-12-10; heal-rail.js) -#}
+  <p class="heal-hub-role-lead heal-path-lead"><strong>{{ r.title }}.</strong> <span class="heal-hub-type">{{ r.desc }}</span></p>
+  <div class="heal-path-stairs">
+    <ol class="heal-path-steps" aria-label="{{ r.path }}">
+      {%- for s in steps %}
+      <li class="heal-path-step" style="--i: {{ loop.index0 }}; --c: {{ loop.index }}">
+        <a class="heal-path-card" href="{{ s.url }}">
+          {%- if s.icon %}<span class="heal-path-icon">{{ s.icon }}</span>{% endif %}
+          <span class="heal-path-title">{{ s.title }}</span>
+          <span class="heal-path-more">
+            <span class="heal-path-desc">{{ s.desc }}</span>
+            <span class="heal-path-cta">{% if loop.first %}Start here{% else %}Read{% endif %} <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+    {%- if guide %}
+    {#- the role's whole guide as one PDF (owner 2026-12-15: one PDF per role, however big); it can be downloaded at any time -#}
+    <div class="heal-path-guide-step">
+      <div class="heal-path-guide">
+        <div class="heal-path-guide-art">
+          <span class="heal-book-shadow" aria-hidden="true"></span>
+          <span class="heal-book" aria-hidden="true">
+            <span class="heal-book-spine"></span>
+            <span class="heal-book-cover">
+              <span class="heal-book-brand">HEAL</span>
+              <span class="heal-book-name">{{ guide.title|replace('HEAL ', '', 1) }}</span>
+              <span class="heal-book-version">{{ version }}</span>
+              <svg class="heal-book-waves" viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 14C20 4 42 22 66 13S104 2 120 8V40H0Z" fill="#9adfe7"/><path d="M0 23C24 13 50 31 78 21S110 12 120 16V40H0Z" fill="#33b8c5"/><path d="M0 31C30 23 58 39 88 29S113 24 120 26V40H0Z" fill="#0d8896"/></svg>
+            </span>
+          </span>
+        </div>
+        <div class="heal-path-guide-body">
+          <span class="heal-path-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Complete guide</span>
+          <span class="heal-path-guide-title">{{ guide.title }}</span>
+          <a class="heal-path-guide-button" href="pdf-guides/heal-{{ version|replace('.', '-') }}-{{ guide.slug }}.pdf" download="HEAL {{ version }} - {{ guide.title|replace('HEAL ', '', 1) }}.pdf" aria-label="Download the {{ guide.title }} as a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download PDF</a>
+        </div>
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+</div>
+{%- endmacro %}

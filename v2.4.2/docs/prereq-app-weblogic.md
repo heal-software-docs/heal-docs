@@ -1,9 +1,9 @@
 ---
 title: "Oracle WebLogic — Prerequisites"
 description: "Prerequisites for monitoring Oracle WebLogic with HEAL."
-reading_time: 2
-updated: "Sep 9, 2026"
-updated_iso: "2026-09-09T16:35:39.062Z"
+reading_time: 3
+updated: "Dec 23, 2026"
+updated_iso: "2026-12-23T07:42:54.622Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "bed0c31c-e878-4d9d-9d9f-fed8f357d17c"
 ---
@@ -14,18 +14,19 @@ Create a non-admin user and add the user to the **Monitors** group.
 
 ### Starting WebLogic without SSL Enabled {#starting-weblogic-without-ssl-enabled}
 
-Java Options in the startup file must be modified to enable JMX port. To do so, append the following lines, as a single line, just below the existing `JAVA_OPTIONS` code in the WebLogic application’s `setDomainEnv` file.
+Java Options in the startup file must be modified to enable JMX port. To do so, add the following lines just below the existing `JAVA_OPTIONS` code in the WebLogic application’s `setDomainEnv` file.
 
 **Linux:**
 
 ```
-JAVA_OPTIONS="$JAVA_OPTIONS
--Djava.rmi.server.hostname=<WebLogic System IP Address>
--Dcom.sun.management.jmxremote
--Dcom.sun.management.jmxremote.port=<define JMX port>
--Dcom.sun.management.jmxremote.ssl=false
--Dcom.sun.management.jmxremote.authenticate=false"
-
+JAVA_OPTIONS="$JAVA_OPTIONS \
+-Djava.rmi.server.hostname=<WebLogic System IP Address> \
+-Dcom.sun.management.jmxremote \
+-Dcom.sun.management.jmxremote.port=<define JMX port> \
+-Dcom.sun.management.jmxremote.ssl=false \
+-Dcom.sun.management.jmxremote.authenticate=true \
+-Dcom.sun.management.jmxremote.password.file=<path-to-password-file> \
+-Dcom.sun.management.jmxremote.access.file=<path-to-access-file>"
 export JAVA_OPTIONS
 ```
 
@@ -36,15 +37,19 @@ set JAVA_OPTIONS=%JAVA_OPTIONS% -Djava.rmi.server.hostname=<WebLogic System IP A
 set JAVA_OPTIONS=%JAVA_OPTIONS% -Dcom.sun.management.jmxremote
 set JAVA_OPTIONS=%JAVA_OPTIONS% -Dcom.sun.management.jmxremote.port=<Define JMX port>
 set JAVA_OPTIONS=%JAVA_OPTIONS% -Dcom.sun.management.jmxremote.ssl=false
-set JAVA_OPTIONS=%JAVA_OPTIONS% -Dcom.sun.management.jmxremote.authenticate=false
+set JAVA_OPTIONS=%JAVA_OPTIONS% -Dcom.sun.management.jmxremote.authenticate=true
+set JAVA_OPTIONS=%JAVA_OPTIONS% -Dcom.sun.management.jmxremote.password.file=<path-to-password-file>
+set JAVA_OPTIONS=%JAVA_OPTIONS% -Dcom.sun.management.jmxremote.access.file=<path-to-access-file>
 ```
+
+**Note:** In the password file, enter the user name and password for HEAL: `<HEAL user> <password>`. In the access file, enter the same user name and its access level: `<HEAL user> readonly` or `<HEAL user> readwrite`. Only the user who runs WebLogic may read the password file. HEAL needs the same user name and password to collect the JVM KPIs. See [Collecting JVM KPIs](ca-guide-collecting-jvm-kpis.md).
 
 To enable and configure Platform MBean Server, follow the below steps:
 
 1.  In the WebLogic admin console, click **Domain → Configuration → General**, and then click **Advanced**.
 2.  Select the checkmark corresponding to the **Platform MBean Server Enabled** property.
 3.  You need to do additional configuration to let WebLogic use the `PlatformMBeanServer` for its runtime MBeans. To do so, follow these steps:
-    1.  Navigate to the following location and run the `wlst.cmd/sh` file.**Linux/Unix:** `<weblogic directory>/common/bin/wlst.sh`**Windows:** `<weblogic directory>\common\bin\wlst.cmd`The WLST console opens.
+    1.  Navigate to the following location and run the `wlst.cmd/sh` file. **Linux/Unix:** `<weblogic directory>/common/bin/wlst.sh`. **Windows:** `<weblogic directory>\common\bin\wlst.cmd`. The WLST console opens.
     2.  Enter the domain to be read.
         
         ```
@@ -99,28 +104,27 @@ Follow the steps below to start WebLogic with SSL enabled:
 1.  Configure `JAVA_OPTIONS` with the required properties:
     
     ```
-    JAVA_OPTIONS="${JAVA_OPTIONS}
-    -Dcom.sun.management.jmxremote.password.file=<Path of Java Password>
-    -Dcom.sun.management.jmxremote.access.file=<Path of access file>
-    -Djava.rmi.server.hostname=<WebLogic System IP Address>
-    -Dcom.sun.management.jmxremote.port=<Port of WebLogic System>
-    -Dcom.sun.management.jmxremote.authenticate=true
-    -Dcom.sun.management.jmxremote.ssl=true
-    -Dcom.sun.management.jmxremote.ssl.need.client.auth=true
-    -Dcom.sun.management.jmxremote.registry.ssl=true
-    -Djavax.net.ssl.keyStore=<Path of keystore file>
-    -Djavax.net.ssl.keyStorePassword=serverpass
-    -Djavax.net.ssl.trustStore=<Path of servertruststore file>
-    -Djavax.net.ssl.trustStorePassword=servertrustpass"
-    
+    JAVA_OPTIONS="${JAVA_OPTIONS} \
+    -Dcom.sun.management.jmxremote.password.file=<path-to-password-file> \
+    -Dcom.sun.management.jmxremote.access.file=<path-to-access-file> \
+    -Djava.rmi.server.hostname=<WebLogic System IP Address> \
+    -Dcom.sun.management.jmxremote.port=<define JMX port> \
+    -Dcom.sun.management.jmxremote.authenticate=true \
+    -Dcom.sun.management.jmxremote.ssl=true \
+    -Dcom.sun.management.jmxremote.ssl.need.client.auth=true \
+    -Dcom.sun.management.jmxremote.registry.ssl=true \
+    -Djavax.net.ssl.keyStore=<Path of keystore file> \
+    -Djavax.net.ssl.keyStorePassword=<keystore password> \
+    -Djavax.net.ssl.trustStore=<Path of servertruststore file> \
+    -Djavax.net.ssl.trustStorePassword=<truststore password>"
     export JAVA_OPTIONS
     ```
     
-2.  Create empty files for `serverkeystore` and `servertruststore`.
+2.  Create the keystore (`serverkeystore`) and the truststore (`servertruststore`) with the Java `keytool`. Enter their paths and passwords in the options above.
 3.  Set the permissions for the JMX remote password file to `400`:
     
     ```
-    chmod 400 /usr/java/jdk1.8.0_311-amd64/jre/lib/management/jmxremote.password.template
+    chmod 400 <path-to-password-file>
     ```
     
 4.  Update the `setDomainEnv` file and restart WebLogic:

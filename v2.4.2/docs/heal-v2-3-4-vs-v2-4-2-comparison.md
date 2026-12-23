@@ -2,8 +2,8 @@
 title: "Comparing HEAL v2.3.4 and v2.4.2: Why Upgrade"
 description: "What changes from HEAL v2.3.4 to v2.4.2, and what to plan"
 reading_time: 8
-updated: "Dec 7, 2026"
-updated_iso: "2026-12-07T10:02:49.330Z"
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T12:58:26.770Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "0007e2ca-e859-4ba8-9601-7eeffb58c412"
 ---

@@ -1,9 +1,9 @@
 ---
 title: "Upgrade Issues and Resolutions"
 description: "Checks, known issues and fixes for the v2.4.2 upgrade."
-reading_time: 6
-updated: "Dec 3, 2026"
-updated_iso: "2026-12-03T13:07:02.871Z"
+reading_time: 7
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T12:45:22.768Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "518c9246-f889-47e1-abe4-6f013ad6ef9f"
 ---
@@ -12,7 +12,7 @@ These issues were seen during upgrades from HEAL v2.3.4 to HEAL v2.4.1, which us
 
 ## <span id="before-you-start"></span>Before you start the upgrade {#before-you-start-the-upgrade}
 
-1.  Close all open signals. In the `<a1home>/HEAL_Upgrade_2.4.2` directory, run the signal cleanup:
+1.  Close all open signals. In the `<a1home>/HEAL_Upgrade_2.4.2` directory, open `upgrade.sh` and uncomment line 1601, `deleteSignalRedisKeys`. Then run the signal cleanup:
     
     ```bash
     ./upgrade.sh closesignals
@@ -205,6 +205,36 @@ ERROR o.s.a.r.c.CachingConnectionFactory:781 - Shutdown Signal: channel error; p
     
 2.  Check that the column exists, then check the HEAL Redis Microservice log.
 3.  Check that the escalation levels trigger.
+
+### <span id="reports-column-not-resolved"></span>Reports are not generated: a column cannot be resolved {#reports-are-not-generated-a-column-cannot-be-resolved}
+
+**Symptom:** a report is not generated, and the log of the Reporting Data Service (`reporting-data-service.log`) shows that a column cannot be resolved. For example:
+
+```text
+ERROR c.h.r.d.generator.ReportGenerator:128 - Error while generating report. Details:
+...
+Caused by: io.trino.spi.TrinoException: line 49:57: Column 'lasteventtime' cannot be resolved
+```
+
+The log can name another column, such as `entityid` or `severityid`. If it shows a different kind of error, do not use this resolution.
+
+**Cause:** after the upgrade, the reports read new fields of the anomaly indexes in OpenSearch, such as `lastEventTime` and `entityId`. Anomaly indexes that were created before the upgrade do not have these fields, so the issue appears only when a report reads one of them.
+
+**Resolution:** rebuild the anomaly indexes of the current week with the script `reindex-heal-anomalies.sh`:
+
+1.  Get the script from HEAL Support, and copy it to the installer folder, `<a1home>/HEAL_Upgrade_2.4.2`.
+2.  Take a snapshot of OpenSearch, because the script deletes each of these indexes and creates it again (see [OpenSearch Snapshot and Restore](os-guide-opensearch-snapshot-and-restore.md)).
+3.  In the installer folder, run the script without options:
+    
+    ```bash
+    bash reindex-heal-anomalies.sh
+    ```
+    
+4.  The script lists the indexes that it will rebuild. Check the list, then type `y`.
+5.  Wait for the message `All indexes reindexed successfully.` If the script reports an error, do not delete the index whose name ends in `_reindex`: it can hold the only copy of the data. Send `logs/reindex-heal-anomalies.log` from the installer folder to HEAL Support.
+6.  Generate the report again.
+
+The script rebuilds only the anomaly indexes of the current week. If the error remains, or if a report for an earlier week shows it, contact HEAL Support.
 
 ### <span id="cc-blank-ip"></span>Control Center shows a blank page when opened by IP address {#control-center-shows-a-blank-page-when-opened-by-ip-address}
 

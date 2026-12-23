@@ -2,13 +2,11 @@
 title: "Backend Configuration for OTEL Data Ingestion"
 description: "Backend Configuration for OTEL Data Ingestion in EUM Installation & Integration Guide."
 reading_time: 4
-updated: "Sep 9, 2026"
-updated_iso: "2026-09-09T16:35:38.763Z"
+updated: "Dec 23, 2026"
+updated_iso: "2026-12-23T05:32:48.493Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "0a7693b3-8e19-4d18-bf35-4d14a15cdb8c"
 ---
-
-## Backend Configuration for OTEL Data Ingestion {#backend-configuration-for-otel-data-ingestion}
 
 Properly configuring your backend for OTEL (OpenTelemetry) data ingestion is crucial for capturing trace data effectively. This involves setting up redirection for POST requests on the `/v1/traces` endpoint to your HEAL OTEL Collector:
 
@@ -30,16 +28,18 @@ Once the backend setup is complete, configure the OTEL Collector to enable trace
       otlp:
         protocols:
           http:
-            endpoint: 0.0.0.0:4318        # Update based on the port configured in your proxy/server
+            # Update based on the port configured in your proxy/server
+            endpoint: 0.0.0.0:4318
             cors:
-              allowed_origins: ["https://approved-app.example.com"]   # List only approved application origins
-              allowed_headers: ["traceparent", "content-type"]        # List only headers required by the integration
+              # List only approved application origins
+              allowed_origins: ["https://approved-app.example.com"]
+              # List only headers required by the integration
+              allowed_headers: ["traceparent", "content-type"]
               max_age: 7200
       jaeger:
         protocols:
           grpc:
             endpoint: 0.0.0.0:14250
-    
     # Ensure both receivers are enabled in the service trace pipeline:
     #   receivers: [otlp, jaeger]
     ```

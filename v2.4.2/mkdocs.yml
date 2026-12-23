@@ -50,8 +50,8 @@ extra:
   heal:
     version: v2.4.2
     sections: 11
-    articles: 831
-    feedback_url: ''
+    articles: 840
+    feedback_url: https://script.google.com/macros/s/AKfycbzQu6NDORJ0u-gdZ2i996EFtqcAhJxIYp5MRcs_WjIHRF8yE5J9SoZDu7g-F0os369Bew/exec
     glossary: true
     whats_new: release-notes/
     troubleshooting: troubleshooting/
@@ -238,12 +238,15 @@ nav:
       - load-balancer-prerequisites/index.md
       - F5 Load Balancer — Prerequisites: prereq-lb-f5.md
       - HAProxy — Prerequisites: prereq-lb-haproxy.md
+      - Radware Alteon — Prerequisites: prereq-lb-radware-alteon.md
     - Cache Server Prerequisites:
       - cache-server-prerequisites/index.md
       - GemFire Locator — Prerequisites: prereq-cache-gemfire-locator.md
       - GemFire Server — Prerequisites: prereq-cache-gemfire-server.md
     - Operating System (Host) Prerequisites: operating-system-host-prerequisites.md
     - SNMP Devices — Prerequisites: prereq-snmp-devices.md
+    - Brocade SAN Switch — Prerequisites: prereq-san-brocade.md
+    - HPE Storage — Prerequisites: prereq-storage-hpe.md
   - Agents & Monitoring Integrations:
     - agents-and-monitoring-integrations/index.md
     - Forensic Agent:
@@ -403,6 +406,12 @@ nav:
       - '6. Define Index Pattern:': elasticsearch-connector-define-index-pattern.md
       - '8. Map Logscan KPIs to Heal KPIs:': elasticsearch-connector-map-logscan-kpis-to-heal-kpis.md
       - '9. Map KPIs to Indexes:': elasticsearch-connector-map-kpis-to-indexes.md
+    - HPE Storage Connector:
+      - hpe-storage-connector/index.md
+      - Setting Up HPE Storage Connector: setting-up-hpe-storage-connector.md
+    - Riverbed Connector:
+      - riverbed-connector/index.md
+      - Setting Up Riverbed Connector: setting-up-riverbed-connector.md
   - ITSM & Ticketing Integrations (UTP):
     - itsm-ticketing-integrations-utp/index.md
     - BMC:
@@ -908,6 +917,7 @@ nav:
       - IBM IAS KPI reference: csv-kpi-reference-ibm-ias.md
       - Oracle Exadata KPI reference: csv-kpi-reference-oracle-exadata.md
       - TrinoDB KPI reference: csv-kpi-reference-trinodb.md
+      - Oracle Exadata: supported-technologies-oracle-exadata.md
     - MySQL: supported-technologies-mysql-percona.md
     - Oracle Database: supported-technologies-oracle-database.md
     - IBM DB2: supported-technologies-db2.md
@@ -926,6 +936,7 @@ nav:
     - Coherence KPI reference: csv-kpi-reference-coherence.md
     - Elasticsearch Cluster KPI reference: csv-kpi-reference-elasticsearchcluster.md
     - Oracle GoldenGate KPI reference: csv-kpi-reference-oracle-goldengate.md
+    - Oracle Database Process Monitoring: oracle-database-process-monitoring.md
   - Messaging & Middleware:
     - messaging-and-middleware/index.md
     - Oracle Tuxedo: supported-technologies-tuxedo.md
@@ -972,6 +983,7 @@ nav:
       - Motadata Router KPI reference: csv-kpi-reference-motadata-router.md
       - Motadata Switch KPI reference: csv-kpi-reference-motadata-switch.md
       - Riverbed KPI reference: csv-kpi-reference-riverbed.md
+      - Riverbed Integration: supported-technologies-riverbed.md
     - IBM Storage: supported-technologies-ibm-storage.md
     - HAProxy: supported-technologies-haproxy.md
     - HPE Storage: supported-technologies-hpe-storage.md
@@ -1026,6 +1038,7 @@ nav:
     - Logstash Service KPI reference: csv-kpi-reference-logstash-service.md
     - Ollama LLM KPI reference: csv-kpi-reference-ollama-llm.md
     - Tableau KPI reference: csv-kpi-reference-tableau.md
+    - Core Banking Application (COBOL): supported-technologies-core-banking-cobol.md
   - HEAL Platform Services:
     - component-kpi-inventory-heal-services/index.md
     - A1 Event KPI reference: csv-kpi-reference-a1event.md

@@ -2,15 +2,15 @@
 title: "Riverbed KPI reference"
 description: "KPI names, identifiers, units and descriptions for Riverbed in the HEAL component inventory."
 reading_time: 1
-updated: "Dec 2, 2026"
-updated_iso: "2026-12-02T09:44:57.944Z"
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T07:35:51.121Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "6bbc535d-f1bd-474d-8acd-e9a4d0f234fb"
 ---
 
 Component key: `Riverbed`. Inventory type: Network.
 
-Related guide: [Types of HEAL Connectors](heal-connectors-sop-types-of-heal-connectors.md).
+A collection script, run by the Component Agent, reads these KPIs from the REST API of Riverbed AppResponse. For what you need to provide, see [Riverbed Integration](supported-technologies-riverbed.md).
 
 ## Network Performance {#network-performance}
 

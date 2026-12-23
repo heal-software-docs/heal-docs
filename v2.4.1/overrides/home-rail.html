@@ -20,6 +20,7 @@
 {% endblock %}
 
 {% block container %}
+{%- from "partials/heal-path.html" import heal_path %}
 {%- set h = page.meta.heal_home %}
 <div class="md-content heal-hub" data-md-component="content">
   <section class="heal-hub-hero" aria-labelledby="heal-hub-title">
@@ -49,8 +50,11 @@
   <div class="heal-hub-body">
   <div class="heal-hub-inner">
     <section class="heal-hub-start" aria-labelledby="heal-hub-start-title">
+      {#- six roles (2026-12-15): the live "I am" switch with six roles; the role marked "default" in home.json starts checked -#}
+      {%- set ns = namespace(default=h.roles[0].key) %}
+      {%- for r in h.roles if r.isDefault %}{% set ns.default = r.key %}{% endfor %}
       {%- for r in h.roles %}
-      <input class="heal-role-radio" type="radio" name="heal-role" id="heal-role-{{ r.key }}" value="{{ r.key }}" {% if loop.first %}checked{% endif %}>
+      <input class="heal-role-radio" type="radio" name="heal-role" id="heal-role-{{ r.key }}" value="{{ r.key }}" {% if r.key == ns.default %}checked{% endif %}>
       {%- endfor %}
       <div class="heal-hub-start-head">
         <h2 id="heal-hub-start-title">Get started</h2>
@@ -62,22 +66,13 @@
         </div>
       </div>
       {%- for r in h.roles %}
+      {#- the role's PDF card only when its PDF was made for this version (render-pdfs.mjs lists the files it made), so a build
+          without the role PDFs shows the path without a card, never a Download button that leads nowhere #}
+      {%- set made = (config.extra.heal.pdf.guides | map(attribute='file') | list) if config.extra.heal.pdf else [] %}
+      {%- set guide = r.pdf if (r.pdf and ('heal-' ~ (h.version | replace('.', '-')) ~ '-' ~ r.pdf.slug ~ '.pdf') in made) else none %}
       <div class="heal-hub-role" data-role="{{ r.key }}">
-        {#- the sentence types itself out (owner 2026-12-10; heal-rail.js) -#}
-        <p class="heal-hub-role-lead"><strong>{{ r.title }}.</strong> <span class="heal-hub-type">{{ r.desc }}</span></p>
-        <ol class="heal-hub-steps" aria-label="{{ r.path }}">
-          {%- for s in r.steps %}
-          <li class="heal-hub-step{% if loop.first %} heal-hub-step-first{% endif %}">
-            <a href="{{ s.url }}">
-              {#- the step's icon tile (home.json roles[].steps[][2]) with its number on the corner; without an icon, the number fills the tile -#}
-              <span class="heal-hub-step-icon">{{ s.icon or '' }}<span class="heal-hub-step-number">{{ loop.index }}</span></span>
-              <span class="heal-hub-step-title">{{ s.title }}</span>
-              <span class="heal-hub-step-description">{{ s.desc }}</span>
-              <span class="heal-hub-step-cta">{% if loop.first %}Start here{% else %}Read{% endif %} <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-          {%- endfor %}
-        </ol>
+        {#- the role's learning path: steps, the line through their numbers and the PDF guide (partials/heal-path.html) -#}
+        {{ heal_path(r, guide, h.version) }}
         {%- if r.reads %}
         <h3 class="heal-hub-subhead">{{ r.most }}</h3>
         <div class="heal-hub-popular">

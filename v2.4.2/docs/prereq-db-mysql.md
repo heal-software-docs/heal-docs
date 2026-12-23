@@ -2,8 +2,8 @@
 title: "MySQL / Percona — Prerequisites"
 description: "Prerequisites for monitoring MySQL / Percona with HEAL."
 reading_time: 1
-updated: "Sep 9, 2026"
-updated_iso: "2026-09-09T16:35:39.007Z"
+updated: "Dec 23, 2026"
+updated_iso: "2026-12-23T07:42:54.641Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "0be75273-f6fa-4e93-a9e4-ed034d7ce9e8"
 ---
@@ -32,10 +32,10 @@ To configure a user in MySQL for monitoring purposes with HEAL, follow these ste
 3.  Grant the necessary privileges to the newly created user to enable monitoring:
     
     ```
-    GRANT SELECT ON *.* TO 'username'@'IP_ADDRESS' IDENTIFIED BY 'password';
+    GRANT SELECT ON *.* TO 'username'@'IP_ADDRESS';
     ```
     
-    Ensure you replace `username`, `IP_ADDRESS`, and `password` as per your configuration in Step 2.
+    Ensure you replace `username` and `IP_ADDRESS` as per your configuration in Step 2.
     
 4.  Update the HEAL configurations to use the newly created MySQL user credentials for database monitoring.
 

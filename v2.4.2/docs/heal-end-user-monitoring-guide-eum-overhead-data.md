@@ -1,14 +1,12 @@
 ---
 title: "EUM Overhead Data"
 description: "EUM Overhead Data in EUM Installation & Integration Guide."
-reading_time: 5
-updated: "Aug 26, 2026"
-updated_iso: "2026-08-26T11:10:02.541Z"
+reading_time: 7
+updated: "Dec 23, 2026"
+updated_iso: "2026-12-23T05:31:56.516Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "f9abe363-86f5-4d32-89c8-ae1a3ac34f26"
 ---
-
-## EUM Overhead Data {#eum-overhead-data}
 
 The following benchmark measures the overhead introduced by the EUM script:
 
@@ -76,6 +74,8 @@ This section provides step-by-step instructions for integrating HEAL EUM into yo
 
 Injecting the HEAL EUM SDK JavaScript into your application via the web server is the recommended method, as it does not require manual modifications to web pages.
 
+The following steps are for Apache HTTPD and IBM HTTP Server (IHS). For NGINX, see [Web Server Injection for NGINX](#nginx-setup).
+
 1.  Identify the web server where your application is hosted and locate its configuration path.
 2.  Copy the HEAL EUM SDK JavaScript files to the web server's target directory. Standard directories include:
     
@@ -121,6 +121,63 @@ Injecting the HEAL EUM SDK JavaScript into your application via the web server i
 5.  Update the `heal-eum-sdk.js` file as described in the [SDK Configuration Reference](#sdk-configuration-reference) below.
 
 <div class="admonition note"><p class="admonition-title"><strong>Note</strong></p><p>Depending on the OS, ensure modules such as <code>mod_substitute</code>, <code>mod_filter</code>, <code>mod_proxy</code>, and <code>mod_sed</code> are enabled on your web server.</p></div>
+
+### <span id="nginx-setup"></span>Web Server Injection for NGINX {#web-server-injection-for-nginx}
+
+NGINX adds the HEAL EUM SDK script to your web pages with the `sub_filter` directive. You do not have to change the pages.
+
+1.  Check that NGINX has the `http_sub` module:
+    
+    ```
+    nginx -V 2>&1 | grep -o with-http_sub_module
+    ```
+    
+    The command prints `with-http_sub_module`. If it prints nothing, install an NGINX package that has this module.
+    
+2.  Copy the HEAL EUM SDK JavaScript files (`heal-eum-sdk.js` and `healeum-1.0.0.min.js`) to a directory that NGINX can read, for example `/usr/share/nginx/html/scripts`.
+3.  Open the NGINX configuration file of your application. It is usually `/etc/nginx/nginx.conf` or `/etc/nginx/conf.d/default.conf`.
+4.  In the `server` block of your application, add the `sub_filter` lines to the `location` block that serves the web pages, and add a new `location` block for the SDK files. Keep your existing lines:
+    
+    ```
+    server {
+        # Your existing lines
+        location / {
+            # Your existing lines
+            # HEAL EUM: add the SDK script to the web pages
+            sub_filter '</body>'
+                '<script src="/scripts/heal-eum-sdk.js"></script></body>';
+            sub_filter_once on;
+        }
+        # HEAL EUM: SDK files in /usr/share/nginx/html/scripts
+        location ^~ /scripts/ {
+            root /usr/share/nginx/html;
+        }
+    }
+    ```
+    
+5.  Update the configuration for your environment:
+    -   `/scripts/` — If your application already uses this path, use another directory name, such as `/heal-eum/`, for the SDK files and in the configuration.
+    -   `mime.types` — Make sure that the `http` block has the line `include /etc/nginx/mime.types;`, so that browsers get the SDK files as JavaScript.
+    -   `access_log` — Make sure that the access log is on for your application, because the LogScan agent reads the EUM data from it. Contact HEAL Support for the log format to use with NGINX.
+6.  If NGINX forwards the requests to an application server (the `location` block has a `proxy_pass` line), add this line next to your other `proxy_set_header` lines:
+    
+    ```
+    proxy_set_header Accept-Encoding "";
+    ```
+    
+    The application server then sends the pages uncompressed. NGINX cannot add the script to compressed pages.
+    
+    <div class="admonition note"><p class="admonition-title"><strong>Note</strong></p><p>Keep all <code>proxy_set_header</code> lines in the same block. If the <code>location</code> block has its own <code>proxy_set_header</code> line, NGINX does not use the ones from the <code>server</code> block for that location.</p></div>
+    
+7.  Update the `heal-eum-sdk.js` file as described in the [SDK Configuration Reference](#sdk-configuration-reference) below. Also check that `window.BOOMR.url` in this file has the path of `healeum-1.0.0.min.js`, for example `/scripts/healeum-1.0.0.min.js`.
+8.  Check the configuration and reload NGINX:
+    
+    ```
+    nginx -t
+    nginx -s reload
+    ```
+    
+9.  Open a page of your application in a browser and view the page source. The script line must be just before the closing `</body>` tag.
 
 ### Option 2: Direct Page Injection {#option-2-direct-page-injection}
 
@@ -182,6 +239,14 @@ Listen 443
     ProxyPass /v1/traces http://<app-server-hostname>:<app-server-port>/v1/traces
     ProxyPassReverse /v1/traces http://<app-server-hostname>:<app-server-port>/v1/traces
 </VirtualHost>
+```
+
+For NGINX, add this block to the `server` block of your application. Then run `nginx -t` and `nginx -s reload` again:
+
+```
+location /v1/traces {
+    proxy_pass http://<otel-collector-host>:4318;
+}
 ```
 
 Contact your web administrator for the equivalent configuration in other web components.

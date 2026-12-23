@@ -1,8 +1,8 @@
 ---
 title: "Post Installation"
-reading_time: 8
-updated: "Dec 4, 2026"
-updated_iso: "2026-12-04T11:14:09.491Z"
+reading_time: 10
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T13:18:07.424Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "4227a04c-a253-4876-8f77-924bd1076ebd"
 ---
@@ -61,13 +61,29 @@ consul kv put service/rabbitmq/replication/status 1
     signout_redirect_url = "https://{{key "service/keycloak/hostname" }}:{{ key "service/keycloak/port/https" }}/auth/realms/master/protocol/openid-connect/logout?client_id=grafana-sso&post_logout_redirect_uri=https://{{key "service/grafana/ip" }}:{{ key "service/grafana/port" }}"
     ```
     
+    Then add your HAProxy address to two lines of the new template. Use the HAProxy IP address or domain name for `<haproxy_IP>`, and its port for `<haproxy_Port>`.
+    
+    In the `[auth.proxy]` section, add it to `whitelist`:
+    
+    ```ini
+    ;whitelist = 192.168.1.1, 192.168.2.1, https://<haproxy_IP>:<haproxy_Port>
+    ```
+    
+    In the `[security]` section, add `frame-ancestors` to the end of `content_security_policy_template`:
+    
+    ```ini
+    ;content_security_policy_template = """script-src 'self' 'unsafe-eval' 'unsafe-inline' 'strict-dynamic' $NONCE;object-src 'none';font-src 'self';style-src 'self' 'unsafe-inline' blob:;img-src * data:;base-uri 'self';connect-src 'self' grafana.com ws://$ROOT_PATH wss://$ROOT_PATH;manifest-src 'self';media-src 'none';form-action 'self'; frame-ancestors 'self' https://<haproxy_IP>"""
+    ```
+    
 -   Copy the five Grafana icon files that HEAL provides to `<a1home>/Appsone_Service/conf-template/grafanaicon/`: `apple-touch-icon.png`, `fav32.png`, `grafana_icon.svg`, `grafana_icon.1e0deb6b.svg`, `grafana_mask_icon.svg`. They show the HEAL icons in Grafana. The Grafana job file from the installer already mounts them, so the job file needs no change.
 
 **11\. Set the RabbitMQ acknowledgement mode of the Notification Processor to MANUAL.** Update these two Consul keys to `MANUAL`:
 
 ```bash
-consul kv put service/notificationprocessor/rabbitmq/customAlert/ackMode MANUAL
-consul kv put service/notificationprocessor/rabbitmq/signalMessage/ackMode MANUAL
+consul kv put service/notificationprocessor/rabbitmq/customAlert/ackMode \
+  MANUAL
+consul kv put service/notificationprocessor/rabbitmq/signalMessage/ackMode \
+  MANUAL
 ```
 
 Without this, the Notification Processor log shows "unknown delivery tag" errors (see [Upgrade Issues and Resolutions](upg241-upgrade-issues-and-resolutions.md#notification-processor-rabbitmq-unknown-delivery-tag)).
@@ -87,21 +103,81 @@ ALTER TABLE `service_transaction_thresholds` ADD COLUMN `notification_flag` TINY
 
 Run the `SHOW COLUMNS` statement again: it now lists `notification_flag`. Without this column, escalation levels do not trigger (see [Upgrade Issues and Resolutions](upg241-upgrade-issues-and-resolutions.md#escalation-levels-do-not-trigger)).
 
-13\. Start all the services, go to a1home directory and run the script
+**13\. Reduce the memory use of MLflow.** In `<a1home>/nomadFile`, open `mlflow.nomad` (for HA, `mlflow-primary.nomad` and `mlflow-secondary.nomad`). In the `template` section, add this line with the other variables, above the closing `EOH`:
+
+```ini
+MLFLOW_SERVER_ENABLE_JOB_EXECUTION = "false"
+```
+
+This turns off the job execution feature of the MLflow server, so that the service uses less memory. MLflow reads the line when you start the services in step 15.
+
+**14\. Add the JVM option `-XX:-UseBASE64Intrinsics` in Consul.** It mitigates CVE-2026-114938 (Java4Shell) in HEAL services that run on Java 17. First, list the current JVM options of the services:
+
+```bash
+consul kv get -recurse service/ | grep jvmparameters
+```
+
+Then add the option, after a space, to the end of the existing value of each of these Consul keys. Keep the options that a key already has. If a key does not exist in your environment, skip it.
+
+```text
+service/a1eventhandler/jvmparameters
+service/actiondetector/jvmparameters
+service/computedservice/jvmparameters
+service/connector/jvmparameters
+service/controlcenter/jvmparameters
+service/custom-alerting/jvmparameters
+service/data-aggregator/jvmparameters
+service/data_emitter/jvmparameters
+service/data_receiver/jvmparameters
+service/dataemitter/jvmparameters
+service/datareceiver/jvmparameters
+service/eventdetector/jvmparameters
+service/heal-api-service/jvmparameters
+service/heal-computed-service/jvmparameters
+service/healapiservice/jvmparameters
+service/incident-management-broker/jvmparameters
+service/jobexecutor/jvmparameters
+service/notification-processor/jvmparameters
+service/notificationprocessor/jvmparameters
+service/redismicroservice/jvmparameters
+service/signaldetector/jvmparameters
+service/supervisorcontroller/jvmparameters
+service/uiservice/jvmparameters
+service/uiservice/jvmparameters_orig
+```
+
+For example, if the value is `-XX:+UseContainerSupport`, run:
+
+```bash
+consul kv put service/data_emitter/jvmparameters \
+  "-XX:+UseContainerSupport -XX:-UseBASE64Intrinsics"
+```
+
+To check the result, run the first command again. Each of these keys now shows the new option at the end of its value:
+
+```text
+service/data_emitter/jvmparameters:-XX:+UseContainerSupport -XX:-UseBASE64Intrinsics
+```
+
+The services read the new values when you start them in step 15. If they are already running, restart them.
+
+<div class="admonition danger"><p class="admonition-title">Only if Percona 9.7.1 was installed before the upgrade</p><p>Before you start the services in step 15, set this Consul key to <code>0</code>, so that starting the services skips creating Percona replication:</p><pre><code class="language-bash">consul kv put service/percona/replication/status 0</code></pre><p>Then start the services as in step 15.</p><p>Only if you want to create Percona replication later, start only Percona with the old <code>startServices.sh</code> that you backed up before the upgrade (<a href="../upg241-upgrade-from-heal-v2-3-4-to-heal-v2-4-1/">Upgrade from HEAL v2.3.4 to HEAL v2.4.2</a>, step 5):</p><pre><code class="language-bash">./startServices.sh PERCONA</code></pre><p>Use the old <code>check_replication.sh</code> with it. Both old scripts support Percona 9.7.1.</p></div>
+
+15\. Start all the services, go to a1home directory and run the script
 
 ```
-startservice.sh ALL
+startServices.sh ALL
 ```
 
-**14\. Run the MLE baseline again.** The baseline built on v2.3.4 does not work with the new Correlation Engine and MLE, so it must be rebuilt on the new version.
+**16\. Run the MLE baseline again.** The baseline built on v2.3.4 does not work with the new Correlation Engine and MLE, so it must be rebuilt on the new version.
 
-**15.**New update will have a latest VM templates, **Test customized VM templates in UAT** before using them in production.
+**17.**New update will have a latest VM templates, **Test customized VM templates in UAT** before using them in production.
 
-**16.Create the HealHealth instance for each new module**, if required such as the Data Aggregator. The upgrade does not create it, and without it HEAL does not monitor that module's own health.
+**18.Create the HealHealth instance for each new module**, if required such as the Data Aggregator. The upgrade does not create it, and without it HEAL does not monitor that module's own health.
 
-**17.Only for HA, Check the RabbitMQ queues** after you start the services. If the Node column of a queue in the RabbitMQ management console shows +1 or +0 instead of +2, run ./startServices.sh fixrmq from ${SER\_INSTALL\_PATH}.
+**19.Only for HA, Check the RabbitMQ queues** after you start the services. If the Node column of a queue in the RabbitMQ management console shows +1 or +0 instead of +2, run ./startServices.sh fixrmq from ${SER\_INSTALL\_PATH}.
 
-**18\. For the BMC ITSM integration, configure the ITSM anomaly life cycle** if HEAL must create ITSM events in BMC for anomalies. From v2.4.2, HEAL creates these events only for the KPIs that you map, and the mapping table has no entries by default. Follow [BMC — Configuring the ITSM Anomaly Life Cycle](bmc-itsm-anomaly-life-cycle.md). It covers the following ITSM changes:
+**20\. For the BMC ITSM integration, configure the ITSM anomaly life cycle** if HEAL must create ITSM events in BMC for anomalies. From v2.4.2, HEAL creates these events only for the KPIs that you map, and the mapping table has no entries by default. Follow [BMC — Configuring the ITSM Anomaly Life Cycle](bmc-itsm-anomaly-life-cycle.md). It covers the following ITSM changes:
 
 -   Percona: map the KPIs and attributes in `plugin_anomaly_kpi_attribute_mapping`, check that the application and the service are whitelisted, add queue 477 to the forward queues of the application, and check the BMC settings.
 -   HEAL server: check the three BMC event templates.

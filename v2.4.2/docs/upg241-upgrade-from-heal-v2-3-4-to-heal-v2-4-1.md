@@ -1,8 +1,8 @@
 ---
 title: "Upgrade from HEAL v2.3.4 to HEAL v2.4.2"
 reading_time: 3
-updated: "Dec 4, 2026"
-updated_iso: "2026-12-04T11:10:46.712Z"
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T12:57:38.817Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "3ccd909a-62df-448b-8fb0-723475865710"
 ---
@@ -90,6 +90,8 @@ ii. For newly introduced modules, use the **NewModule** suffix.
 **changemlwb MLEModule**  
 **migrate-db\_0.1.2.tar DBupgrade**  
   
+
+<div class="admonition danger"><p class="admonition-title">Only if Percona 9.7.1 is already installed</p><p>Do these steps before you start the upgrade:</p><ol><li>Make sure Percona replication is enabled and in sync (<a href="../upg241-prerequisites/#3-6-setup-prerequisites">Prerequisites</a>, step 13).</li><li>In <code>config.txt</code>, comment out the Percona entry by adding <code>#</code> at the start of its line, so that the upgrade skips the Percona 8.4.8 module:<pre><code class="language-bash">#percona_8.4.8.tar InfraModule</code></pre></li><li>Back up <code>startServices.sh</code> and <code>check_replication.sh</code> from <code>&lt;a1home&gt;</code>. These versions support Percona 9.7.1; keep them in case Percona replication has to be set up again later (see <a href="../upg241-post-installation/">Post Installation</a>, before step 15).</li></ol></div>
 
 ## <span id="4-1-folder-structure"></span>Folder Structure {#folder-structure}
 

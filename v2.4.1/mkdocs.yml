@@ -51,7 +51,7 @@ extra:
     version: v2.4.1
     sections: 11
     articles: 838
-    feedback_url: ''
+    feedback_url: https://script.google.com/macros/s/AKfycbzQu6NDORJ0u-gdZ2i996EFtqcAhJxIYp5MRcs_WjIHRF8yE5J9SoZDu7g-F0os369Bew/exec
     glossary: true
     whats_new: release-notes/
     troubleshooting: troubleshooting/

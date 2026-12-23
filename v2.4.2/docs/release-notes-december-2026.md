@@ -2,8 +2,8 @@
 title: "December 2026 Release Notes"
 description: "HEAL module releases for December 2026."
 reading_time: 3
-updated: "Dec 8, 2026"
-updated_iso: "2026-12-08T06:25:06.962Z"
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T12:58:26.753Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "ea9f83ec-aec5-449e-98f6-3401d2cc4965"
 ---
@@ -43,6 +43,7 @@ HEAL v2.4.2 is installed on top of HEAL v2.3.4 with the latest hotfix builds. It
 #### Known Issues {#known-issues}
 
 -   After an upgrade, the Notification Processor's `ackMode` Consul keys are set to AUTO instead of MANUAL. **Workaround:** Set both keys to MANUAL before you start the services, as described in step 11 of [Post Installation](upg241-post-installation.md).
+-   In some environments upgraded from HEAL v2.3.4, reports are not generated, and the log of the Reporting Data Service shows that a column, such as `lasteventtime`, `entityid` or `severityid`, cannot be resolved. **Workaround:** Rebuild the anomaly indexes of the current week as described in [Upgrade Issues and Resolutions](upg241-upgrade-issues-and-resolutions.md).
 -   In UTP, the **Collection Interval** and **Expected Closer Time** fields are empty in ITSM records for Early Warning and Problem tickets. All other placeholder values are filled in as expected.
 -   If you reload the browser on the **Edit Account** page, it opens the **Create Account** page instead of staying on Edit Account. **Workaround:** Go back to the Accounts list and click **Edit** on the account again.
 -   Sometimes the **Events** tab doesn't list pods with violated KPIs for the selected time range, even though events exist for that period.

@@ -3,6 +3,15 @@
     the page draws, and puts "Was this doc helpful?" and "Edit this doc" in the right column under "On this page". -#}
 {% extends "base.html" %}
 
+{#- Google Tag Manager, as high in the head as possible (Google's advice). The code itself is in partials/heal-gtm.html; what it
+    collects is set in Tag Manager. Only builds for the public site have an ID (build.mjs --gtm-id). -#}
+{% block site_meta %}
+  {{- super() }}
+  {%- if config.extra.heal.gtm_id %}
+{% include "partials/heal-gtm.html" %}
+  {%- endif %}
+{% endblock %}
+
 {% block extrahead %}
   <link rel="preload" href="{{ 'assets/heal/fonts/atkinson-next-400.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ 'assets/heal/fonts/atkinson-next-800.woff2' | url }}" as="font" type="font/woff2" crossorigin>

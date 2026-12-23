@@ -1,8 +1,8 @@
 ---
 title: "Prerequisites"
 reading_time: 10
-updated: "Dec 3, 2026"
-updated_iso: "2026-12-03T11:16:16.026Z"
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T11:56:26.577Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "ec5b0fb1-5c33-4a2c-9ca1-79b138225d1e"
 ---
@@ -240,13 +240,19 @@ C. Validate the **OpenSearch-artifact** folder to ensure all required configurat
 
 **10. List your custom Nomad jobs.** Only if you run Nomad jobs that the installer did not generate. Create the file ${SER\_INSTALL\_PATH}/nomadFile/custom-services.txt and enter one Nomad job name per line, so that the upgrade knows about these jobs. Blank lines and lines that start with # are ignored.
 
-**11.Pre upgrade Signal Cleanup** Do this immediately before you start the upgrade. The upgrade does not close open signals, and anything left open is carried into the new version as an open signal. Close them with the pre-upgrade signal cleanup. Navigate to the ***&lt;a1home&gt;/HEAL\_Upgrade\_2.4.2*** directory and run the following script:
+**11.Pre upgrade Signal Cleanup** Do this immediately before you start the upgrade. The upgrade does not close open signals, and anything left open is carried into the new version as an open signal. Close them with the pre-upgrade signal cleanup. Navigate to the ***&lt;a1home&gt;/HEAL\_Upgrade\_2.4.2*** directory, open `upgrade.sh`, and uncomment line 1601 (remove the `#` in front of it). The line is:
+
+```
+deleteSignalRedisKeys
+```
+
+Then run this command to close all signals before the upgrade:
 
 ```
 ./upgrade.sh closesignals
 ```
 
-**12\.** **Close open signals.** Do this immediately before you start the upgrade. Close every open signal manually; the upgrade does not close them, and anything left open is carried into the new version as an open signal.
+**12\.** **Check that all signals are closed**, and close any that are still open by hand. Do this immediately before you start the upgrade: anything left open is carried into the new version as an open signal.
 
 **13\.** **Check Percona replication (HA only).** Do this before you start the upgrade. Log in to MySQL on each Percona node and run `show replica status \G;`. Start the upgrade only when `Replica_IO_Running` and `Replica_SQL_Running` are `Yes`, `Seconds_Behind_Source` is `0`, and there are no replication errors (`Last_IO_Errno` and `Last_SQL_Errno` are `0`).
 

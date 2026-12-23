@@ -1,14 +1,16 @@
 ---
 title: "HPE XP8 Storage KPI reference"
 description: "KPI names, identifiers, units and descriptions for HPE XP8 Storage in the HEAL component inventory."
-reading_time: 1
-updated: "Dec 2, 2026"
-updated_iso: "2026-12-02T09:44:58.166Z"
+reading_time: 2
+updated: "Dec 22, 2026"
+updated_iso: "2026-12-22T07:12:20.839Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "81d6f5a3-47e5-4727-82d3-4380b8fcdde5"
 ---
 
 Component key: `HPE XP8 Storage`. Inventory type: Host.
+
+The HPE Storage Connector, a HEAL connector, reads these KPIs from the REST API of HPE XP Performance Advisor. For what you need to provide, see [HPE Storage — Prerequisites](prereq-storage-hpe.md).
 
 ## Hpe Availability {#hpe-availability}
 
@@ -99,7 +101,7 @@ Category identifier: `HPE_Storage`.
 | Write IOPS | `hpes_host_writeIops` | Count | Total write IOPS for the host. Helps in identifying write imbalance. |
 | Total IOPS | `hpes_host_iops` | Count | Total host IOPS |
 | Read Throughput MBPS | `hpes_host_readMbps` | BitsPerSecond | Total read throughput.Helps in identifying read imbalance. |
-| Write Throughput MBPS | `hpes_host_writeMbps` | BitsPerSecond | Total write throughput.Helps in identifying read imbalance. |
+| Write Throughput MBPS | `hpes_host_writeMbps` | BitsPerSecond | Total write throughput. Helps in identifying write imbalance. |
 | Total Throughput | `hpes_host_mbps` | BitsPerSecond | Total throughput |
 | Random Throughput MBPS | `hpes_host_randomMbps` | BitsPerSecond | Total random throughput |
 | Sequential Throughput MBPS | `hpes_host_seqMbps` | BitsPerSecond | Total sequential throughput |

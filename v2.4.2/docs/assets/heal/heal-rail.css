@@ -30,6 +30,21 @@
 .heal-rail-card .md-nav--secondary .md-nav .md-nav .md-nav__link { padding-left: 34px; }
 .heal-rail-card .md-nav--secondary .md-nav__link:hover { background: var(--heal-surface-hover); color: var(--heal-text); }
 .heal-rail-card .md-nav--secondary .md-nav__link--active, .heal-rail-card .md-nav--secondary .md-nav__link--active:hover { background: var(--heal-accent-solid); color: var(--heal-on-accent); font-weight: 700; }
+/* the list takes the column's free height (owner 2026-12-18: "extend it down to use the blank space below Edit this doc"):
+   the column, the card and "On this page" are flex columns, so the list grows until "Edit this doc" reaches the bottom of
+   the window and gives the room back when the feedback form opens; below 96px the whole column scrolls instead */
+@media screen and (min-width: 60em) {
+  /* Material sets the column's height by script only on some page loads, so the column also gets its own cap */
+  .md-sidebar--secondary .md-sidebar__scrollwrap:has(> .heal-rail) { display: flex; flex-direction: column; max-height: calc(100vh - var(--heal-header-height)); }
+  .md-sidebar--secondary .md-sidebar__inner.heal-rail { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .heal-rail > .heal-rail-card:has(.md-nav__list, .heal-helpful) { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  /* only lists of 4+ entries shrink (to 96px: the heading and padding are 57px), so a short list never stretches or overlaps */
+  .heal-rail-card > .md-nav--secondary:has(.md-nav__list) { flex: none; display: flex; flex-direction: column; }
+  .heal-rail-card > .md-nav--secondary:has(> .md-nav__list > .md-nav__item:nth-child(4)) { flex: 0 1 auto; min-height: 153px; }
+  .heal-rail-card > .md-nav--secondary > .md-nav__title { flex: none; }
+  .heal-rail-card .md-nav--secondary > .md-nav__list { flex: 0 1 auto; min-height: 0; max-height: none; }
+  .heal-rail-card > .heal-helpful, .heal-rail > .heal-edit-doc { flex: none; }
+}
 
 /* "Was this doc helpful?" */
 .heal-helpful { padding: 14px 16px 16px; border-top: 1px solid var(--heal-border); text-align: center; font-family: var(--heal-font); }
@@ -49,6 +64,20 @@
 a.heal-helpful-github { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--heal-inverse); color: var(--heal-on-inverse); font-size: 14px; font-weight: 700; line-height: 1.2; text-decoration: none; }
 a.heal-helpful-github:hover, a.heal-helpful-github:focus-visible { opacity: .88; color: var(--heal-on-inverse); }
 .heal-helpful-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--heal-muted); }
+/* sent from the page (build.mjs --feedback-url, 2026-12-18): optional details and email, Send feedback, then thanks + Reset */
+.heal-helpful-more label { display: block; }
+.heal-helpful-more label + label { margin-top: 10px; }
+.heal-helpful-more label em { font-style: normal; font-weight: 400; color: var(--heal-muted); }
+.heal-helpful-more input[type=email] { box-sizing: border-box; display: block; width: 100%; padding: 8px 10px; border: 1px solid var(--heal-border-strong); border-radius: 8px; background: var(--heal-page); color: var(--heal-text); font: 400 14px/1.45 var(--heal-font); }
+.heal-helpful-more input[type=email]:focus { outline: 2px solid var(--heal-accent); outline-offset: -1px; }
+.heal-helpful-more input[type=email]::placeholder { color: var(--heal-muted); }
+.heal-helpful-more .heal-helpful-note { margin-top: 6px; }
+.heal-helpful-trap { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+button.heal-helpful-send { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 12px; padding: 9px 12px; border: 0; border-radius: 8px; background: var(--heal-inverse); color: var(--heal-on-inverse); font: 700 14px/1.2 var(--heal-font); cursor: pointer; }
+button.heal-helpful-send:hover, button.heal-helpful-send:focus-visible { opacity: .88; }
+button.heal-helpful-send:disabled { opacity: .6; cursor: progress; }
+.heal-helpful-error { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--heal-danger); }
+.heal-helpful-thanks .heal-helpful-reset { margin-left: 4px; padding: 0; border: 0; background: none; color: var(--heal-accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 
 /* "Edit this doc" */
 a.heal-edit-doc { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 11px 14px; border: 1px solid var(--heal-border); border-radius: 12px; background: var(--heal-surface); color: var(--heal-text); font: 700 14.5px/1.2 var(--heal-font); text-decoration: none; }
@@ -404,3 +433,366 @@ body { font-family: var(--heal-font); }
    the avatar's right edge, so a long name never makes a phone page scroll sideways (it did by 23px at 360px) */
 .heal-avatar::after { display: none; left: auto; right: 0; }
 .heal-avatar:hover::after, .heal-avatar:focus-visible::after { display: block; }
+
+/* ---------- six roles (2026-12-15): the live "I am" switch with six roles ---------- */
+.heal-hub-roles label { white-space: nowrap; }
+#heal-role-evaluator:checked ~ .heal-hub-start-head label[data-role=evaluator],
+#heal-role-implementer:checked ~ .heal-hub-start-head label[data-role=implementer],
+#heal-role-maintainer:checked ~ .heal-hub-start-head label[data-role=maintainer],
+#heal-role-support:checked ~ .heal-hub-start-head label[data-role=support] { background: var(--heal-inverse); color: var(--heal-on-inverse); }
+#heal-role-evaluator:focus-visible ~ .heal-hub-start-head label[data-role=evaluator],
+#heal-role-implementer:focus-visible ~ .heal-hub-start-head label[data-role=implementer],
+#heal-role-maintainer:focus-visible ~ .heal-hub-start-head label[data-role=maintainer],
+#heal-role-support:focus-visible ~ .heal-hub-start-head label[data-role=support] { outline: 2px solid var(--heal-accent); outline-offset: 2px; }
+#heal-role-evaluator:checked ~ .heal-hub-role[data-role=evaluator],
+#heal-role-implementer:checked ~ .heal-hub-role[data-role=implementer],
+#heal-role-maintainer:checked ~ .heal-hub-role[data-role=maintainer],
+#heal-role-support:checked ~ .heal-hub-role[data-role=support] { display: block; }
+/* below about 820px the six roles no longer fit in one pill: "I am" goes on its own line and the roles become separate chips that wrap */
+@media (max-width: 820px) {
+  .heal-hub-roles { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
+  .heal-hub-roles > span { flex-basis: 100%; padding: 0; }
+  .heal-hub-roles label { border: 1px solid var(--heal-border); background: var(--heal-surface); }
+}
+/* ---------- the role's learning path (staircase 2026-12-16, reworked the same day to the owner's design brief; since
+   the owner's second note that day no step numbers and no line, but a small arrow between each two cards) ----------
+   One component for every role (partials/heal-path.html): the steps, the arrows between them and the role's PDF guide at
+   the end. heal-rail.js sets data-layout on .heal-path from the width available and the number of steps; every size below
+   is worked out from --n (steps), --i (a step's place) and the width. Since the owner's later note that day ("remove the
+   description, keep only the title") a card in a row shows only its icon and title, and grows to show its description and
+   link when pointed at (below):
+     stairs   - one row on one bottom line, each card reaching a little higher than the one before, the guide at the end (up
+                to 8 steps, when every card stays readable); an arrow in the gap after each card. The rise per step shrinks
+                as steps are added, so the staircase never grows past ~104px;
+     spine    - two rows in a zig-zag, odd steps above and even steps below, each card half over the next; the arrows run
+                along the band between the rows (9 or more steps, or where one row would make the cards too narrow: tablets,
+                small laptops); the guide at the end or below;
+     timeline - one card under another, with arrows down to the next card and to the guide (phones, and the default before
+                or without JavaScript).
+   Each step's colours are mixed from one ink (teal, green, amber, pink, indigo), so the dark scheme only swaps the inks. */
+.heal-path { --gap: 14px; --vgap: 30px; --title-xs: 14px; --pad-xs: 11px; --arrow: #0b8492; --arrow-hi: #00525e; --arrow-size: 16px; --heal-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h14'/%3E%3Cpath d='m12.5 6 6 6-6 6'/%3E%3C/svg%3E"); --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 16px -10px rgba(16, 24, 40, .2); --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 16px 28px -14px rgba(16, 24, 40, .28); }
+[data-md-color-scheme=slate] .heal-path { --arrow: #45c9d6; --arrow-hi: #b4f1f7; --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 18px -10px rgba(0, 0, 0, .55); --shadow-hover: 0 2px 4px rgba(0, 0, 0, .3), 0 18px 30px -14px rgba(0, 0, 0, .7); }
+.heal-path-step { --ink: #0d97a6; }
+.heal-path-step:nth-child(5n+2) { --ink: #1c9a69; }
+.heal-path-step:nth-child(5n+3) { --ink: #dd8500; }
+.heal-path-step:nth-child(5n+4) { --ink: #d63c72; }
+.heal-path-step:nth-child(5n+5) { --ink: #5157d2; }
+[data-md-color-scheme=slate] .heal-path-step { --ink: #45c9d6; }
+[data-md-color-scheme=slate] .heal-path-step:nth-child(5n+2) { --ink: #4cc995; }
+[data-md-color-scheme=slate] .heal-path-step:nth-child(5n+3) { --ink: #f2b13c; }
+[data-md-color-scheme=slate] .heal-path-step:nth-child(5n+4) { --ink: #f07aa3; }
+[data-md-color-scheme=slate] .heal-path-step:nth-child(5n+5) { --ink: #9ca0f3; }
+
+/* the pieces, in every layout */
+.heal-path-stairs { position: relative; }
+.heal-path-steps { margin: 0; padding: 0; list-style: none; }
+.heal-path-step { container: heal-step / inline-size; position: relative; min-width: 0; margin: 0; }
+.heal-path-guide-step { position: relative; }
+/* the arrows: a small arrow (Lucide's arrow-right, as a mask) in the space between two cards, pointing the way to read; each
+   layout below places them (only there do they get content). They are decoration: the numbered list says the same */
+.heal-path-step::after, .heal-path-guide-step::before { position: absolute; z-index: 2; box-sizing: border-box; width: var(--arrow-size); height: var(--arrow-size); background: var(--arrow); pointer-events: none; -webkit-mask: var(--heal-arrow) center / contain no-repeat; mask: var(--heal-arrow) center / contain no-repeat; transition: background-color .2s ease, scale .2s cubic-bezier(.2, .8, .2, 1); }
+/* pointing at a card (mouse or keyboard) lights the arrow into it; the guide's arrow lights for the guide */
+.heal-path-step:has(+ .heal-path-step:is(:hover, :focus-within))::after,
+.heal-path-stairs:has(.heal-path-guide-step:is(:hover, :focus-within)) .heal-path-step:last-child::after,
+.heal-path-guide-step:is(:hover, :focus-within)::before { background: var(--arrow-hi); scale: 1.2; }
+.heal-path-card { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--heal-border)); border-radius: 16px; background: linear-gradient(170deg, var(--heal-surface) 45%, color-mix(in srgb, var(--ink) 6%, var(--heal-surface)) 100%); color: var(--heal-text); box-shadow: var(--shadow); transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease, border-color .22s ease; }
+/* two soft waves along the bottom of each card, in its colour; kept low so the "Read" link never sits on them */
+.heal-path-card::before, .heal-path-card::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; pointer-events: none; -webkit-mask: var(--heal-wave) no-repeat 0 100% / 100% 100%; mask: var(--heal-wave) no-repeat 0 100% / 100% 100%; }
+.heal-path-card::before { --heal-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38C34 24 66 50 104 36S170 8 200 16V60H0Z'/%3E%3C/svg%3E"); height: 34px; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent), color-mix(in srgb, var(--ink) 15%, transparent)); }
+.heal-path-card::after { --heal-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 50C40 38 82 60 122 46S178 30 200 34V60H0Z'/%3E%3C/svg%3E"); height: 22px; background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 9%, transparent), color-mix(in srgb, var(--ink) 22%, transparent)); }
+.heal-path-card:hover, .heal-path-card:focus-visible { transform: translateY(-4px); border-color: color-mix(in srgb, var(--ink) 40%, var(--heal-border)); box-shadow: var(--shadow-hover); }
+.heal-path-card:focus-visible { outline: 2px solid var(--heal-accent); outline-offset: 3px; }
+.heal-path-icon { display: grid; place-items: center; flex: none; box-sizing: border-box; width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(145deg, color-mix(in srgb, var(--ink) 8%, var(--heal-surface)), color-mix(in srgb, var(--ink) 17%, var(--heal-surface))); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 15%, transparent); }
+.heal-path-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.heal-path-title { font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; color: var(--heal-text); text-wrap: balance; overflow-wrap: break-word; }
+.heal-path-desc { font-size: 13.5px; line-height: 1.45; color: var(--heal-secondary); overflow-wrap: break-word; }
+.heal-path-cta { font-size: 14px; font-weight: 800; line-height: 1.2; color: var(--heal-accent); white-space: nowrap; }
+.heal-path-card:hover .heal-path-cta, .heal-path-card:focus-visible .heal-path-cta { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the guide: a teal card with the book on top, its title and the download button under it. It can be downloaded at any
+   time; nothing waits for the steps. */
+.heal-path-guide { --guide-body: #effafb; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; border: 3px solid var(--heal-surface); border-radius: 22px; background: var(--guide-body); box-shadow: 0 0 0 1px color-mix(in srgb, var(--heal-accent) 26%, transparent), 0 16px 34px -22px rgba(0, 93, 108, .55); }
+[data-md-color-scheme=slate] .heal-path-guide { --guide-body: color-mix(in srgb, #1fb0bd 13%, var(--heal-surface)); }
+.heal-path-guide-art { position: relative; z-index: 0; flex: 1 0 auto; display: grid; place-items: center; padding: 40px 16px 40px; background: radial-gradient(120% 85% at 15% 0%, #43d2db 0%, transparent 62%), linear-gradient(165deg, #23b4c0 0%, #0e95a3 100%); }
+.heal-path-guide-art::before, .heal-path-guide-art::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none; -webkit-mask: var(--heal-wave) no-repeat 0 100% / 100% 100%; mask: var(--heal-wave) no-repeat 0 100% / 100% 100%; }
+.heal-path-guide-art::before { --heal-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C30 12 64 44 104 26S168 4 200 14V60H0Z'/%3E%3C/svg%3E"); bottom: 14px; height: 74px; background: linear-gradient(90deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .26)); }
+.heal-path-guide-art::after { --heal-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 44C38 30 80 58 124 42S180 26 200 32V60H0Z'/%3E%3C/svg%3E"); bottom: -1px; height: 40px; background: var(--guide-body); }
+/* the label: a quiet white tag in the brand teal (it was a yellow badge), in the guide's top corner (it is the first thing
+   in the guide's body, placed over the picture; in a staircase it is the line over the title, below) */
+.heal-path-badge { position: absolute; z-index: 3; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, .9); color: #00606f; font-size: 11.5px; font-weight: 700; line-height: 1.25; letter-spacing: .02em; white-space: nowrap; box-shadow: 0 1px 2px rgba(0, 60, 70, .18); }
+.heal-path-badge svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* the book: cover, spine and back cover in 3D; the same design for every guide, with its own title (real text) and version.
+   Every size is in em of --book (10px: 132 x 172px), so a guide with less room can draw the same book smaller (below) */
+.heal-book { position: relative; z-index: 1; display: block; width: 13.2em; height: 17.2em; font-size: var(--book, 10px); transform-style: preserve-3d; transform: perspective(76em) rotateX(3deg) rotateY(26deg) rotateZ(-4deg); transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
+.heal-book::before { content: ""; position: absolute; inset: 0; border-radius: .2em .8em .8em .2em; background: #0a6f7b; transform: translateZ(-1em); }
+.heal-book-spine { position: absolute; top: 0; left: -1em; width: 2em; height: 100%; border-radius: .2em; background: linear-gradient(90deg, #06606c, #12929e 50%, #08707c); transform: rotateY(-90deg); }
+.heal-book-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; padding: 1.7em .9em 0 1.5em; overflow: hidden; border-radius: .2em .8em .8em .2em; background: linear-gradient(140deg, #ffffff 0%, #f3fbfc 55%, #dbf1f4 100%); box-shadow: inset .4em 0 0 #0c8593, inset .5em 0 0 rgba(255, 255, 255, .7); transform: translateZ(1em); text-align: left; }
+.heal-book-brand { font-size: 2.1em; font-weight: 900; line-height: 1; letter-spacing: .06em; color: #0a8392; }
+.heal-book-name { max-width: 100%; margin-top: calc(8em / 13); font-size: 1.3em; font-weight: 800; line-height: 1.18; color: #10394a; }
+.heal-book-version { margin-top: calc(8em / 11.5); font-size: 1.15em; font-weight: 700; line-height: 1; color: #0a8392; }
+.heal-book-waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 4.2em; }
+.heal-book-shadow { position: absolute; z-index: 0; left: 50%; bottom: 32px; width: 15.4em; height: 2.4em; margin-left: -7.2em; font-size: var(--book, 10px); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 45, 55, .5), transparent); filter: blur(.3em); transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .35s ease; }
+/* pointing at the guide lifts the book a little */
+.heal-path-guide:hover .heal-book, .heal-path-guide:focus-within .heal-book { translate: 0 -.6em; }
+.heal-path-guide:hover .heal-book-shadow, .heal-path-guide:focus-within .heal-book-shadow { transform: scale(.88); opacity: .75; }
+.heal-path-guide-body { display: flex; flex: none; flex-direction: column; align-items: center; gap: 14px; padding: 2px 16px 18px; text-align: center; }
+.heal-path-guide-title { font-size: 18px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; color: var(--heal-text); text-wrap: balance; }
+.heal-hub a.heal-path-guide-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: 100%; margin-top: auto; padding: 11px 14px; border: 1px solid var(--heal-accent-border); border-radius: 13px; background: var(--heal-surface); color: var(--heal-accent); font-size: 15.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; box-shadow: 0 8px 18px -14px rgba(0, 93, 108, .7); transition: background-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.heal-hub a.heal-path-guide-button:hover, .heal-hub a.heal-path-guide-button:focus-visible { background: var(--heal-accent-solid); border-color: var(--heal-accent-solid); color: #fff; box-shadow: 0 12px 22px -14px rgba(0, 104, 122, .85); transform: translateY(-1px); }
+.heal-hub a.heal-path-guide-button:focus-visible { outline: 2px solid var(--heal-accent); outline-offset: 3px; }
+.heal-path-guide-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+/* the guide on its side, the book beside the title and button: under the steps (the timeline, two rows on a tablet) and at
+   the end of a short staircase (data-guide=end: one to three steps, where a tall guide would stretch the cards); on a phone
+   it stays one column */
+@media (min-width: 601px) {
+  .heal-path:is([data-guide=below], [data-guide=end], :not([data-layout])) .heal-path-guide { flex-direction: row; }
+  .heal-path:is([data-guide=below], [data-guide=end], :not([data-layout])) .heal-path-guide-art { flex: none; width: 200px; padding: 46px 12px 26px; }
+  .heal-path:is([data-guide=below], [data-guide=end], :not([data-layout])) .heal-path-badge { left: 12px; right: auto; }
+  .heal-path:is([data-guide=below], [data-guide=end], :not([data-layout])) .heal-path-guide-art::after { display: none; }
+  .heal-path:is([data-guide=below], [data-guide=end], :not([data-layout])) .heal-path-guide-body { flex: 1; justify-content: center; align-items: flex-start; padding: 18px 24px; text-align: left; }
+  .heal-hub .heal-path:is([data-guide=below], [data-guide=end], :not([data-layout])) a.heal-path-guide-button { width: auto; margin-top: 0; padding: 11px 22px; }
+}
+
+/* ---- timeline (phones; the default): one card under another; an arrow down from under each card's icon to the next card,
+   the last one to the guide ---- */
+.heal-path:not([data-layout]), .heal-path[data-layout=timeline] { --rail: 38px; }   /* the icons' middle: the card's 1px border and 14px padding + half the 46px icon */
+.heal-path:not([data-layout]) .heal-path-steps, .heal-path[data-layout=timeline] .heal-path-steps { display: flex; flex-direction: column; gap: var(--vgap); }
+.heal-path:not([data-layout]) .heal-path-step:not(:last-child)::after, .heal-path[data-layout=timeline] .heal-path-step:not(:last-child)::after,
+.heal-path:not([data-layout]) .heal-path-guide-step::before, .heal-path[data-layout=timeline] .heal-path-guide-step::before { content: ""; left: calc(var(--rail) - var(--arrow-size) / 2); rotate: 90deg; }
+.heal-path:not([data-layout]) .heal-path-step::after, .heal-path[data-layout=timeline] .heal-path-step::after { top: calc(100% + (var(--vgap) - var(--arrow-size)) / 2); }
+.heal-path:not([data-layout]) .heal-path-guide-step::before, .heal-path[data-layout=timeline] .heal-path-guide-step::before { bottom: calc(100% + (var(--vgap) - var(--arrow-size)) / 2); }
+.heal-path:not([data-layout]) .heal-path-card, .heal-path[data-layout=timeline] .heal-path-card { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; column-gap: 16px; row-gap: 2px; align-items: center; padding: 14px 20px 14px 14px; }
+.heal-path:not([data-layout]) .heal-path-card::before, .heal-path[data-layout=timeline] .heal-path-card::before { height: 26px; }
+.heal-path:not([data-layout]) .heal-path-card::after, .heal-path[data-layout=timeline] .heal-path-card::after { height: 16px; }
+.heal-path:not([data-layout]) .heal-path-icon, .heal-path[data-layout=timeline] .heal-path-icon { grid-row: 1 / span 2; }
+.heal-path:not([data-layout]) :is(.heal-path-title, .heal-path-desc), .heal-path[data-layout=timeline] :is(.heal-path-title, .heal-path-desc) { grid-column: 2; }
+.heal-path:not([data-layout]) .heal-path-cta, .heal-path[data-layout=timeline] .heal-path-cta { grid-column: 3; grid-row: 1 / span 2; }
+.heal-path:not([data-layout]) .heal-path-guide-step, .heal-path[data-layout=timeline] .heal-path-guide-step { margin-top: var(--vgap); }
+@media (max-width: 600px) {
+  .heal-path:not([data-layout]), .heal-path[data-layout=timeline] { --rail: 35px; --vgap: 26px; --arrow-size: 14px; }   /* the 40px icon */
+  .heal-path:not([data-layout]) .heal-path-card, .heal-path[data-layout=timeline] .heal-path-card { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; padding: 14px; }
+  .heal-path:not([data-layout]) .heal-path-icon, .heal-path[data-layout=timeline] .heal-path-icon { grid-row: 1 / span 3; align-self: start; width: 40px; height: 40px; border-radius: 12px; }
+  .heal-path-icon svg { width: 21px; height: 21px; }
+  .heal-path:not([data-layout]) .heal-path-cta, .heal-path[data-layout=timeline] .heal-path-cta { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 6px; }
+}
+
+/* ---- cards in a row (stairs and spine): icon, title, description, and the link pinned to the bottom. A card is at least
+   --card-min tall (owner 2026-12-16: the title-only cards looked too small), so the lowest step of a staircase is 180px ---- */
+.heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-step { pointer-events: none; }
+.heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-card { pointer-events: auto; display: flex; flex-direction: column; align-items: stretch; min-height: calc(var(--card-min) + var(--grow, 0px)); padding: 16px 15px 28px 16px; }
+.heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-icon { margin-bottom: 13px; }
+.heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-desc { margin-top: 6px; }
+.heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-cta { align-self: flex-start; margin-top: auto; padding-top: 14px; }
+/* a narrow card (a long staircase, a small laptop) keeps every word readable: a little less padding and type, and long words
+   may break with a hyphen */
+@container heal-step (max-width: 170px) {
+  .heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-card { padding: 14px 12px 26px 13px; }
+  .heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-icon { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 12px; }
+  .heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-icon svg { width: 20px; height: 20px; }
+  .heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-title { font-size: 15px; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+  .heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-desc { font-size: 13px; }
+}
+/* the narrowest cards (six steps on a small laptop): smaller titles and side padding, so the longest title word still fits
+   (browsers never hyphenate a capitalised English word). heal-rail.js reads --title-xs and --pad-xs and keeps every card
+   wide enough for the longest word at that size; a container query measures the card's own width (the step's content box) */
+@container heal-step (max-width: 150px) {
+  .heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-card { padding-left: var(--pad-xs); padding-right: var(--pad-xs); }
+  .heal-path:is([data-layout=stairs], [data-layout=spine]) .heal-path-title { font-size: var(--title-xs); }
+}
+
+/* ---- stairs: one row, every card (and the guide) standing on the same bottom line (owner 2026-12-16: "align all cards at
+   the bottom"); step i (from 0) reaches i x --r higher than the first, so each card is one rise taller than the one before
+   (a negative top margin: the grid stretches the card up, and the row stays tall enough for every card's content). --r
+   shrinks as steps are added (compact for one or two steps, gentle for three or four, standard for five or six, smaller
+   for seven or eight), so the whole rise stays within ~104px and choosing another role hardly moves the page. The guide
+   reaches 44px above the last step (--head; it was 26px while the cards still showed their descriptions: the guide now
+   needs the room, as its height comes from the cards'). The role's sentence sits in the free space over the low steps; heal-rail.js
+   narrows it, or moves the steps down, if it would touch them.
+   The gaps hold the arrows: each halfway between the middle of its card and of the next one (one rise taller). heal-rail.js
+   sets --gap (18-28px, as wide as the space allows; 16-22px when compact) and --guide-w on the path; the values here are only
+   the fallbacks. The arrow grows with the gap, from 12 to 16px, so it always keeps clear of both cards. ---- */
+.heal-path[data-layout=stairs] { --card-min: 180px; --gap: 28px; --arrow-size: clamp(12px, calc(var(--gap) - 6px), 16px); --r: min(26px, calc(104px / var(--n)), calc(var(--n) * 7px)); --head: 44px; --guide-w: clamp(184px, 18%, 250px); --card-max: 400px; display: grid; margin-top: 18px; }
+.heal-path[data-layout=stairs]:not(.heal-path-has-guide) { --head: 6px; }
+/* seven or eight steps: the compact staircase, closer cards and a slimmer guide (heal-rail.js sets data-compact) */
+.heal-path[data-layout=stairs][data-compact] { --gap: 22px; --guide-w: 184px; }
+.heal-path[data-layout=stairs][data-guide=end] { --guide-w: clamp(360px, 36%, 460px); }
+.heal-path[data-layout=stairs][data-guide=end] .heal-path-guide-art { --art-pt: 44px; --art-pb: 24px; width: clamp(170px, 44%, 210px); padding: 44px 10px 24px; }
+.heal-path[data-layout=stairs][data-guide=end] .heal-path-guide-body { padding: 18px 22px; }
+.heal-path[data-layout=stairs] > * { grid-area: 1 / 1; min-width: 0; }
+.heal-path[data-layout=stairs] > .heal-path-lead { align-self: start; position: relative; z-index: 3; margin: 4px 0 0; max-width: var(--lead-max, 44%); }
+.heal-path[data-layout=stairs] .heal-path-stairs { align-self: end; display: flex; align-items: stretch; gap: var(--gap); padding: calc((var(--n) - 1) * var(--r) + var(--head)) 0 6px; }
+.heal-path[data-layout=stairs] .heal-path-steps { flex: 1 1 auto; min-width: 0; max-width: calc(var(--n) * var(--card-max) + (var(--n) - 1) * var(--gap)); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: stretch; gap: var(--gap); }
+.heal-path[data-layout=stairs] .heal-path-step { display: flex; flex-direction: column; margin-top: calc(var(--i) * var(--r) * -1); }
+.heal-path[data-layout=stairs] .heal-path-card { flex: 1; }
+.heal-path[data-layout=stairs] .heal-path-step:not(:last-child)::after,
+.heal-path[data-layout=stairs]:is([data-guide=right], [data-guide=end]) .heal-path-step:last-child::after { content: ""; left: calc(100% + (var(--gap) - var(--arrow-size)) / 2); top: calc(50% - var(--r) / 4 - var(--arrow-size) / 2); }
+.heal-path[data-layout=stairs] .heal-path-guide-step { flex: 0 0 var(--guide-w); display: flex; z-index: 1; margin-top: calc((var(--n) - 1) * var(--r) * -1 - var(--head)); }
+.heal-path[data-layout=stairs] .heal-path-guide { flex: 1; }
+.heal-path[data-layout=stairs] .heal-path-guide-body { padding: 2px 14px 16px; }
+
+/* ---- spine: two rows in a zig-zag. Each card spans two of n + 1 columns; odd steps stand in the upper row and even steps in
+   the lower one, each half over the next, so the cards are twice as wide as in one row. Both rows are as tall as the
+   tallest card. The arrows run along the band between the rows, each under (or over) the column that two cards share:
+   down to the right from a card above, up to the right from a card below, and on into the guide. ---- */
+.heal-path[data-layout=spine] { --card-min: 160px; --S: 44px; --guide-gap: 30px; --guide-w: clamp(196px, 22%, 250px); margin-top: 18px; }
+.heal-path[data-layout=spine][data-guide=right] .heal-path-stairs { display: grid; grid-template-columns: minmax(0, 1fr) var(--guide-w); align-items: center; column-gap: var(--guide-gap); }
+.heal-path[data-layout=spine] .heal-path-steps { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: 1fr var(--S) 1fr; margin: 0 calc(var(--gap) / -2); }
+.heal-path[data-layout=spine] .heal-path-step { grid-column: var(--c) / span 2; display: flex; flex-direction: column; padding: 0 calc(var(--gap) / 2); }
+.heal-path[data-layout=spine] .heal-path-step:nth-child(odd) { grid-row: 1; }
+.heal-path[data-layout=spine] .heal-path-step:nth-child(even) { grid-row: 3; }
+.heal-path[data-layout=spine] .heal-path-card { flex: 1; }
+.heal-path[data-layout=spine] .heal-path-step:not(:last-child)::after { content: ""; left: calc(75% - var(--arrow-size) / 2); }
+.heal-path[data-layout=spine] .heal-path-step:nth-child(odd)::after { top: calc(100% + (var(--S) - var(--arrow-size)) / 2); rotate: 40deg; }
+.heal-path[data-layout=spine] .heal-path-step:nth-child(even)::after { bottom: calc(100% + (var(--S) - var(--arrow-size)) / 2); rotate: -40deg; }
+.heal-path[data-layout=spine][data-guide=right] .heal-path-guide-step { display: flex; align-self: stretch; }
+.heal-path[data-layout=spine][data-guide=right] .heal-path-guide-step::before { content: ""; right: calc(100% + (var(--guide-gap) - var(--arrow-size)) / 2); top: calc(50% - var(--arrow-size) / 2); }
+.heal-path[data-layout=spine][data-guide=right] .heal-path-guide { flex: 1; }
+/* under two rows the guide keeps to the right end, with an arrow down into it under the last column (the guide is never
+   wider than the two rows there, so 100% is about their width) */
+.heal-path[data-layout=spine]:not([data-guide=right]) .heal-path-guide-step { max-width: 720px; margin: var(--vgap) 0 0 auto; }
+.heal-path[data-layout=spine]:not([data-guide=right]) .heal-path-guide-step::before { content: ""; right: calc((100% + var(--gap)) / (var(--n) + 1) / 2 - var(--gap) / 2 - var(--arrow-size) / 2); bottom: calc(100% + (var(--vgap) - var(--arrow-size)) / 2); rotate: 90deg; }
+
+/* a narrow guide card (a small laptop or a tablet) keeps its title and the whole button inside it */
+.heal-path-guide { container: heal-guide / inline-size; }
+@container heal-guide (max-width: 215px) {
+  .heal-path .heal-path-guide .heal-path-guide-body { gap: 12px; padding: 2px 10px 14px; }
+  .heal-path .heal-path-guide .heal-path-guide-title { font-size: 16.5px; }
+  .heal-hub .heal-path a.heal-path-guide-button { gap: 6px; padding: 10px 8px; font-size: 14.5px; }
+  .heal-hub .heal-path a.heal-path-guide-button svg { width: 16px; height: 16px; }
+}
+
+/* ---- in a row (a staircase, or beside two rows) the guide is only as tall as the steps make it, never taller: the cards
+   show only their titles there, and a guide that kept the full-size book would stretch every card. The book takes the room
+   left under the label (a size container, so the picture never makes the guide or the cards taller) and is drawn to fit
+   it: --book, its unit, from the room's height, at most the usual 10px. ---- */
+.heal-path:is([data-layout=stairs], [data-layout=spine][data-guide=right]) .heal-path-guide-art { container: heal-art / size; min-height: 0; padding-top: var(--art-pt, 38px); padding-bottom: var(--art-pb, 14px); --book: clamp(4.4px, calc(100cqh / 18.2), 10px); }
+.heal-path:is([data-layout=stairs][data-guide=right], [data-layout=spine][data-guide=right]) .heal-path-guide-art { flex: 1 1 0; }
+/* the book's shadow under the book wherever the book is (it stands in the middle of the room) */
+.heal-path:is([data-layout=stairs], [data-layout=spine][data-guide=right]) .heal-book-shadow { bottom: calc(50% - (var(--art-pt, 38px) - var(--art-pb, 14px)) / 2 - 9.4 * var(--book)); }
+.heal-path:is([data-layout=stairs][data-guide=right], [data-layout=spine][data-guide=right]) .heal-path-guide-art::before { bottom: 8px; height: 52px; }
+.heal-path:is([data-layout=stairs][data-guide=right], [data-layout=spine][data-guide=right]) .heal-path-guide-art::after { height: 26px; }
+/* a staircase's guide (as tall as the last step and 44px more) has the least room: its label becomes the line over the
+   title, so the book can use the picture's whole height */
+.heal-path[data-layout=stairs][data-guide=right] .heal-path-guide-art { --art-pt: 14px; --art-pb: 10px; }
+.heal-path[data-layout=stairs][data-guide=right] .heal-path-guide-body { gap: 0; }
+.heal-path[data-layout=stairs][data-guide=right] .heal-path-badge { position: static; gap: 4px; margin: 0 0 3px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: #00606f; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+[data-md-color-scheme=slate] .heal-path[data-layout=stairs][data-guide=right] .heal-path-badge { color: var(--heal-accent); }
+.heal-path[data-layout=stairs][data-guide=right] .heal-path-guide-title { font-size: 16px; }
+.heal-hub .heal-path[data-layout=stairs][data-guide=right] a.heal-path-guide-button { margin-top: 12px; }
+
+/* ---- a card in a row shows only its icon and title (owner 2026-12-16: "remove the description, keep only the title; on
+   hover the card size should pop up and show the description"; then "on hover the card should move up and bigger, instead
+   of extending down"; then "make the tall cards shrink the picture"). Pointing at a card, or reaching it with the keyboard,
+   makes it a little bigger (from its bottom edge, which stays where it is, so the pointer never slips off it) and shows its
+   description and link under its title: the card's picture first gives up its spare height, down to a band around the
+   icon, and the card grows upward only by what that leaves short, over whatever is above it (the role's sentence; a tall
+   card has the room in its picture and never reaches the role switcher). Nothing else on the page moves: the card's top
+   margin gives back exactly what it grows. One animated value, --t (0 at rest, 1 open), drives it all: the text's room
+   (--need x --t) and the card's growth (--grow = --more x --t); heal-rail.js gives each card --need (its text's height) and
+   --more (what its picture cannot give). Only on a screen with a mouse (a touch screen cannot point, so there the cards
+   keep their descriptions), only in a row (stairs, two rows; the list keeps them too), and only once heal-rail.js has
+   measured each card (data-pop on the path). The same day ("now it looks empty") the icon's tile became the card's
+   picture: it fills the room over the title, the way the book fills the guide's, and the title sits under it, as large as
+   the card's width allows (below). ---- */
+@property --grow { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
+.heal-path-more { display: contents; }
+@media (hover: hover) and (pointer: fine) {
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-card { --t: 0; --grow: calc(var(--more, 0px) * var(--t)); margin-top: calc(var(--grow) * -1); transform-origin: 50% 100%; transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease, border-color .22s ease, --t .18s ease-in; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-card:is(:hover, :focus-visible) { --t: 1; transform: scale(1.04); transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease, border-color .22s ease, --t .3s cubic-bezier(.2, .8, .2, 1) 70ms; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-more { display: flex; flex: 0 0 calc(var(--need, 0px) * var(--t)); flex-direction: column; justify-content: space-between; min-height: 0; overflow: hidden; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-more > * { flex: none; opacity: 0; transition: opacity .12s ease; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-more > .heal-path-cta { margin-top: 0; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-card:is(:hover, :focus-visible) .heal-path-more > * { opacity: 1; transition: opacity .24s ease 150ms; }
+  /* the picture: the icon's tile takes every pixel the title leaves (9px in from the card's edges, the text keeps its usual
+     inset), with the icon (--icon) in its middle; at its smallest (an open card) a 13px band around the icon. The title is as large as fits: the widest word of any title (--word, its width per
+     px of type, from heal-rail.js) must fit the card's text width (100cqi less --tpad: padding, border and 2px), between
+     the narrowest card's size and --tmax */
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-card { --icon: clamp(30px, 21cqi, 44px); --tpad: 35px; --tmax: 18px; padding-top: 9px; padding-bottom: 34px; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-icon { flex: 1 1 auto; width: auto; height: auto; min-height: calc(var(--icon) + 26px); margin: 0 -6px 14px -7px; border-radius: 10px; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-icon svg { width: var(--icon); height: var(--icon); stroke-width: 1.7; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-title { font-size: clamp(var(--title-xs), calc((100cqi - var(--tpad)) / var(--word, 8)), var(--tmax)); line-height: 1.22; }
+  @container heal-step (max-width: 170px) {
+    .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-card { --tpad: 29px; --tmax: 17px; padding-bottom: 32px; }
+    .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-icon { margin: 0 -3px 14px -4px; }
+  }
+  @container heal-step (max-width: 150px) {
+    .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-icon { margin: 0 calc(9px - var(--pad-xs)) 14px; }
+    .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-title { font-size: var(--title-xs); }
+  }
+  /* the open card over its neighbours, every arrow (its own too: in two rows that one is under the card) and the role's
+     sentence above */
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-step:is(:hover, :focus-within) { z-index: 5; }
+  .heal-path[data-pop]:is([data-layout=stairs], [data-layout=spine]) .heal-path-card:is(:hover, :focus-visible) { z-index: 3; }
+}
+
+/* the section heading, on wide screens */
+@media (min-width: 1080px) {
+  .heal-hub-start-head h2 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+  .heal-path-lead { font-size: 16px; }
+}
+
+/* choosing a role: its cards come in one after another, each arrow as the card it leads to arrives */
+@media (prefers-reduced-motion: no-preference) {
+  .heal-path-step, .heal-path-guide-step { animation: heal-path-in .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 55ms + 40ms); }
+  .heal-path-guide-step { animation-delay: calc(var(--n) * 55ms + 80ms); }
+  .heal-path-step::after { animation: heal-arrow-in .35s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i) * 55ms + 190ms); }
+  .heal-path-guide-step::before { animation: heal-arrow-in .35s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--n) * 55ms + 150ms); }
+}
+@keyframes heal-path-in { from { opacity: 0; translate: 0 12px; } }
+@keyframes heal-arrow-in { from { opacity: 0; scale: .4; } }
+@media (prefers-reduced-motion: reduce) {
+  .heal-path-card, .heal-book, .heal-book-shadow, .heal-hub a.heal-path-guide-button, .heal-path-step::after, .heal-path-guide-step::before { transition: none; }
+  .heal-path-card:hover, .heal-path-card:focus-visible, .heal-hub a.heal-path-guide-button:hover, .heal-hub a.heal-path-guide-button:focus-visible { transform: none; }
+  .heal-path-step::after, .heal-path-guide-step::before { scale: none !important; }
+  .heal-path-guide:hover .heal-book, .heal-path-guide:focus-within .heal-book { translate: none; }
+  .heal-path[data-pop] .heal-path-card, .heal-path[data-pop] .heal-path-more > * { transition: none !important; }
+}
+
+/* ==== role switcher: slider (the owner's pick, 2026-12-18) ====
+   The "I am" pill is a recessed track and a raised teal button slides to the chosen role: heal-rail.js measures the chosen
+   label and sets --thumb-x / --thumb-w. Without JavaScript the chosen label is the teal button itself, so nothing breaks.
+   Below 820px the roles stay separate chips (six do not fit one track on a phone); the chosen chip is the same teal button.
+   These rules come after the pill and six-role rules above and override them (same selectors, later in the file). */
+.heal-hub-roles {
+  position: relative; isolation: isolate; gap: 2px; padding: 5px; border-color: #d9dee4;
+  background: linear-gradient(180deg, #e9edf1 0%, #f4f6f8 100%);
+  box-shadow: inset 0 2px 5px rgba(13, 21, 38, .13), inset 0 -1px 0 rgba(255, 255, 255, .85);
+}
+.heal-hub-roles label { position: relative; padding: 8px 15px; transition: background .18s ease, color .18s ease; }
+@media (hover: hover) {
+  .heal-hub-roles label:hover { background: rgba(255, 255, 255, .7); color: var(--heal-text); }
+}
+#heal-role-operator:checked ~ .heal-hub-start-head label[data-role=operator],
+#heal-role-admin:checked ~ .heal-hub-start-head label[data-role=admin],
+#heal-role-implementer:checked ~ .heal-hub-start-head label[data-role=implementer],
+#heal-role-maintainer:checked ~ .heal-hub-start-head label[data-role=maintainer],
+#heal-role-support:checked ~ .heal-hub-start-head label[data-role=support],
+#heal-role-evaluator:checked ~ .heal-hub-start-head label[data-role=evaluator] {
+  border-color: #00616f; color: #fff; background: linear-gradient(180deg, #08808f 0%, #006a79 100%); box-shadow: 0 6px 14px -4px rgba(0, 106, 121, .55), 0 2px 0 #004d58, inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.heal-hub-roles[data-thumb]::before {
+  content: ""; position: absolute; z-index: -1; top: 5px; bottom: 5px; left: 0;
+  width: var(--thumb-w, 0px); transform: translateX(var(--thumb-x, 0px)); border-radius: 999px; background: linear-gradient(180deg, #08808f 0%, #006a79 100%);
+  box-shadow: 0 6px 14px -4px rgba(0, 106, 121, .6), 0 2px 0 #004d58, inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .4s cubic-bezier(.34, 1.3, .64, 1), width .4s cubic-bezier(.34, 1.3, .64, 1);
+}
+.heal-hub-roles.heal-no-anim::before { transition: none; }
+.heal-hub-roles[data-thumb] label { background: transparent !important; box-shadow: none !important; }
+[data-md-color-scheme=slate] .heal-hub-roles {
+  border-color: #2d3b4d; background: linear-gradient(180deg, #0f1720 0%, #151f2b 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55), inset 0 -1px 0 rgba(255, 255, 255, .04);
+}
+@media (hover: hover) {
+  [data-md-color-scheme=slate] .heal-hub-roles label:hover { background: rgba(255, 255, 255, .07); color: var(--heal-text); }
+  .heal-hub-roles[data-thumb] label:not([data-on]):hover { background: rgba(255, 255, 255, .75) !important; color: var(--heal-text); }
+  [data-md-color-scheme=slate] .heal-hub-roles[data-thumb] label:not([data-on]):hover { background: rgba(255, 255, 255, .07) !important; }
+}
+@media (max-width: 820px) {
+  .heal-hub-roles, [data-md-color-scheme=slate] .heal-hub-roles { gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .heal-hub-roles label { border: 1px solid var(--heal-border); background: var(--heal-surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heal-hub-roles label, .heal-hub-roles::before { transition: none !important; }
+}
+/* ==== end of the role switcher slider ==== */
