@@ -50,6 +50,7 @@ Do these steps before you switch over.
     ```
     
     `--source-data` works on Percona 8.0 and 8.4. It replaces `--master-data`, which is deprecated.
+
 4.  Copy the dump files to `/tmp/DC_DUMPS_LATEST` on the DR Percona server, for example with `scp` or WinSCP. Remove older `.sql` files from that folder first.
 5.  Back up the DR databases before you overwrite them:
     
@@ -79,6 +80,7 @@ Do these steps before you switch over.
     ```
     
     In the last output, every URL must show `<DR_Percona_IP>`.
+
 8.  Check that each connector sends KPI data to the Data Receiver by DNS name, not by IP address, so that it keeps working after the DNS switch:
     
     ```sql
@@ -86,6 +88,7 @@ Do these steps before you switch over.
     ```
     
     The value must use the HEAL DNS name, for example `https://<HEAL_DNS_name>:<port>/raw-agents-kpi-data`. If it uses an IP address, change it to the DNS name.
+
 9.  If a Kubernetes connector at DR connects to its clusters over TLS, import the certificates of each cluster into the connector's truststore. Without them, the connector fails with a PKIX error. On the DR application server that runs the connector:
     
     ```bash
@@ -95,6 +98,7 @@ Do these steps before you switch over.
     ```
     
     `keytool` asks for the truststore password. Repeat for the Thanos Querier address of the cluster (`<thanos_querier_host>:443`) and for each cluster, with a new alias each time.
+
 10.  Take an OpenSearch snapshot. If disk space is short, include at least the last 3 days of indices. See [OpenSearch Snapshot and Restore](os-guide-opensearch-snapshot-and-restore.md).
 11.  Back up the Consul keys and the Nomad files:
      
@@ -124,6 +128,7 @@ In the screenshots on this page, IP addresses and host names are covered with gr
     <figure><img src="https://docs.healsoftware.ai/v2.4.2/assets/media/dcdr-module-versions.png" alt="Terminal output of the module version command on a HEAL v2.3.x system: one line for each image and version in the Nomad job files. The registry addresses and host name are covered."><figcaption>Example from a HEAL v2.3.x system. Each line is an image and version that a job file uses; the registry address in front of it is covered. A module listed twice, such as heal-controlcenter, has job files with two versions.</figcaption></figure>
     
     Install any version that is missing or different.
+
 -   **Infrastructure modules and services:** The modules and services that run at DC also run at DR, with the same versions. For example, if DC runs a given version of the OpenTelemetry Collector load balancer, DR runs the same version. HAProxy is installed on the web servers at both sites.
 -   **Consul keys:** Both sites have the same number of keys, with the same values, except IP addresses, ports and tuning values. Update any other value that differs.
 -   **Percona:** Replication is in sync, and the Percona versions match. After the import, run this at both sites and compare the output:
@@ -201,6 +206,7 @@ In the screenshots on this page, IP addresses and host names are covered with gr
     ```
     
     Then check the collector logs for errors.
+
 6.  Stop any other service that uses the HEAL endpoints, except HAProxy, before you complete the switchover. Restart it only after the switchover has succeeded.
 
 ## <span id="validate"></span>3\. Validate {#3-validate}

@@ -19,6 +19,7 @@ These issues were seen during upgrades from HEAL v2.3.4 to HEAL v2.4.1, which us
     ```
     
     Then check in the HEAL UI (Signals) that every signal, and its events and anomalies, is closed. You can also check in OpenSearch Dashboards that no open events, anomalies or signals remain. Start the upgrade only when everything is closed (see [Prerequisites](upg241-prerequisites.md), steps 11 and 12).
+
 2.  HA only: check that Percona replication is running and in sync on every node, with no replication errors (see [Prerequisites](upg241-prerequisites.md), step 13).
 
 ## <span id="while-upgrading"></span>Issues while running the upgrade {#issues-while-running-the-upgrade}

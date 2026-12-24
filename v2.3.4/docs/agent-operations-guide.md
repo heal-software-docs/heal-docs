@@ -46,9 +46,11 @@ Follow the below process to perform **AgentOperationCmds**:
     1.  Select the **required account** and navigate as follows. Click on the **Health** tab and select **Monitoring** &gt; **Agents**.
         
         ![Health to Monitoring to Agents navigation](https://docs.healsoftware.ai/v2.3.4/assets/media/id_aops_p4_img0.jpeg)
+    
     2.  Select the required **Service** and click on the specific **agent** block as below:
         
         ![Agent Details window with Start, Stop, Restart actions](https://docs.healsoftware.ai/v2.3.4/assets/media/id_aops_p4_img2.jpeg)
+    
     3.  Perform the required action on the agent as below:
         
         -   **7:** Start the agent

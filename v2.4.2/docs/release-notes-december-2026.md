@@ -3,12 +3,12 @@ title: "December 2026 Release Notes"
 description: "HEAL module releases for December 2026."
 reading_time: 6
 updated: "Dec 24, 2026"
-updated_iso: "2026-12-24T06:50:43.714Z"
+updated_iso: "2026-12-24T12:52:41.122Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "ea9f83ec-aec5-449e-98f6-3401d2cc4965"
 ---
 
-HEAL delivered one release in December 2026. This page describes it — what changed, the supported HEAL version, and how to deploy it.
+HEAL delivered two releases in December 2026: HEAL v2.4.2 and Percona v9.7.4. This page describes each release — what changed, the supported HEAL version, and how to deploy it.
 
 ### HEAL v2.4.2 (Security Fixes and TLS 1.3) {#heal-v2-4-2-security-fixes-and-tls-1-3}
 
@@ -71,3 +71,22 @@ This release addresses the following findings from vulnerability assessment and 
 #### Deployment {#deployment}
 
 All HEAL modules must be upgraded together for this release; a partial module upgrade is not supported. Upgrade by following [Upgrading to HEAL v2.4.2](upgrading-to-heal-v2-4-2-guide/index.md), including the mandatory migration to TLS 1.3. After the upgrade, review the selected severity levels, starting with the account and continuing with each application and service; see [Review threshold settings after you upgrade to v2.4.2](mltg-review-after-upgrade.md).
+
+### Percona v9.7.4 {#percona-v9-7-4}
+
+This release upgrades the Percona database of HEAL from v9.7.1 to v9.7.4. It applies only to HEAL v2.4.2 systems on which Percona is already upgraded to v9.7.1. It does not apply to systems that run Percona v8.4.8, the version that HEAL v2.4.2 installs. This release was delivered for a specific client.
+
+| Attribute | Details |
+| --- | --- |
+| Released | 24 December 2026 |
+| Module(s) | `percona` v9.7.4, MySQL client packages (RPM) v9.7.4 and the `check_replication.sh` script |
+| OS | RHEL 9.x |
+| Supported HEAL version | HEAL v2.4.2 with Percona v9.7.1 |
+| Known issues | None reported |
+
+#### What's New {#what-s-new-2}
+
+-   **Percona v9.7.4.** The Percona image is upgraded from v9.7.1 to v9.7.4 to meet compliance and security requirements.
+-   **MySQL client packages.** The client packages on the Percona nodes are upgraded to the same version.
+
+To deploy this release, follow [Upgrade Percona from v9.7.1 to v9.7.4](pc974-upgrade-percona-to-v9-7-4.md). HEAL Support provides the release files.

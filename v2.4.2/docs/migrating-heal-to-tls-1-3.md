@@ -36,6 +36,7 @@ The scripts do not change Nginx or OpenSearch Dashboards.
     -   JDK 11 must be 11.0.10 or later. JDK 17 and JDK 21 support TLS 1.3.
     -   MySQL Connector/J must be 8.0.19 or later. Connector/J 5.1 cannot use TLS 1.3.
     -   No setting may pin TLS 1.2, such as `SSLContext.getInstance("TLSv1.2")`, `-Djdk.tls.client.protocols=TLSv1.2`, `-Dhttps.protocols=TLSv1.2` or the JDBC option `enabledTLSProtocols=TLSv1.2`.The precheck lists the Percona and RabbitMQ clients that still use TLS 1.2, and old Connector/J drivers.
+
 -   If the HEAL installation directory is not on shared storage (NFS), the scripts copy changed files to the other nodes over SSH. The user in `SSH_USER` then needs key-based SSH from this node to every other node. For a node without it, the run pauses and prints the steps to copy and apply the files by hand. Type `done` when the files are on the node, and the run continues.
 -   Plan the restarts. A restart interrupts data collection, so the scripts restart nothing unless you ask them to.
 

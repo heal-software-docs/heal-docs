@@ -50,7 +50,7 @@ extra:
   heal:
     version: v2.4.2
     sections: 11
-    articles: 840
+    articles: 841
     feedback_url: https://script.google.com/macros/s/AKfycbzQu6NDORJ0u-gdZ2i996EFtqcAhJxIYp5MRcs_WjIHRF8yE5J9SoZDu7g-F0os369Bew/exec
     glossary: true
     whats_new: release-notes/
@@ -573,6 +573,7 @@ nav:
     - Deploying a Patch for HEAL Module: deploying-a-patch-for-heal-module.md
     - Pre-Upgrade Backups: platform-installation-setup-prerequisites.md
     - Upgrade Percona to v8.4.8 (HEAL v2.3.2 to v2.3.4): upgrade-percona-to-v8-4-8.md
+    - Upgrade Percona from v9.7.1 to v9.7.4: pc974-upgrade-percona-to-v9-7-4.md
     - HEAL Patch Management: heal-patch-management.md
   - Backup & Disaster Recovery:
     - backup-and-disaster-recovery/index.md
