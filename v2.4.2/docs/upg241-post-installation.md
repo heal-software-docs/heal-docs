@@ -1,8 +1,8 @@
 ---
 title: "Post Installation"
 reading_time: 10
-updated: "Dec 22, 2026"
-updated_iso: "2026-12-22T13:18:07.424Z"
+updated: "Dec 24, 2026"
+updated_iso: "2026-12-24T06:50:43.697Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "4227a04c-a253-4876-8f77-924bd1076ebd"
 ---
@@ -152,6 +152,30 @@ For example, if the value is `-XX:+UseContainerSupport`, run:
 consul kv put service/data_emitter/jvmparameters \
   "-XX:+UseContainerSupport -XX:-UseBASE64Intrinsics"
 ```
+
+The Scheduler Service and the Reporting Data Service do not read such a key yet. Create the keys for these two services:
+
+```bash
+consul kv put service/schedulerservice/jvmparameters \
+  "-XX:+UseContainerSupport -XX:-UseBASE64Intrinsics"
+consul kv put service/reportingdataservice/jvmparameters \
+  "-XX:+UseContainerSupport -XX:-UseBASE64Intrinsics"
+```
+
+Then, in `<a1home>/nomadFile`, open the Nomad files of the two services. In the `template` section, add the line of the service with the other variables, above the closing `EOH`:
+
+-   Scheduler Service:
+    
+    ```ini
+    JVM_PARAMETERS = "{{key "service/schedulerservice/jvmparameters"}}"
+    ```
+    
+-   Reporting Data Service:
+    
+    ```ini
+    JVM_PARAMETERS = "{{key "service/reportingdataservice/jvmparameters"}}"
+    ```
+    
 
 To check the result, run the first command again. Each of these keys now shows the new option at the end of its value:
 

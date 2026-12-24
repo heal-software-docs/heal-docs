@@ -1,9 +1,9 @@
 ---
 title: "December 2026 Release Notes"
 description: "HEAL module releases for December 2026."
-reading_time: 3
-updated: "Dec 22, 2026"
-updated_iso: "2026-12-22T12:58:26.753Z"
+reading_time: 6
+updated: "Dec 24, 2026"
+updated_iso: "2026-12-24T06:50:43.714Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "ea9f83ec-aec5-449e-98f6-3401d2cc4965"
 ---
@@ -12,9 +12,11 @@ HEAL delivered one release in December 2026. This page describes it — what cha
 
 ### HEAL v2.4.2 (Security Fixes and TLS 1.3) {#heal-v2-4-2-security-fixes-and-tls-1-3}
 
-HEAL is an AI-based Full Stack Observability (FSO) and AIOps platform. This release fixes findings from security assessments, moves the HEAL services to TLS 1.3, adds external dashboards to the HEAL UI, and can send the anomalies of selected KPIs to BMC as ITSM events that follow the anomaly life cycle.
+HEAL is an AI-based Full Stack Observability (FSO) and AIOps platform. This release fixes findings from security assessments, upgrades components that have reached end of life, moves the HEAL services to TLS 1.3, adds external dashboards to the HEAL UI, and can send the anomalies of selected KPIs to BMC as ITSM events that follow the anomaly life cycle.
 
-HEAL v2.4.2 is installed on top of HEAL v2.3.4 with the latest hotfix builds. It includes the multi-level thresholds and fixes of HEAL v2.4.1, and the HEAL 2.3.4 module releases made up to its release.
+HEAL v2.4.2 is installed on top of HEAL v2.3.4 with the latest hotfix builds. It adds multi-level thresholds, and includes the HEAL 2.3.4 module releases made up to its release.
+
+**We recommend that all customers upgrade to HEAL v2.4.2 as soon as possible.** It is a security release, and some components of HEAL v2.3.4 no longer get regular security fixes. For all the reasons to upgrade, see [Comparing HEAL v2.3.4 and v2.4.2](heal-v2-3-4-vs-v2-4-2-comparison.md).
 
 | Attribute | Details |
 | --- | --- |
@@ -26,16 +28,33 @@ HEAL v2.4.2 is installed on top of HEAL v2.3.4 with the latest hotfix builds. It
 #### What's New {#what-s-new}
 
 -   **TLS 1.3.** The HEAL services move from TLS 1.2 to TLS 1.3. The migration is a mandatory step of the upgrade; see [Migrating HEAL to TLS 1.3](migrating-heal-to-tls-1-3.md).
+-   **Upgraded platform components.** Some third-party components in HEAL v2.3.4, such as Percona 8.0, RabbitMQ 4.0, Jaeger v1 and Grafana 11.3, have reached end of life. HEAL v2.4.2 upgrades all platform components; for the versions, see [Comparing HEAL v2.3.4 and v2.4.2](heal-v2-3-4-vs-v2-4-2-comparison.md#platform-component-versions).
 -   **External dashboards.** The new **External Dashboard** menu of the HEAL UI opens consoles that your administrator adds, such as Control Center, Keycloak or a Grafana dashboard, inside HEAL or in a new browser tab; see [Opening External Dashboards](opening-external-dashboards.md) and [Configure External Dashboards](configure-external-dashboards.md).
 -   **ITSM events that follow the anomaly life cycle.** HEAL can send the anomalies of selected KPIs to BMC as ITSM events: it creates the event when an anomaly opens, updates it while the anomaly continues, and closes it when the anomaly closes; see [BMC — Configuring the ITSM Anomaly Life Cycle](bmc-itsm-anomaly-life-cycle.md).
 -   **ManageEngine.** The ManageEngine integration of the Unified Ticketing Plugin (UTP) is updated; see [ManageEngine Integration (UTP)](utp-integration-manageengine.md).
--   **Multi-level thresholds.** Introduced in HEAL v2.4.1: each KPI can have up to three threshold levels — Low, Warning and Critical; see [About multi-level thresholds](mltg-about-multi-level-thresholds.md).
+-   **Multi-level thresholds.** Each KPI can have up to three threshold levels: Low, Warning and Critical; see [About multi-level thresholds](mltg-about-multi-level-thresholds.md).
+
+#### Security Fixes (VAPT) {#security-fixes-vapt}
+
+This release addresses the following findings from vulnerability assessment and penetration testing (VAPT). For the move to TLS 1.3, see *What's New* above.
+
+| Finding | Component | Status in HEAL v2.4.2 |
+| --- | --- | --- |
+| **CVE-2026-114938 (Java4Shell):** remote code execution in Java 17.0.6 and later, on processors with AVX-512 instructions | HEAL services that run on Java 17 | **Mitigated.** The JVM option `-XX:-UseBASE64Intrinsics` turns off the affected Base64 optimization. Add the option to the services listed in step 14 of [Post Installation](upg241-post-installation.md). |
+| **CVE-2024-7347:** a crafted MP4 file can crash an NGINX worker process | NGINX in the new HEAL UI (UI 2.X) | **Fixed.** NGINX is updated to a version that contains the fix (1.28.1 or later). |
+| **CVE-2025-23419:** client certificate authentication in NGINX can be bypassed when a TLS session is resumed | NGINX in the new HEAL UI (UI 2.X) | **Fixed.** NGINX is updated to a version that contains the fix (1.28.1 or later). |
+| **CVE-2026-64849:** server-side request forgery (SSRF) in MLflow, which scans report for versions before 3.15.0 | MLflow | **Fixed.** MLflow is updated to version 3.18.0, which contains the fix. |
+| **HTTP TRACE and TRACK methods enabled** (Cross-Site Tracing; QID 86473 and QID 12680) | Motadata connector | **Fixed.** The connector no longer accepts these methods. |
+| **HSTS header missing** in HTTPS responses | New HEAL UI (UI 2.X), HEAL API Service, HEAL LLM Integration Service, Reporting Data Service, Supervisor Controller, Advanced Analytics DS | **Fixed.** These services send the `Strict-Transport-Security` header. |
+| **Database connections without SSL** | Correlation Engine, MLflow, Event Graph Generator | **Fixed.** These modules connect to the Percona database over SSL only. |
+| **Vulnerabilities in third-party components** of earlier HEAL packages | HEAL modules | **Fixes included.** The HEAL v2.4.2 builds contain the vulnerability fixes. For the component versions, see [Comparing HEAL v2.3.4 and v2.4.2](heal-v2-3-4-vs-v2-4-2-comparison.md). |
+| **Permissions-Policy header missing and HTTP TRACE enabled** | HAProxy | **Configuration.** Add the security headers, and the rule that rejects TRACE and TRACK requests, as described in [HAProxy Firewall Port Requirements](haproxy-firewall-port-requirements.md). |
+| **Host header injection** | HAProxy | **Configuration.** HAProxy can reject requests for any host name other than your own. To set up this rule for your environment, contact HEAL Support. |
+| **Database server settings:** SUPER privileges, accounts that can connect from any host (`%`), Redis password strength, firewall rules for Redis, and the Percona version | Percona and Redis | **Configuration.** Check the settings on your servers against [Percona Secure Configuration](heal-secure-configuration-document-percona.md) and [Redis Secure Configuration](heal-secure-configuration-document-redis.md). HEAL v2.4.2 includes Percona 8.4.8. |
+| **Trace export reported as an automated SQL injection tool** by an intrusion prevention system | OpenTelemetry (OTLP) trace export to HEAL | **No change needed.** The traffic is the expected trace export from the monitored applications, and no SQL injection was found. Allow connections to the OTLP port only from your monitored hosts. |
 
 #### Resolved Issues {#resolved-issues}
 
--   HEAL components include fixes for findings from security assessments (VAPT) and vulnerability scans.
--   HEAL modules that run on Java 17 start with the JVM option `-XX:-UseBASE64Intrinsics`, which mitigates CVE-2026-114938 (Java4Shell).
--   The Motadata connector no longer accepts HTTP TRACE and TRACK requests, which vulnerability scans report as a Cross-Site Tracing risk.
 -   Forensic data for an anomaly could be delayed, or show as NA in the UI, when the forensic action ran shortly before the anomaly time. This is fixed.
 -   The Uptime KPI is no longer offered for the Capacity Utilization Summary Trend report, because average, minimum, maximum and percentile values are not meaningful for uptime.
 -   After an upgrade from HEAL v2.3.4, escalation emails were not sent for existing thresholds. [Post Installation](upg241-post-installation.md) now adds the missing `notification_flag` column.

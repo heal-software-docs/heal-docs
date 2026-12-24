@@ -2,8 +2,8 @@
 title: "HEAL Release Summary"
 description: "Month-wise summary of HEAL module releases: what was released and when. One line per release."
 reading_time: 1
-updated: "Dec 7, 2026"
-updated_iso: "2026-12-07T10:02:49.314Z"
+updated: "Dec 24, 2026"
+updated_iso: "2026-12-24T06:50:43.725Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "c4905394-c719-4cd2-9085-82af7dcc4297"
 ---
@@ -18,4 +18,4 @@ Upgrading from HEAL v2.3.4? See [Comparing HEAL v2.3.4 and v2.4.2: Why Upgrade](
 
 | Date | Release | Summary |
 | --- | --- | --- |
-| December 2026 | HEAL v2.4.2 (Security Fixes and TLS 1.3) | Upgrades HEAL v2.3.4 with the latest hotfix builds to v2.4.2, with fixes for security assessment findings, TLS 1.3 for the HEAL services, external dashboards in the HEAL UI, ITSM events in BMC that follow the anomaly life cycle, and the multi-level thresholds of v2.4.1. |
+| December 2026 | HEAL v2.4.2 (Security Fixes and TLS 1.3) | Upgrades HEAL v2.3.4 with the latest hotfix builds to v2.4.2, with fixes for security assessment findings, TLS 1.3 for the HEAL services, external dashboards in the HEAL UI, ITSM events in BMC that follow the anomaly life cycle, and multi-level thresholds. |
