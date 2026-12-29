@@ -50,7 +50,7 @@ extra:
   heal:
     version: v2.4.1
     sections: 11
-    articles: 838
+    articles: 840
     feedback_url: https://script.google.com/macros/s/AKfycbzQu6NDORJ0u-gdZ2i996EFtqcAhJxIYp5MRcs_WjIHRF8yE5J9SoZDu7g-F0os369Bew/exec
     glossary: true
     whats_new: release-notes/
@@ -99,6 +99,7 @@ nav:
   - release-notes/index.md
   - HEAL Release Summary: heal-release-summary.md
   - 'Comparing HEAL v2.3.4 and v2.4.1: Why Upgrade': heal-v2-3-4-vs-v2-4-1-comparison.md
+  - December 2026 Release Notes: release-notes-december-2026.md
   - November 2026 Release Notes: release-notes-november-2026.md
   - October 2026 Release Notes: release-notes-october-2026.md
 - Getting Started:
@@ -582,6 +583,7 @@ nav:
     - Post-Upgrade Steps — High Availability (to v2.3.4): platform-installation-post-install-ha.md
     - Upgrade Percona to v8.4.8 (HEAL v2.3.2 to v2.3.4): upgrade-percona-to-v8-4-8.md
     - HEAL Patch Management: heal-patch-management.md
+    - Upgrade Grafana to v13.2.9: upgrade-grafana-to-v13-2-9.md
   - Backup & Disaster Recovery:
     - backup-and-disaster-recovery/index.md
     - Jaeger Trace Snapshot and Restore through NFS Mount: os-snapshot-and-restore-through-nfs-mount.md

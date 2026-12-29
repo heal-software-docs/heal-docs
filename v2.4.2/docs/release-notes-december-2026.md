@@ -1,14 +1,14 @@
 ---
 title: "December 2026 Release Notes"
 description: "HEAL module releases for December 2026."
-reading_time: 8
+reading_time: 9
 updated: "Dec 29, 2026"
-updated_iso: "2026-12-29T08:38:15.890Z"
+updated_iso: "2026-12-29T11:57:16.405Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "ea9f83ec-aec5-449e-98f6-3401d2cc4965"
 ---
 
-HEAL delivered three releases in December 2026: HEAL v2.4.2, Percona v9.7.4 and the HEAL v2.4.2 December End Release. This page describes each release — what changed, the supported HEAL version, and how to deploy it.
+HEAL delivered four releases in December 2026: HEAL v2.4.2, Percona v9.7.4, the HEAL v2.4.2 December End Release and Grafana v13.2.9. This page describes each release — what changed, the supported HEAL version, and how to deploy it.
 
 ### HEAL v2.4.2 (Security Fixes and TLS 1.3) {#heal-v2-4-2-security-fixes-and-tls-1-3}
 
@@ -117,3 +117,23 @@ This release updates five modules of HEAL v2.4.2. The main new feature is the an
 -   The Uptime KPI could still be selected for the Capacity Utilization Summary Trend report. It is now excluded from this report.
 
 To deploy this release, follow [Deploy the HEAL v2.4.2 December End Release](deploy-heal-v2-4-2-december-end-release.md). HEAL Support provides the release files.
+
+### Grafana v13.2.9 {#grafana-v13-2-9}
+
+This is a security release. It upgrades Grafana in HEAL to v13.2.9 and fixes findings from security assessments (VAPT). This release was delivered for a specific client.
+
+| Attribute | Details |
+| --- | --- |
+| Released | 29 December 2026 |
+| Module(s) | `grafana` v13.2.9, with the Grafana plugins for an upgrade from Grafana 11 |
+| Supported HEAL version | HEAL v2.3.4 and above |
+| Known issues | None reported |
+
+#### What's New {#what-s-new-4}
+
+-   **Grafana v13.2.9.** The Grafana image is upgraded to v13.2.9 to fix VAPT findings.
+-   **Grafana plugins.** The release includes the Elasticsearch, OpenSearch, MySQL and Trino plugins. You need them only if you upgrade from Grafana 11.
+-   **SQL expressions disabled.** SQL expressions are now disabled in Grafana. This can affect dashboards that use them, so check your dashboards after the upgrade.
+-   **Anonymous access disabled.** Anonymous access is disabled by default in Grafana 13. Keep it disabled unless you explicitly need it.
+
+To deploy this release, follow [Upgrade Grafana to v13.2.9](upgrade-grafana-to-v13-2-9.md). HEAL Support provides the release files.

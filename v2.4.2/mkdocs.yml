@@ -50,7 +50,7 @@ extra:
   heal:
     version: v2.4.2
     sections: 11
-    articles: 844
+    articles: 845
     feedback_url: https://script.google.com/macros/s/AKfycbzQu6NDORJ0u-gdZ2i996EFtqcAhJxIYp5MRcs_WjIHRF8yE5J9SoZDu7g-F0os369Bew/exec
     glossary: true
     whats_new: release-notes/
@@ -576,6 +576,7 @@ nav:
     - Upgrade Percona from v9.7.1 to v9.7.4: pc974-upgrade-percona-to-v9-7-4.md
     - HEAL Patch Management: heal-patch-management.md
     - Deploy the HEAL v2.4.2 December End Release: deploy-heal-v2-4-2-december-end-release.md
+    - Upgrade Grafana to v13.2.9: upgrade-grafana-to-v13-2-9.md
   - Backup & Disaster Recovery:
     - backup-and-disaster-recovery/index.md
     - Jaeger Trace Snapshot and Restore through NFS Mount: os-snapshot-and-restore-through-nfs-mount.md

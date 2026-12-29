@@ -2,17 +2,23 @@
 title: "HEAL Release Summary"
 description: "Month-wise summary of HEAL module releases: what was released and when. One line per release."
 reading_time: 2
-updated: "Nov 26, 2026"
-updated_iso: "2026-11-26T07:29:20.219Z"
+updated: "Dec 29, 2026"
+updated_iso: "2026-12-29T11:57:44.670Z"
 authors: [{"name":"Samir Senapati","initials":"SS"},{"name":"Rageshwary S","initials":"RS"}]
 heal_id: "735c0f97-bef1-4392-8ed9-492b76a819b5"
 ---
 
 HEAL is an AI-based Full Stack Observability (FSO) and AIOps platform. This page summarizes HEAL module releases month by month — what was released and when. 
 
-Detailed monthly notes: [November 2026](release-notes-november-2026.md) · [October 2026](release-notes-october-2026.md).
+Detailed monthly notes: [December 2026](release-notes-december-2026.md) · [November 2026](release-notes-november-2026.md) · [October 2026](release-notes-october-2026.md).
 
 Upgrading from HEAL v2.3.4? See [Comparing HEAL v2.3.4 and v2.4.1: Why Upgrade](heal-v2-3-4-vs-v2-4-1-comparison.md).
+
+### December 2026 {#december-2026}
+
+| Date | Release | Summary |
+| --- | --- | --- |
+| 29 December 2026 | Grafana v13.2.9 | Security release for HEAL v2.3.4 and above that upgrades Grafana to v13.2.9 with fixes for VAPT findings, and includes the plugins for an upgrade from Grafana 11, delivered for the intended client. |
 
 ### November 2026 {#november-2026}
 

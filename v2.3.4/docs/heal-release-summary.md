@@ -2,15 +2,21 @@
 title: "HEAL Release Summary"
 description: "Month-wise summary of HEAL module releases: what was released and when. One line per release."
 reading_time: 7
-updated: "Nov 24, 2026"
-updated_iso: "2026-11-24T13:54:20.234Z"
+updated: "Dec 29, 2026"
+updated_iso: "2026-12-29T11:57:45.029Z"
 authors: [{"name":"Samir Senapati","initials":"SS"},{"name":"Rageshwary S","initials":"RS"}]
 heal_id: "1c49b608-2536-4ad3-aff1-509a767af6a2"
 ---
 
 HEAL is an AI-based Full Stack Observability (FSO) and AIOps platform. This page summarizes HEAL module releases month by month — what was released and when. 
 
-Detailed monthly notes: [October 2026](release-notes-october-2026.md) · [September 2026](release-notes-september-2026.md) · [August 2026](release-notes-august-2026.md) · [July 2026](release-notes-july-2026.md) · [June 2026](release-notes-june-2026.md) · [May 2026](release-notes-may-2026.md) · [April 2026](release-notes-april-2026.md) · [March 2026](release-notes-march-2026.md) · [February 2026](release-notes-february-2026.md) · [January 2026](release-notes-january-2026.md) · [November 2025](release-notes-november-2025.md).
+Detailed monthly notes: [December 2026](release-notes-december-2026.md) · [October 2026](release-notes-october-2026.md) · [September 2026](release-notes-september-2026.md) · [August 2026](release-notes-august-2026.md) · [July 2026](release-notes-july-2026.md) · [June 2026](release-notes-june-2026.md) · [May 2026](release-notes-may-2026.md) · [April 2026](release-notes-april-2026.md) · [March 2026](release-notes-march-2026.md) · [February 2026](release-notes-february-2026.md) · [January 2026](release-notes-january-2026.md) · [November 2025](release-notes-november-2025.md).
+
+### December 2026 {#december-2026}
+
+| Date | Release | Summary |
+| --- | --- | --- |
+| 29 December 2026 | Grafana v13.2.9 | Security release for HEAL v2.3.4 and above that upgrades Grafana to v13.2.9 with fixes for VAPT findings, and includes the plugins for an upgrade from Grafana 11, delivered for the intended client. |
 
 ### October 2026 {#october-2026}
 

@@ -50,7 +50,7 @@ extra:
   heal:
     version: v2.3.4
     sections: 11
-    articles: 669
+    articles: 671
     feedback_url: https://script.google.com/macros/s/AKfycbzQu6NDORJ0u-gdZ2i996EFtqcAhJxIYp5MRcs_WjIHRF8yE5J9SoZDu7g-F0os369Bew/exec
     glossary: true
     whats_new: release-notes/
@@ -98,6 +98,7 @@ nav:
 - What's New:
   - release-notes/index.md
   - HEAL Release Summary: heal-release-summary.md
+  - December 2026 Release Notes: release-notes-december-2026.md
   - October 2026 Release Notes: release-notes-october-2026.md
   - September 2026 Release Notes: release-notes-september-2026.md
   - August 2026 Release Notes: release-notes-august-2026.md
@@ -535,6 +536,7 @@ nav:
     - HA Upgrade Prerequisites: platform-installation-ha-upgrade-prerequisites.md
     - Post-Upgrade Steps — Standalone (to v2.3.4): platform-installation-post-install-standalone.md
     - Post-Upgrade Steps — High Availability (to v2.3.4): platform-installation-post-install-ha.md
+    - Upgrade Grafana to v13.2.9: upgrade-grafana-to-v13-2-9.md
   - Uninstallation Guide:
     - uninstallation-guide/index.md
     - JIM & EUM Integration Removal (Linux):
