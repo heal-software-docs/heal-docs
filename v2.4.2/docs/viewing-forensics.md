@@ -2,8 +2,8 @@
 title: "Viewing Forensics"
 description: "Examine diagnostic data captured around an event to pinpoint root cause."
 reading_time: 2
-updated: "Oct 8, 2026"
-updated_iso: "2026-10-08T08:09:35.180Z"
+updated: "Dec 28, 2026"
+updated_iso: "2026-12-28T13:44:01.413Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "aa87f82c-66e9-4558-8636-b1b8af48cf71"
 ---
@@ -11,6 +11,8 @@ heal_id: "aa87f82c-66e9-4558-8636-b1b8af48cf71"
 **Classic HEAL UI** · Requires a collected forensic capture for the selected signal and service.
 
 Forensics gives you a detailed look at the diagnostic data configured HEAL instrumentation captures around an event, so you can pinpoint the root cause faster. It is available in the context of a **Problem** or **Early Warning** signal.
+
+For the New HEAL UI, see [To see an event and its forensic data](view-anomaly-life-cycle.md#event-details).
 
 HEAL gathers forensic data just-in-time: as soon as the first event in a category fires, the matching forensic action runs, then suppresses for the next few minutes per category and instance. Forensic categories and actions are configured through [Configuring Forensic Action Instance Wise](configuring-forensic-action-instance-wise.md). This forensic configuration is separate from the MLT occurrence-based Persistence and Suppression settings.
 

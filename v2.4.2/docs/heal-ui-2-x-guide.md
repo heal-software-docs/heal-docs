@@ -2,8 +2,8 @@
 title: "Touring the New HEAL UI"
 description: "A tour of the pod-based UI with its left-navigation observability views."
 reading_time: 5
-updated: "Dec 7, 2026"
-updated_iso: "2026-12-07T06:00:51.284Z"
+updated: "Dec 29, 2026"
+updated_iso: "2026-12-29T07:42:36.609Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "d2b426e2-7f8b-403a-9653-0d82fb5480fa"
 ---
@@ -127,7 +127,7 @@ Read more: [Viewing Capacity Trend](viewing-capacity-trend.md) · [Generating a 
 
 Open **Command Center** in the new HEAL UI's left navigation. It holds seven screens: **Prime Dashboard**, **API Stats (trace level)**, **Runtime Dashboard**, **Component Metrics**, **External API Stats**, **API Stats** and **External API Traces**.
 
-**Prime Dashboard** appears only after an administrator enables it. See [Show Prime Dashboard](configure-external-dashboards.md#show-prime-dashboard).
+The menu appears only after an administrator turns it on. See [Show Prime Dashboard](configure-external-dashboards.md#show-prime-dashboard).
 
 This tour names the screens. Detailed procedures for them are not yet covered here.
 

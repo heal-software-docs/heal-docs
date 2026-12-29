@@ -1,14 +1,14 @@
 ---
 title: "December 2026 Release Notes"
 description: "HEAL module releases for December 2026."
-reading_time: 6
-updated: "Dec 24, 2026"
-updated_iso: "2026-12-24T12:52:41.122Z"
+reading_time: 8
+updated: "Dec 29, 2026"
+updated_iso: "2026-12-29T08:38:15.890Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "ea9f83ec-aec5-449e-98f6-3401d2cc4965"
 ---
 
-HEAL delivered two releases in December 2026: HEAL v2.4.2 and Percona v9.7.4. This page describes each release — what changed, the supported HEAL version, and how to deploy it.
+HEAL delivered three releases in December 2026: HEAL v2.4.2, Percona v9.7.4 and the HEAL v2.4.2 December End Release. This page describes each release — what changed, the supported HEAL version, and how to deploy it.
 
 ### HEAL v2.4.2 (Security Fixes and TLS 1.3) {#heal-v2-4-2-security-fixes-and-tls-1-3}
 
@@ -66,7 +66,7 @@ This release addresses the following findings from vulnerability assessment and 
 -   In UTP, the **Collection Interval** and **Expected Closer Time** fields are empty in ITSM records for Early Warning and Problem tickets. All other placeholder values are filled in as expected.
 -   If you reload the browser on the **Edit Account** page, it opens the **Create Account** page instead of staying on Edit Account. **Workaround:** Go back to the Accounts list and click **Edit** on the account again.
 -   Sometimes the **Events** tab doesn't list pods with violated KPIs for the selected time range, even though events exist for that period.
--   Threshold bands are not drawn on charts in this release. Violations are still evaluated against all configured levels; only the band visualization is absent.
+-   Threshold bands are not drawn on charts in this release. Violations are still evaluated against all configured levels; only the band visualization is absent. With the HEAL v2.4.2 December End Release, the Anomaly Detail page shows the bands.
 
 #### Deployment {#deployment}
 
@@ -90,3 +90,30 @@ This release upgrades the Percona database of HEAL from v9.7.1 to v9.7.4. It app
 -   **MySQL client packages.** The client packages on the Percona nodes are upgraded to the same version.
 
 To deploy this release, follow [Upgrade Percona from v9.7.1 to v9.7.4](pc974-upgrade-percona-to-v9-7-4.md). HEAL Support provides the release files.
+
+### HEAL v2.4.2 December End Release {#heal-v2-4-2-december-end-release}
+
+This release updates five modules of HEAL v2.4.2. The main new feature is the anomaly life cycle in the HEAL UI. The release also adds an audit report that compares your HEAL configuration with the data that HEAL receives, and improves the search, the Capacity Trend page, the transaction data and two reports.
+
+| Attribute | Details |
+| --- | --- |
+| Released | December 2026 |
+| Module(s) | `heal-job-executor` v1.4.2, `heal-signal-detector` v2.3.2, `heal-data-aggregator` v1.1.2, `heal-api-service` v1.2.0, `heal-ui` v1.2.0 |
+| Supported HEAL version | HEAL v2.4.2 |
+| Known issues | None reported |
+
+#### What's New {#what-s-new-3}
+
+-   **Anomaly life cycle in the HEAL UI.** You can now follow an anomaly from the event that opened it until it closes. The Incidents page shows the number of High, Medium and Low anomalies of each incident. From there, you open the list of anomalies, and then the chart and all the events of one anomaly. Click an event to see its details and the forensic data that HEAL collected for it. Severity bands show the thresholds on the chart. See [View the Anomaly Life Cycle](view-anomaly-life-cycle.md).
+-   **HEAL audit report.** For each component instance of an account, the new report shows whether agents are up and whether KPIs and transactions are collected. It also lists Java-based instances without a JIM agent, and trace sources that are not fully configured in HEAL. The HEAL API Service creates the report in XLSX, CSV or JSON format. To generate it, see [Deploy the HEAL v2.4.2 December End Release](deploy-heal-v2-4-2-december-end-release.md#audit-report). To read it, see [HEAL Audit Report](heal-audit-report.md).
+-   **Transaction data.** HEAL now stores the channel ID, the channel name, and the technical decline and business decline error codes of each transaction, not only the number of declines.
+-   **Search with a part of the ID.** To find an incident, an anomaly or an event, type at least five characters from any part of its ID, and select the ID from the list of matches. Until now, the search needed the complete ID.
+-   **Capacity Trend.** Application services are now listed vertically, with a scroll bar for long lists, so that a service is easier to find in a large application. See [Viewing Capacity Trend](viewing-capacity-trend.md).
+-   **Application Uptime Report.** The report has a new Host Address column.
+-   **Application Health Daily Summary report.** The report shows utilization KPIs, such as CPU, memory and disk, as percentages.
+
+#### Resolved Issues {#resolved-issues-2}
+
+-   The Uptime KPI could still be selected for the Capacity Utilization Summary Trend report. It is now excluded from this report.
+
+To deploy this release, follow [Deploy the HEAL v2.4.2 December End Release](deploy-heal-v2-4-2-december-end-release.md). HEAL Support provides the release files.

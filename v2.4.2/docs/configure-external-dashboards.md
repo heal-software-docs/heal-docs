@@ -2,8 +2,8 @@
 title: "Configure External Dashboards"
 description: "Add Control Center, Keycloak and Grafana links to the HEAL UI."
 reading_time: 2
-updated: "Dec 4, 2026"
-updated_iso: "2026-12-04T10:48:02.131Z"
+updated: "Dec 29, 2026"
+updated_iso: "2026-12-29T07:42:36.580Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "f77cd9bc-a9f8-4025-abf1-774cf4625835"
 ---
@@ -40,11 +40,15 @@ The HEAL UI shows the entries after the next cache refresh. Then sign in to the 
 
 ## Show Prime Dashboard {#show-prime-dashboard}
 
-**Prime Dashboard** is a screen in the **Command Center** menu of the HEAL UI. The installer sets the `PrimeDashboard` attribute to `false`, which hides it. To show it, set the attribute to `true`:
+**Prime Dashboard** is a screen in the **Command Center** menu of the HEAL UI. By default, the whole menu is hidden.
+
+To show the menu with all its screens, set the `PrimeDashboard` attribute to `true`:
 
 ```sql
 UPDATE appsone.a1_installation_attributes SET value = 'true' WHERE name = 'PrimeDashboard';
 ```
+
+If the result shows `Rows matched: 0`, the attribute does not exist on your system. Contact HEAL Support.
 
 ## Let Grafana open inside HEAL {#let-grafana-open-inside-heal}
 

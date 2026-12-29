@@ -50,7 +50,7 @@ extra:
   heal:
     version: v2.4.2
     sections: 11
-    articles: 841
+    articles: 844
     feedback_url: https://script.google.com/macros/s/AKfycbzQu6NDORJ0u-gdZ2i996EFtqcAhJxIYp5MRcs_WjIHRF8yE5J9SoZDu7g-F0os369Bew/exec
     glossary: true
     whats_new: release-notes/
@@ -575,6 +575,7 @@ nav:
     - Upgrade Percona to v8.4.8 (HEAL v2.3.2 to v2.3.4): upgrade-percona-to-v8-4-8.md
     - Upgrade Percona from v9.7.1 to v9.7.4: pc974-upgrade-percona-to-v9-7-4.md
     - HEAL Patch Management: heal-patch-management.md
+    - Deploy the HEAL v2.4.2 December End Release: deploy-heal-v2-4-2-december-end-release.md
   - Backup & Disaster Recovery:
     - backup-and-disaster-recovery/index.md
     - Jaeger Trace Snapshot and Restore through NFS Mount: os-snapshot-and-restore-through-nfs-mount.md
@@ -786,6 +787,7 @@ nav:
       - Root Cause Analysis: root-cause-analysis.md
       - Event Correlation: event-correlation.md
       - Anomaly Detection: anomaly-detection-ad.md
+      - View the Anomaly Life Cycle: view-anomaly-life-cycle.md
       - Gen AI Assistant (HEAL Chatbot): gen-ai-assistant-heal-chatbot.md
     - Signals List:
       - signals-list/index.md
@@ -823,6 +825,7 @@ nav:
     - Generate, Schedule & Manage Reports: reports-tab-overview.md
     - Current-Day Report Reference: current-day-report-reference.md
     - Day-End Report Reference: day-end-report-reference.md
+    - HEAL Audit Report: heal-audit-report.md
   - External Dashboards & Mobile Access:
     - external-dashboards/index.md
     - JIM Tracing & Dashboards:

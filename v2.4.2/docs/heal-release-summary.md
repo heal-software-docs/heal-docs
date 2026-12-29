@@ -2,8 +2,8 @@
 title: "HEAL Release Summary"
 description: "Month-wise summary of HEAL module releases: what was released and when. One line per release."
 reading_time: 1
-updated: "Dec 24, 2026"
-updated_iso: "2026-12-24T12:29:47.554Z"
+updated: "Dec 28, 2026"
+updated_iso: "2026-12-28T12:36:48.348Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "c4905394-c719-4cd2-9085-82af7dcc4297"
 ---
@@ -20,3 +20,4 @@ Upgrading from HEAL v2.3.4? See [Comparing HEAL v2.3.4 and v2.4.2: Why Upgrade](
 | --- | --- | --- |
 | December 2026 | HEAL v2.4.2 (Security Fixes and TLS 1.3) | Upgrades HEAL v2.3.4 with the latest hotfix builds to v2.4.2, with fixes for security assessment findings, TLS 1.3 for the HEAL services, external dashboards in the HEAL UI, ITSM events in BMC that follow the anomaly life cycle, and multi-level thresholds. |
 | 24 December 2026 | Percona v9.7.4 | Upgrades Percona from v9.7.1 to v9.7.4, with the matching MySQL client packages, on RHEL 9.x; only for HEAL v2.4.2 systems on which Percona is already upgraded to v9.7.1, delivered for the intended client. |
+| December 2026 | HEAL v2.4.2 December End Release | Updates five modules of HEAL v2.4.2: adds the anomaly life cycle in the HEAL UI, the HEAL audit report, search with a part of the ID, and channel details and decline error codes in the transaction data, and improves the Capacity Trend page and two reports. |

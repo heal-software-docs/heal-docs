@@ -2,8 +2,8 @@
 title: "Day-End Report Reference"
 description: "Reference for reports produced after the covered day has ended."
 reading_time: 4
-updated: "Oct 8, 2026"
-updated_iso: "2026-10-08T08:15:31.705Z"
+updated: "Dec 29, 2026"
+updated_iso: "2026-12-29T06:04:16.343Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "2639edc4-be0c-4ba4-85d3-0e295f08f57c"
 ---
@@ -75,14 +75,14 @@ Availability (%) = (available CPU data points / 1440) × 100
 
 ### <span id="rt-application-health-daily-summary"></span>Application Health Daily Summary {#application-health-daily-summary}
 
-Daily summary of selected KPIs at the instance level (excluding ConfigWatch and FileWatch).
+Daily summary of selected KPIs at the instance level (excluding ConfigWatch and FileWatch). Utilization KPIs, such as CPU, memory and disk, are shown as percentages.
 
 -   **Date, Layer, Instance, Host Address.** When and where.
 -   **KPI, KPI Type.** Metric and its category.
--   **Min, Max, Avg.** Statistical summary for the day.
+-   **KPI Unit, Value.** The unit of the KPI, and its highest value of the day.
 -   **Anomalies.** Count of anomaly events.
 
-![Application Health Daily Summary report](https://docs.healsoftware.ai/v2.4.2/assets/media/id_f20a4343eb_a52f6762cd26-r1.png)
+![Application Health Daily Summary report](https://docs.healsoftware.ai/v2.4.2/assets/media/v242-rpt-app-health-daily.png)
 
 ### <span id="rt-asm-diskspace"></span>ASM Diskspace Utilisation Summary {#asm-diskspace-utilisation-summary}
 
@@ -98,7 +98,7 @@ Latest ASM disk-space data at the instance and attribute level (ASM Used Percent
 
 Daily capacity utilization for CPU, memory, swap memory, and load average. Each reported as Min, Max, Avg, 90th, and 95th percentile.
 
-**Heads up.** Up to six KPI metrics can be included in this report. The default four are CPU Utilization, Memory Utilization, Swap Memory Utilization, and Load Average.
+**Heads up.** Up to six KPI metrics can be included in this report. The default four are CPU Utilization, Memory Utilization, Swap Memory Utilization, and Load Average. The Uptime KPI is not available for this report.
 
 ![Capacity Utilisation Summary Trend report](https://docs.healsoftware.ai/v2.4.2/assets/media/id_473babfea6_2ac085e7c939-r1.png)
 
