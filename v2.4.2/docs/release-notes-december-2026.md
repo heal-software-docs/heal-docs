@@ -1,14 +1,14 @@
 ---
 title: "December 2026 Release Notes"
 description: "HEAL module releases for December 2026."
-reading_time: 9
-updated: "Dec 29, 2026"
-updated_iso: "2026-12-29T11:57:16.405Z"
+reading_time: 10
+updated: "Dec 31, 2026"
+updated_iso: "2026-12-31T07:48:44.113Z"
 authors: [{"name":"Samir Senapati","initials":"SS"}]
 heal_id: "ea9f83ec-aec5-449e-98f6-3401d2cc4965"
 ---
 
-HEAL delivered four releases in December 2026: HEAL v2.4.2, Percona v9.7.4, the HEAL v2.4.2 December End Release and Grafana v13.2.9. This page describes each release — what changed, the supported HEAL version, and how to deploy it.
+HEAL delivered five releases in December 2026: HEAL v2.4.2, Percona v9.7.4, the HEAL v2.4.2 December End Release, Grafana v13.2.9 and HEAL Reporting Data Service v2.3.2. This page describes each release — what changed, the supported HEAL version, and how to deploy it.
 
 ### HEAL v2.4.2 (Security Fixes and TLS 1.3) {#heal-v2-4-2-security-fixes-and-tls-1-3}
 
@@ -20,7 +20,7 @@ HEAL v2.4.2 is installed on top of HEAL v2.3.4 with the latest hotfix builds. It
 
 | Attribute | Details |
 | --- | --- |
-| Released | December 2026 |
+| Released | 4 December 2026 |
 | Module(s) | `HEAL_Upgrade` v2.4.2 (all HEAL microservices) |
 | Supported HEAL version | HEAL v2.3.4 with the latest hotfix builds |
 | Known issues | See *Known Issues* below |
@@ -97,7 +97,7 @@ This release updates five modules of HEAL v2.4.2. The main new feature is the an
 
 | Attribute | Details |
 | --- | --- |
-| Released | December 2026 |
+| Released | 28 December 2026 |
 | Module(s) | `heal-job-executor` v1.4.2, `heal-signal-detector` v2.3.2, `heal-data-aggregator` v1.1.2, `heal-api-service` v1.2.0, `heal-ui` v1.2.0 |
 | Supported HEAL version | HEAL v2.4.2 |
 | Known issues | None reported |
@@ -137,3 +137,20 @@ This is a security release. It upgrades Grafana in HEAL to v13.2.9 and fixes fin
 -   **Anonymous access disabled.** Anonymous access is disabled by default in Grafana 13. Keep it disabled unless you explicitly need it.
 
 To deploy this release, follow [Upgrade Grafana to v13.2.9](upgrade-grafana-to-v13-2-9.md). HEAL Support provides the release files.
+
+### HEAL Reporting Data Service v2.3.2 {#heal-reporting-data-service-v2-3-2}
+
+This hotfix for HEAL v2.4.2 fixes the generation of reports in the Excel formats (XLS and XLSX).
+
+| Attribute | Details |
+| --- | --- |
+| Released | 31 December 2026 |
+| Module(s) | `heal-reporting-data-service` v2.3.2 |
+| Supported HEAL version | HEAL v2.4.2 |
+| Known issues | None reported |
+
+#### Resolved Issues {#resolved-issues-3}
+
+-   Reports could not be generated in the Excel formats (XLS and XLSX). Fixed.
+
+To deploy this release, follow [Deploying a Patch for HEAL Module](deploying-a-patch-for-heal-module.md). HEAL Support provides the release files.
